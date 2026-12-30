@@ -41,7 +41,7 @@ Everything can be crafted too, so you can build with it yourself.
 - **The right file.** Each one names its Minecraft version and mod loader.
 - **A new world, or new land.** Chunks you have already explored don't change.
 
-**Optional:** with SableCraft Standards installed, the cash machines show your balance and sell emeralds.
+**Optional:** with [SableCraft Standards](https://www.curseforge.com/minecraft/mc-mods/sablecraft-standards) installed, the cash machines show your balance and sell emeralds.
 
 ## Settings
 
@@ -51,7 +51,7 @@ leave some out: see [CityWorld's wiki](https://github.com/Sablednah/CityWorld-Re
 
 ## Works well with
 
-**[CityWorld: Cyberpunk](https://www.curseforge.com/minecraft/mc-mods/cityworld-cyberpunk)** for a neon city instead of a
+**[CityWorld: Cyberpunk](https://www.curseforge.com/projects/1859853)** for a neon city instead of a
 modern one.
 
 GPL-3.0-only, like CityWorld. Found a problem, or have an idea? [Tell us on GitHub](https://github.com/Sablednah/CityWorld-CityKit/issues).
