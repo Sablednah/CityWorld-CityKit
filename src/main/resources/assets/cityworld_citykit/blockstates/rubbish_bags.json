@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bags=1": {
+      "model": "cityworld_citykit:block/rubbish_bags_1"
+    },
+    "bags=2": {
+      "model": "cityworld_citykit:block/rubbish_bags_2"
+    },
+    "bags=3": {
+      "model": "cityworld_citykit:block/rubbish_bags_3"
+    },
+    "bags=4": {
+      "model": "cityworld_citykit:block/rubbish_bags_4"
+    }
+  }
+}

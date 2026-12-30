@@ -1,0 +1,824 @@
+{
+  "replace": false,
+  "values": {
+    "cityworld_citykit:office_chair": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:black_office_chair": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:plastic_chair": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:red_plastic_chair": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:desk": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:metal_desk": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:executive_desk": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:pc": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:crt_terminal": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:desktop_computer": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:workstation": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:laptop": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:sofa": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:worn_sofa": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:leather_sofa": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:black_leather_sofa": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:tv": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:toilet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:folding_table": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:glass_table": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:metal_locker": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:sleek_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:grey_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:dark_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:filing_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:black_filing_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:beige_filing_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:crate_stack": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:cardboard_boxes": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:paper_tray": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:desk_organiser": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:mug": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_citykit:folder_stack": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_citykit:desk_lamp": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:old_tv": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:wall_screen": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:mailbox_bank": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:shower": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:basin": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:bath": {
+      "facingOffset": 0,
+      "parts": 2
+    },
+    "cityworld_citykit:towel_rack": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_citykit:bathroom_cabinet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:kitchen_unit": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:oak_kitchen_unit": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:dark_kitchen_unit": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:kitchen_sink": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:oak_kitchen_sink": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:dark_kitchen_sink": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:wall_unit": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:oak_wall_unit": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:dark_wall_unit": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:fridge_freezer": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:washer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:dryer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:oven": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:oven_hood": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:toaster": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:kettle": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:blender": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:jars": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_citykit:spice_rack": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:knife_rack": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:checkout": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:till": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:goods_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_citykit:peg_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_citykit:tool_peg_shelf": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_citykit:clothes_rail": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:round_clothes_rail": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:fridge_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:drinks_cooler": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:partition": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:meeting_table": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:whiteboard": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ],
+      "reconnect": true
+    },
+    "cityworld_citykit:water_cooler": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:photocopier": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:coffee_machine": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_citykit:desk_phone": {
+      "facingOffset": 0,
+      "vary": [
+        "style"
+      ]
+    },
+    "cityworld_citykit:conference_phone": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:stall_panel": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ],
+      "reconnect": true
+    },
+    "cityworld_citykit:blue_stall_panel": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ],
+      "reconnect": true
+    },
+    "cityworld_citykit:stall_door": {
+      "facingOffset": 180,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:blue_stall_door": {
+      "facingOffset": 180,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:hand_dryer": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:freezer_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:chest_freezer": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:serve_over": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:boxed_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:sack_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:drum_pallet": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:control_desk": {
+      "facingOffset": 0
+    },
+    "cityworld_citykit:control_cabinet": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:conveyor": {
+      "facingOffset": 0,
+      "reconnect": true
+    },
+    "cityworld_citykit:factory_press": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "half": "lower"
+          }
+        },
+        {
+          "up": 1,
+          "props": {
+            "half": "upper"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:parked_car": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "part": "front"
+          }
+        },
+        {
+          "back": 1,
+          "props": {
+            "part": "back"
+          }
+        },
+        {
+          "right": -1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 0,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:wrecked_car": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "part": "front"
+          }
+        },
+        {
+          "back": 1,
+          "props": {
+            "part": "back"
+          }
+        },
+        {
+          "right": -1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 0,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        }
+      ]
+    },
+    "cityworld_citykit:parked_van": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "part": "front"
+          }
+        },
+        {
+          "back": 1,
+          "props": {
+            "part": "back"
+          }
+        },
+        {
+          "right": -1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 0,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        }
+      ],
+      "weight": 0.25
+    },
+    "cityworld_citykit:wrecked_van": {
+      "facingOffset": 0,
+      "layout": [
+        {
+          "props": {
+            "part": "front"
+          }
+        },
+        {
+          "back": 1,
+          "props": {
+            "part": "back"
+          }
+        },
+        {
+          "right": -1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 0,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 1,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": -1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 0,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        },
+        {
+          "right": 1,
+          "back": 2,
+          "block": "minecraft:light",
+          "props": {
+            "level": "0"
+          }
+        }
+      ],
+      "weight": 0.25
+    }
+  }
+}

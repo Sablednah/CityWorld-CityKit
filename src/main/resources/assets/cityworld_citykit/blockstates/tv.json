@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_citykit:block/tv"
+    },
+    "facing=east": {
+      "model": "cityworld_citykit:block/tv",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_citykit:block/tv",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_citykit:block/tv",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "car": "cityworld_citykit:block/car/wrecked_car_open_glass",
+    "particle": "cityworld_citykit:block/car/wrecked_car_open_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        -3.48422,
+        13.82288,
+        19.87238
+      ],
+      "to": [
+        23.70328,
+        26.94788,
+        20.80988
+      ],
+      "faces": {
+        "south": {
+          "texture": "#car",
+          "uv": [
+            0.0,
+            8.0,
+            14.5,
+            15.0
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.10953,
+          20.38538,
+          20.34113
+        ],
+        "x": -8.37589,
+        "y": 0.35821,
+        "z": -5.64078
+      }
+    }
+  ],
+  "render_type": "minecraft:translucent"
+}

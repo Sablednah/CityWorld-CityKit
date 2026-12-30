@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "cityworld_citykit:block/asphalt_line",
+    "bottom": "cityworld_citykit:block/asphalt",
+    "side": "cityworld_citykit:block/asphalt"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "cityworld_citykit:block/fence/worn_sheet_fence_noside",
+  "textures": {
+    "edge": "cityworld_citykit:block/fence/worn_sheet_fence_3",
+    "pane": "cityworld_citykit:block/fence/worn_sheet_fence",
+    "particle": "cityworld_citykit:block/fence/worn_sheet_fence"
+  }
+}

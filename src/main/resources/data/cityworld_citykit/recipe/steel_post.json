@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": "cityworld_citykit:ribbed_steel"
+  },
+  "result": {
+    "id": "cityworld_citykit:steel_post",
+    "count": 8
+  }
+}

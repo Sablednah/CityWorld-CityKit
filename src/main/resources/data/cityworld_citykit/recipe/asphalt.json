@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VYV",
+    "YXY",
+    "VYV"
+  ],
+  "key": {
+    "V": "minecraft:gravel",
+    "X": "minecraft:coal",
+    "Y": "minecraft:sand"
+  },
+  "result": {
+    "id": "cityworld_citykit:asphalt",
+    "count": 8
+  }
+}

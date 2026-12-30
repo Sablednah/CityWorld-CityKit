@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_citykit:block/photocopier"
+    },
+    "facing=east": {
+      "model": "cityworld_citykit:block/photocopier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_citykit:block/photocopier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_citykit:block/photocopier",
+      "y": 270
+    }
+  }
+}

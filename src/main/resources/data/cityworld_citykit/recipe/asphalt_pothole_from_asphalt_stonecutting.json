@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:asphalt",
+  "result": {
+    "id": "cityworld_citykit:asphalt_pothole",
+    "count": 1
+  }
+}

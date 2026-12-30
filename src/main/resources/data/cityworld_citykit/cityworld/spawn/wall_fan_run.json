@@ -1,0 +1,25 @@
+{
+  "structure": "cityworld_citykit:wall/fan_run",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "facade:2-250",
+  "odds": 0.15,
+  "count": 1,
+  "count_max": 1,
+  "per": 30,
+  "group": "dressing/vent"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:desktop_computer",
+  "result": {
+    "id": "cityworld_citykit:crt_terminal",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:cable_spool",
+  "result": {
+    "id": "cityworld_citykit:power_cable",
+    "count": 4
+  }
+}

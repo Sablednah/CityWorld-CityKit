@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:ribbed_steel",
+  "result": {
+    "id": "cityworld_citykit:vent_grille",
+    "count": 4
+  }
+}

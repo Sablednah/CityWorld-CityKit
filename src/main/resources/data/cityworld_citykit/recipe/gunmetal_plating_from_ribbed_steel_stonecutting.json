@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:ribbed_steel",
+  "result": {
+    "id": "cityworld_citykit:gunmetal_plating",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WFW",
+    "WSW"
+  ],
+  "key": {
+    "F": "minecraft:furnace",
+    "S": "cityworld_citykit:ribbed_steel",
+    "W": "cityworld_citykit:white_composite_panel"
+  },
+  "result": {
+    "id": "cityworld_citykit:dryer",
+    "count": 1
+  }
+}

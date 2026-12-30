@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m1"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m2"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m3"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m4"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m5"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m6"
+      }
+    ]
+  }
+}

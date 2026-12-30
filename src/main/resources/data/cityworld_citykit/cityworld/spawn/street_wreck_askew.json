@@ -1,0 +1,14 @@
+{
+  "block": "cityworld_citykit:wrecked_car[askew=true,facing=*]",
+  "at": "roadway:6-9",
+  "odds": 0.08,
+  "lots": [
+    "road"
+  ],
+  "styles": [
+    "apocalypse",
+    "destroyed"
+  ],
+  "count": 1,
+  "group": "dressing/wreck"
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:crane_hook",
+    "cityworld_citykit:crane_magnet",
+    "cityworld_citykit:crane_grab"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:rusty_chainlink_fence",
+    "cityworld_citykit:worn_chainlink_fence",
+    "cityworld_citykit:rusty_corrugated_fence",
+    "cityworld_citykit:worn_corrugated_fence",
+    "cityworld_citykit:rusty_sheet_fence"
+  ]
+}

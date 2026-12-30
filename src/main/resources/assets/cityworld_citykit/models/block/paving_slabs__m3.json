@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_citykit:block/paving_slabs_2",
+    "up": "cityworld_citykit:block/paving_slabs_2",
+    "north": "cityworld_citykit:block/paving_slabs",
+    "south": "cityworld_citykit:block/paving_slabs",
+    "west": "cityworld_citykit:block/paving_slabs_3",
+    "east": "cityworld_citykit:block/paving_slabs_3",
+    "particle": "cityworld_citykit:block/paving_slabs"
+  }
+}

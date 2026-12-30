@@ -1,0 +1,30 @@
+{
+  "structure": "cityworld_citykit:fire_escape/middle",
+  "structure_bottom": "cityworld_citykit:fire_escape/bottom",
+  "structure_top": "cityworld_citykit:fire_escape/top",
+  "every": 4,
+  "stack": 16,
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial"
+  ],
+  "at": "facade:2",
+  "odds": 0.2,
+  "count": 1,
+  "count_max": 2,
+  "lots": [
+    "RoadLot"
+  ],
+  "group": "dressing/fire_escape"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bucket",
+    "minecraft:slime_ball",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "cityworld_citykit:chemical_orange_bucket",
+    "count": 1
+  }
+}

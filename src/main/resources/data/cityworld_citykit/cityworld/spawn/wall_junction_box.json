@@ -1,0 +1,24 @@
+{
+  "block": "cityworld_citykit:junction_box",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "facade:2-4",
+  "odds": 0.2625,
+  "count": 1,
+  "count_max": 1,
+  "group": "dressing/junction_box"
+}

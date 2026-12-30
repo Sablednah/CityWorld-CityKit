@@ -1,0 +1,25 @@
+{
+  "where": {
+    "tiers": [
+      "side"
+    ],
+    "districts": [
+      "industrial"
+    ],
+    "styles": [
+      "modern",
+      "apocalypse",
+      "classic",
+      "flooded",
+      "metro",
+      "sparse",
+      "destroyed"
+    ]
+  },
+  "markings": false,
+  "surface": {
+    "cityworld_citykit:worn_asphalt": 10,
+    "cityworld_citykit:worn_asphalt_pothole": 1,
+    "cityworld_citykit:worn_asphalt_crack": 1
+  }
+}

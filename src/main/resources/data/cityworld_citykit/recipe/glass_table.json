@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "S S"
+  ],
+  "key": {
+    "S": "cityworld_citykit:ribbed_steel",
+    "X": "minecraft:glass"
+  },
+  "result": {
+    "id": "cityworld_citykit:glass_table",
+    "count": 2
+  }
+}

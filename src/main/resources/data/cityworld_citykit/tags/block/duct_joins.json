@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:air_conditioner",
+    "cityworld_citykit:vent_box",
+    "cityworld_citykit:exhaust_fan",
+    "cityworld_citykit:vent_plate"
+  ]
+}

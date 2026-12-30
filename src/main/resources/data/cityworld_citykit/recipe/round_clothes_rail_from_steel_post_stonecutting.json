@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:steel_post",
+  "result": {
+    "id": "cityworld_citykit:round_clothes_rail",
+    "count": 1
+  }
+}

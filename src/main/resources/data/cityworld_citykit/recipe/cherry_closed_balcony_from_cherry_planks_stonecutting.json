@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:cherry_planks",
+  "result": {
+    "id": "cityworld_citykit:cherry_closed_balcony",
+    "count": 2
+  }
+}

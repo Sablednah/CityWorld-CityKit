@@ -1,0 +1,169 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "steel_worn": "cityworld_citykit:block/furniture/steel_worn",
+    "particle": "cityworld_citykit:block/furniture/steel_worn"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14.5,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel_worn"
+        },
+        "south": {
+          "texture": "#steel_worn"
+        },
+        "west": {
+          "texture": "#steel_worn"
+        },
+        "east": {
+          "texture": "#steel_worn"
+        },
+        "up": {
+          "texture": "#steel_worn"
+        },
+        "down": {
+          "texture": "#steel_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        2
+      ],
+      "to": [
+        1.5,
+        14.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel_worn"
+        },
+        "south": {
+          "texture": "#steel_worn"
+        },
+        "west": {
+          "texture": "#steel_worn"
+        },
+        "east": {
+          "texture": "#steel_worn"
+        },
+        "up": {
+          "texture": "#steel_worn"
+        },
+        "down": {
+          "texture": "#steel_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        0,
+        2
+      ],
+      "to": [
+        16,
+        14.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel_worn"
+        },
+        "south": {
+          "texture": "#steel_worn"
+        },
+        "west": {
+          "texture": "#steel_worn"
+        },
+        "east": {
+          "texture": "#steel_worn"
+        },
+        "up": {
+          "texture": "#steel_worn"
+        },
+        "down": {
+          "texture": "#steel_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        5,
+        13
+      ],
+      "to": [
+        14.5,
+        14.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel_worn"
+        },
+        "south": {
+          "texture": "#steel_worn"
+        },
+        "west": {
+          "texture": "#steel_worn"
+        },
+        "east": {
+          "texture": "#steel_worn"
+        },
+        "up": {
+          "texture": "#steel_worn"
+        },
+        "down": {
+          "texture": "#steel_worn"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        6,
+        2
+      ],
+      "to": [
+        14.5,
+        14.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel_worn"
+        },
+        "south": {
+          "texture": "#steel_worn"
+        },
+        "west": {
+          "texture": "#steel_worn"
+        },
+        "east": {
+          "texture": "#steel_worn"
+        },
+        "up": {
+          "texture": "#steel_worn"
+        },
+        "down": {
+          "texture": "#steel_worn"
+        }
+      }
+    }
+  ]
+}

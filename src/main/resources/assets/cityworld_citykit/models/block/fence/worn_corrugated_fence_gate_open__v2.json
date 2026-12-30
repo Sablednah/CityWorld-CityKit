@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_citykit:block/fence/worn_corrugated_fence_gate_open",
+  "textures": {
+    "pane": "cityworld_citykit:block/fence/worn_corrugated_fence_2"
+  }
+}

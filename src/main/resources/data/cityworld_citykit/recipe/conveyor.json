@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "SRS"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "S": "cityworld_citykit:ribbed_steel",
+    "X": "minecraft:dried_kelp"
+  },
+  "result": {
+    "id": "cityworld_citykit:conveyor",
+    "count": 6
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_citykit:block/mailbox_bank"
+    },
+    "facing=east": {
+      "model": "cityworld_citykit:block/mailbox_bank",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_citykit:block/mailbox_bank",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_citykit:block/mailbox_bank",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_citykit:block/crimson_open_platform"
+    },
+    "facing=east": {
+      "model": "cityworld_citykit:block/crimson_open_platform",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_citykit:block/crimson_open_platform",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_citykit:block/crimson_open_platform",
+      "y": 270
+    }
+  }
+}

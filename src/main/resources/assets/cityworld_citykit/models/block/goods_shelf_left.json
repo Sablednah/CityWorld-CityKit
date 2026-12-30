@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "white": "cityworld_citykit:block/shelf_white",
+    "edge": "cityworld_citykit:block/shelf_edge",
+    "plinth": "cityworld_citykit:block/unit_plinth",
+    "holes": "cityworld_citykit:block/peg_board",
+    "tins": "cityworld_citykit:block/goods_tins",
+    "cartons": "cityworld_citykit:block/goods_cartons",
+    "bottles": "cityworld_citykit:block/goods_bottles",
+    "crust": "cityworld_citykit:block/goods_crust",
+    "wicker": "cityworld_citykit:block/goods_wicker",
+    "plain": "cityworld_citykit:block/room_swatches",
+    "particle": "cityworld_citykit:block/shelf_white"
+  },
+  "elements": [
+    {
+      "from": [
+        15.25,
+        0,
+        0.9
+      ],
+      "to": [
+        16,
+        16,
+        15.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white"
+        },
+        "south": {
+          "texture": "#white"
+        },
+        "west": {
+          "texture": "#white"
+        },
+        "east": {
+          "texture": "#white"
+        },
+        "up": {
+          "texture": "#white"
+        },
+        "down": {
+          "texture": "#white"
+        }
+      }
+    }
+  ]
+}

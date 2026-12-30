@@ -1,0 +1,24 @@
+{
+  "block": "cityworld_citykit:whip_aerial[facing=*]",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "roof",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 2,
+  "group": "dressing/aerial"
+}

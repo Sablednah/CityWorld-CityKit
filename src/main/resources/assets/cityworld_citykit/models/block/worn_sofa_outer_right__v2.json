@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_citykit:block/worn_sofa_outer_right",
+  "textures": {
+    "fabric_worn": "cityworld_citykit:block/furniture/fabric_worn_2",
+    "particle": "cityworld_citykit:block/furniture/fabric_worn_2"
+  }
+}

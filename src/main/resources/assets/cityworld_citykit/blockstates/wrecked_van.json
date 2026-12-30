@@ -1,0 +1,1012 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back",
+        "askew": "false"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_l_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_r_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_l_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_r_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_l_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_r_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_l_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_r_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_r_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_r_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_r_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_l_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_r_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_l_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_r_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_l_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_r_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_l_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_r_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_r_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_r_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_r_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_l_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_r_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_l_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_r_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_l_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_r_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_l_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_r_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_r_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_l_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_r_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_r_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_l_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_r_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_r_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_l_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_r_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_l_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_r_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_l_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_r_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_l_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_r_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_l_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_r_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_r_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_l_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_r_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_r_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_l_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_r_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back",
+        "askew": "true"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_robbed_glass_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_burnt_glass_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_grown_glass_r_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_l_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/wrecked_van_sand_glass_r_back",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

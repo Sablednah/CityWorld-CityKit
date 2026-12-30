@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_citykit:block/pc"
+    },
+    "facing=east": {
+      "model": "cityworld_citykit:block/pc",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_citykit:block/pc",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_citykit:block/pc",
+      "y": 270
+    }
+  }
+}

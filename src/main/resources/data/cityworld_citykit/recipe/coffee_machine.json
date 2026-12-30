@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SUR"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "S": "cityworld_citykit:ribbed_steel",
+    "U": "minecraft:bucket"
+  },
+  "result": {
+    "id": "cityworld_citykit:coffee_machine",
+    "count": 1
+  }
+}

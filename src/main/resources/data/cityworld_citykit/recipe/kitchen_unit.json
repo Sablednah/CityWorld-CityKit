@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "WCW",
+    "WWW"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "T": "minecraft:smooth_stone_slab",
+    "W": "cityworld_citykit:white_composite_panel"
+  },
+  "result": {
+    "id": "cityworld_citykit:kitchen_unit",
+    "count": 2
+  }
+}

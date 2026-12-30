@@ -1,0 +1,28 @@
+{
+  "block": "cityworld_citykit:festoon_bracket",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "lowrise",
+    "neighborhood",
+    "midrise"
+  ],
+  "at": "overstreet:7-11",
+  "odds": 0.0207,
+  "count": 1,
+  "count_max": 1,
+  "lots": [
+    "RoadLot"
+  ],
+  "run": "span",
+  "fan": 3,
+  "spread": 4,
+  "group": "dressing/festoon"
+}

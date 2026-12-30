@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_citykit:block/green_marble",
+    "up": "cityworld_citykit:block/green_marble",
+    "north": "cityworld_citykit:block/green_marble_3",
+    "south": "cityworld_citykit:block/green_marble_3",
+    "west": "cityworld_citykit:block/green_marble_2",
+    "east": "cityworld_citykit:block/green_marble_2",
+    "particle": "cityworld_citykit:block/green_marble"
+  }
+}

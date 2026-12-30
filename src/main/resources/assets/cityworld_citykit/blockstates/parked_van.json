@@ -1,0 +1,404 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_front",
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_front",
+          "y": 90,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_front",
+          "y": 180,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_front",
+          "y": 270,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_back",
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_back",
+          "y": 90,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_back",
+          "y": 180,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_back",
+          "y": 270,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_glass_front",
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_glass_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_glass_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_glass_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_glass_front",
+          "y": 90,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_glass_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_glass_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_glass_front",
+          "y": 180,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_glass_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_glass_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_glass_front",
+          "y": 270,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_glass_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_glass_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_glass_back",
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_glass_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_glass_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_glass_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_glass_back",
+          "y": 90,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_glass_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_glass_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_glass_back",
+          "y": 180,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_glass_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_glass_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_van_white_glass_back",
+          "y": 270,
+          "weight": 5
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_silver_glass_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_blue_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_van_sand_glass_back",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:steel_post",
+  "result": {
+    "id": "cityworld_citykit:yagi_aerial",
+    "count": 1
+  }
+}

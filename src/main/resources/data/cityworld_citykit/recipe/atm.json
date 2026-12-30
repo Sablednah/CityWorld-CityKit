@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "SRS",
+    "SCS"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "S": "cityworld_citykit:ribbed_steel"
+  },
+  "result": {
+    "id": "cityworld_citykit:atm",
+    "count": 1
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mailbox_bank_case": "cityworld_citykit:block/mailbox_bank_case",
+    "mailbox_bank_doors": "cityworld_citykit:block/mailbox_bank_doors",
+    "particle": "cityworld_citykit:block/mailbox_bank_case"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        10.5
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_case"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    },
+    {
+      "from": [
+        0.25,
+        0.25,
+        10
+      ],
+      "to": [
+        7.75,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_doors"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    },
+    {
+      "from": [
+        8.25,
+        0.25,
+        10
+      ],
+      "to": [
+        15.75,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_doors"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    },
+    {
+      "from": [
+        0.25,
+        4.25,
+        10
+      ],
+      "to": [
+        7.75,
+        7.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_doors"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    },
+    {
+      "from": [
+        8.25,
+        4.25,
+        10
+      ],
+      "to": [
+        15.75,
+        7.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_doors"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    },
+    {
+      "from": [
+        0.25,
+        8.25,
+        10
+      ],
+      "to": [
+        7.75,
+        11.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_doors"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    },
+    {
+      "from": [
+        8.25,
+        8.25,
+        10
+      ],
+      "to": [
+        15.75,
+        11.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_doors"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    },
+    {
+      "from": [
+        0.25,
+        12.25,
+        10
+      ],
+      "to": [
+        7.75,
+        15.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_doors"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    },
+    {
+      "from": [
+        8.25,
+        12.25,
+        10
+      ],
+      "to": [
+        15.75,
+        15.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_bank_doors"
+        },
+        "south": {
+          "texture": "#mailbox_bank_case"
+        },
+        "west": {
+          "texture": "#mailbox_bank_case"
+        },
+        "east": {
+          "texture": "#mailbox_bank_case"
+        },
+        "up": {
+          "texture": "#mailbox_bank_case"
+        },
+        "down": {
+          "texture": "#mailbox_bank_case"
+        }
+      }
+    }
+  ]
+}

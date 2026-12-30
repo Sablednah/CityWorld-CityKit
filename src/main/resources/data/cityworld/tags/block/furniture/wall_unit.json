@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:wall_unit",
+    "cityworld_citykit:oak_wall_unit",
+    "cityworld_citykit:dark_wall_unit"
+  ]
+}

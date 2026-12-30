@@ -1,0 +1,167 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tiles": "cityworld_citykit:block/slate_tile",
+    "plane_s": "cityworld_citykit:block/slate_tile_roof_31",
+    "plane_n": "cityworld_citykit:block/slate_tile_roof_14",
+    "plane_w": "cityworld_citykit:block/slate_tile_roof_22",
+    "plane_e": "cityworld_citykit:block/slate_tile_roof_30",
+    "under": "minecraft:block/spruce_planks",
+    "particle": "cityworld_citykit:block/slate_tile"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8,
+        -3.313708498984761
+      ],
+      "to": [
+        16,
+        8,
+        19.31370849898476
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "x",
+        "angle": -45
+      },
+      "faces": {
+        "up": {
+          "texture": "#plane_s",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        -3.313708498984761
+      ],
+      "to": [
+        16,
+        8,
+        19.31370849898476
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      },
+      "faces": {
+        "up": {
+          "texture": "#plane_n",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -3.313708498984761,
+        8,
+        0
+      ],
+      "to": [
+        19.31370849898476,
+        8,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": -45
+      },
+      "faces": {
+        "up": {
+          "texture": "#plane_w",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -3.313708498984761,
+        8,
+        0
+      ],
+      "to": [
+        19.31370849898476,
+        8,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "up": {
+          "texture": "#plane_e",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#under",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

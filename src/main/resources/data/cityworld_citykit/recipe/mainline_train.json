@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_citykit:mainline_car",
+    "minecraft:redstone_block",
+    "minecraft:blast_furnace"
+  ],
+  "result": {
+    "id": "cityworld_citykit:mainline_train",
+    "count": 1
+  }
+}

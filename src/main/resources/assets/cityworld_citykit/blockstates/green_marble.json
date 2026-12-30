@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "cityworld_citykit:block/green_marble__m1"
+      },
+      {
+        "model": "cityworld_citykit:block/green_marble__m2"
+      },
+      {
+        "model": "cityworld_citykit:block/green_marble__m3"
+      },
+      {
+        "model": "cityworld_citykit:block/green_marble__m4"
+      },
+      {
+        "model": "cityworld_citykit:block/green_marble__m5"
+      },
+      {
+        "model": "cityworld_citykit:block/green_marble__m6"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "SRS",
+    "SUS"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "S": "cityworld_citykit:ribbed_steel",
+    "U": "minecraft:bucket"
+  },
+  "result": {
+    "id": "cityworld_citykit:gas_pump",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:stop",
+  "result": {
+    "id": "cityworld_citykit:tunnel_us",
+    "count": 1
+  }
+}

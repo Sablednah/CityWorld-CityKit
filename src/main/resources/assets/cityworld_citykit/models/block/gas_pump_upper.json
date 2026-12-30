@@ -1,0 +1,203 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "body": "cityworld_citykit:block/gas_pump_body",
+    "front_lower": "cityworld_citykit:block/gas_pump_front_lower",
+    "front_upper": "cityworld_citykit:block/gas_pump_front_upper",
+    "display": "cityworld_citykit:block/gas_pump_display",
+    "head": "cityworld_citykit:block/gas_pump_head",
+    "bay": "cityworld_citykit:block/gas_pump_bay",
+    "plinth": "cityworld_citykit:block/gas_pump_plinth",
+    "nozzle": "cityworld_citykit:block/gas_pump_nozzle",
+    "spout": "cityworld_citykit:block/gas_pump_spout",
+    "hose": "cityworld_citykit:block/gas_pump_hose",
+    "particle": "cityworld_citykit:block/gas_pump_body"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        7
+      ],
+      "to": [
+        12,
+        9,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front_upper"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        9
+      ],
+      "to": [
+        14.5,
+        9,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bay"
+        },
+        "south": {
+          "texture": "#bay"
+        },
+        "west": {
+          "texture": "#bay"
+        },
+        "east": {
+          "texture": "#bay"
+        },
+        "up": {
+          "texture": "#bay"
+        },
+        "down": {
+          "texture": "#bay"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        2.5,
+        6.9
+      ],
+      "to": [
+        10.5,
+        8,
+        7
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#display",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        9,
+        6
+      ],
+      "to": [
+        15,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#head"
+        },
+        "south": {
+          "texture": "#head"
+        },
+        "west": {
+          "texture": "#head"
+        },
+        "east": {
+          "texture": "#head"
+        },
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        0,
+        11.5
+      ],
+      "to": [
+        15,
+        6.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hose"
+        },
+        "south": {
+          "texture": "#hose"
+        },
+        "west": {
+          "texture": "#hose"
+        },
+        "east": {
+          "texture": "#hose"
+        },
+        "up": {
+          "texture": "#hose"
+        },
+        "down": {
+          "texture": "#hose"
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        6.5,
+        11.5
+      ],
+      "to": [
+        15,
+        7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hose"
+        },
+        "south": {
+          "texture": "#hose"
+        },
+        "west": {
+          "texture": "#hose"
+        },
+        "east": {
+          "texture": "#hose"
+        },
+        "up": {
+          "texture": "#hose"
+        },
+        "down": {
+          "texture": "#hose"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "block": "cityworld_citykit:graffiti",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "shopping"
+  ],
+  "at": "facade:1-2",
+  "odds": 0.045,
+  "count": 1,
+  "count_max": 1,
+  "row": 2,
+  "group": "dressing/graffiti"
+}

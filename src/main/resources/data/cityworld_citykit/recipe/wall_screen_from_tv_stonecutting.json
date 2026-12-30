@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:tv",
+  "result": {
+    "id": "cityworld_citykit:wall_screen",
+    "count": 1
+  }
+}

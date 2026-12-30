@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:oak_open_stairs",
+    "cityworld_citykit:oak_closed_stairs",
+    "cityworld_citykit:spruce_open_stairs",
+    "cityworld_citykit:spruce_closed_stairs",
+    "cityworld_citykit:birch_open_stairs",
+    "cityworld_citykit:birch_closed_stairs",
+    "cityworld_citykit:jungle_open_stairs",
+    "cityworld_citykit:jungle_closed_stairs",
+    "cityworld_citykit:acacia_open_stairs",
+    "cityworld_citykit:acacia_closed_stairs",
+    "cityworld_citykit:dark_oak_open_stairs",
+    "cityworld_citykit:dark_oak_closed_stairs",
+    "cityworld_citykit:mangrove_open_stairs",
+    "cityworld_citykit:mangrove_closed_stairs",
+    "cityworld_citykit:cherry_open_stairs",
+    "cityworld_citykit:cherry_closed_stairs",
+    "cityworld_citykit:bamboo_open_stairs",
+    "cityworld_citykit:bamboo_closed_stairs",
+    "cityworld_citykit:pale_oak_open_stairs",
+    "cityworld_citykit:pale_oak_closed_stairs"
+  ]
+}

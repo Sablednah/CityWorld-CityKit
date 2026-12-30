@@ -1,0 +1,22 @@
+{
+  "block": "cityworld_citykit:cable_bracket[size=*]",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "industrial"
+  ],
+  "at": "gap:8",
+  "odds": 0.4608,
+  "count": 2,
+  "count_max": 3,
+  "lift": 8,
+  "run": "span",
+  "group": "dressing/cable"
+}

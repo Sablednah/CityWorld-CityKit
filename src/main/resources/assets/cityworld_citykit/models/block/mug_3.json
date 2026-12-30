@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "mug": "cityworld_citykit:block/mug_3",
+    "top": "cityworld_citykit:block/mug_top_3",
+    "particle": "cityworld_citykit:block/mug_3"
+  },
+  "elements": [
+    {
+      "from": [
+        6.75,
+        0,
+        6.75
+      ],
+      "to": [
+        9.5,
+        3,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mug"
+        },
+        "south": {
+          "texture": "#mug"
+        },
+        "west": {
+          "texture": "#mug"
+        },
+        "east": {
+          "texture": "#mug"
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#mug"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0.6,
+        7.75
+      ],
+      "to": [
+        6.75,
+        1,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mug"
+        },
+        "south": {
+          "texture": "#mug"
+        },
+        "west": {
+          "texture": "#mug"
+        },
+        "up": {
+          "texture": "#mug"
+        },
+        "down": {
+          "texture": "#mug"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        7.75
+      ],
+      "to": [
+        6.75,
+        2.4,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mug"
+        },
+        "south": {
+          "texture": "#mug"
+        },
+        "west": {
+          "texture": "#mug"
+        },
+        "up": {
+          "texture": "#mug"
+        },
+        "down": {
+          "texture": "#mug"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        0.6,
+        7.75
+      ],
+      "to": [
+        6,
+        2.4,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mug"
+        },
+        "south": {
+          "texture": "#mug"
+        },
+        "west": {
+          "texture": "#mug"
+        },
+        "east": {
+          "texture": "#mug"
+        },
+        "up": {
+          "texture": "#mug"
+        },
+        "down": {
+          "texture": "#mug"
+        }
+      }
+    }
+  ]
+}

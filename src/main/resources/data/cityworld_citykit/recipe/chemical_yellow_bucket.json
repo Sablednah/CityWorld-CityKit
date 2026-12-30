@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bucket",
+    "minecraft:slime_ball",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "cityworld_citykit:chemical_yellow_bucket",
+    "count": 1
+  }
+}

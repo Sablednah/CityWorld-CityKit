@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:bamboo_planks",
+  "result": {
+    "id": "cityworld_citykit:bamboo_closed_balcony",
+    "count": 2
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "block": "cityworld_citykit:garbage_can{LootTable:\"cityworld_citykit:chests/garbage_can\"}",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "gap",
+  "odds": 0.2,
+  "count": 1,
+  "count_max": 1,
+  "row": 2,
+  "group": "dressing/rubbish"
+}

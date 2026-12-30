@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WCW"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "W": "cityworld_citykit:white_composite_panel"
+  },
+  "result": {
+    "id": "cityworld_citykit:wall_unit",
+    "count": 2
+  }
+}

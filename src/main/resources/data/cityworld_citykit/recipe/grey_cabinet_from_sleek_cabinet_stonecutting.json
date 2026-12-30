@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:sleek_cabinet",
+  "result": {
+    "id": "cityworld_citykit:grey_cabinet",
+    "count": 1
+  }
+}

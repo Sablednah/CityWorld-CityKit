@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "type=bottom": [
+      {
+        "model": "cityworld_citykit:block/paving_slab__m1"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab__m2"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab__m3"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab__m4"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab__m5"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab__m6"
+      }
+    ],
+    "type=top": [
+      {
+        "model": "cityworld_citykit:block/paving_slab_top__m1"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab_top__m2"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab_top__m3"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab_top__m4"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab_top__m5"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slab_top__m6"
+      }
+    ],
+    "type=double": [
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m1"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m2"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m3"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m4"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m5"
+      },
+      {
+        "model": "cityworld_citykit:block/paving_slabs__m6"
+      }
+    ]
+  }
+}

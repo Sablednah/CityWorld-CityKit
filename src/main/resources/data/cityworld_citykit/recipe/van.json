@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_citykit:car",
+    "minecraft:chest"
+  ],
+  "result": {
+    "id": "cityworld_citykit:van",
+    "count": 1
+  }
+}

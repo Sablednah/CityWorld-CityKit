@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:boxed_pallet",
+    "cityworld_citykit:sack_pallet",
+    "cityworld_citykit:drum_pallet"
+  ]
+}

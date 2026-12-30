@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,toggle=false": {
+      "model": "cityworld_citykit:block/warped_closed_railing"
+    },
+    "facing=north,toggle=true": {
+      "model": "cityworld_citykit:block/warped_closed_railing_left"
+    },
+    "facing=east,toggle=false": {
+      "model": "cityworld_citykit:block/warped_closed_railing",
+      "y": 90
+    },
+    "facing=east,toggle=true": {
+      "model": "cityworld_citykit:block/warped_closed_railing_left",
+      "y": 90
+    },
+    "facing=south,toggle=false": {
+      "model": "cityworld_citykit:block/warped_closed_railing",
+      "y": 180
+    },
+    "facing=south,toggle=true": {
+      "model": "cityworld_citykit:block/warped_closed_railing_left",
+      "y": 180
+    },
+    "facing=west,toggle=false": {
+      "model": "cityworld_citykit:block/warped_closed_railing",
+      "y": 270
+    },
+    "facing=west,toggle=true": {
+      "model": "cityworld_citykit:block/warped_closed_railing_left",
+      "y": 270
+    }
+  }
+}

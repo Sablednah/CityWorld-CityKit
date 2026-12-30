@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:crt_terminal",
+    "cityworld_citykit:desktop_computer",
+    "cityworld_citykit:workstation",
+    "cityworld_citykit:laptop",
+    "cityworld_citykit:paper_tray",
+    "cityworld_citykit:desk_organiser",
+    "cityworld_citykit:mug",
+    "cityworld_citykit:folder_stack",
+    "cityworld_citykit:desk_lamp"
+  ]
+}

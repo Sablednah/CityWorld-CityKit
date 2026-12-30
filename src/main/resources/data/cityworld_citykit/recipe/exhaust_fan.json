@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BSB",
+    " B "
+  ],
+  "key": {
+    "B": "minecraft:iron_bars",
+    "S": "cityworld_citykit:ribbed_steel"
+  },
+  "result": {
+    "id": "cityworld_citykit:exhaust_fan",
+    "count": 2
+  }
+}

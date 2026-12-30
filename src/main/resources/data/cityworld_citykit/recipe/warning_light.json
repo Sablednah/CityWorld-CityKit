@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "S"
+  ],
+  "key": {
+    "S": "cityworld_citykit:ribbed_steel",
+    "X": "minecraft:redstone_torch"
+  },
+  "result": {
+    "id": "cityworld_citykit:warning_light",
+    "count": 2
+  }
+}

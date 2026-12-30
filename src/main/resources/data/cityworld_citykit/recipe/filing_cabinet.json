@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "S": "cityworld_citykit:ribbed_steel"
+  },
+  "result": {
+    "id": "cityworld_citykit:filing_cabinet",
+    "count": 1
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "white_mailbox_body": "cityworld_citykit:block/white_mailbox_body",
+    "white_mailbox_door": "cityworld_citykit:block/white_mailbox_door",
+    "white_paint": "cityworld_citykit:block/white_paint",
+    "mailbox_flag": "cityworld_citykit:block/mailbox_flag",
+    "black_gloss": "cityworld_citykit:block/black_gloss",
+    "particle": "cityworld_citykit:block/white_mailbox_body"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        9.0,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_paint"
+        },
+        "south": {
+          "texture": "#white_paint"
+        },
+        "west": {
+          "texture": "#white_paint"
+        },
+        "east": {
+          "texture": "#white_paint"
+        },
+        "up": {
+          "texture": "#white_paint"
+        },
+        "down": {
+          "texture": "#white_paint"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        9.0,
+        4
+      ],
+      "to": [
+        10,
+        9.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_paint"
+        },
+        "south": {
+          "texture": "#white_paint"
+        },
+        "west": {
+          "texture": "#white_paint"
+        },
+        "east": {
+          "texture": "#white_paint"
+        },
+        "up": {
+          "texture": "#white_paint"
+        },
+        "down": {
+          "texture": "#white_paint"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        9.5,
+        3
+      ],
+      "to": [
+        11,
+        13.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_mailbox_door"
+        },
+        "south": {
+          "texture": "#white_mailbox_door"
+        },
+        "west": {
+          "texture": "#white_mailbox_body"
+        },
+        "east": {
+          "texture": "#white_mailbox_body"
+        },
+        "up": {
+          "texture": "#white_mailbox_body"
+        },
+        "down": {
+          "texture": "#white_mailbox_body"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        13.5,
+        3
+      ],
+      "to": [
+        10.5,
+        14.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_mailbox_door"
+        },
+        "south": {
+          "texture": "#white_mailbox_door"
+        },
+        "west": {
+          "texture": "#white_mailbox_body"
+        },
+        "east": {
+          "texture": "#white_mailbox_body"
+        },
+        "up": {
+          "texture": "#white_mailbox_body"
+        },
+        "down": {
+          "texture": "#white_mailbox_body"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        14.5,
+        3
+      ],
+      "to": [
+        9.5,
+        15.25,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_mailbox_door"
+        },
+        "south": {
+          "texture": "#white_mailbox_door"
+        },
+        "west": {
+          "texture": "#white_mailbox_body"
+        },
+        "east": {
+          "texture": "#white_mailbox_body"
+        },
+        "up": {
+          "texture": "#white_mailbox_body"
+        },
+        "down": {
+          "texture": "#white_mailbox_body"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        13.25,
+        2.5
+      ],
+      "to": [
+        8.5,
+        14.0,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#black_gloss"
+        },
+        "south": {
+          "texture": "#black_gloss"
+        },
+        "west": {
+          "texture": "#black_gloss"
+        },
+        "east": {
+          "texture": "#black_gloss"
+        },
+        "up": {
+          "texture": "#black_gloss"
+        },
+        "down": {
+          "texture": "#black_gloss"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        11.0,
+        5.5
+      ],
+      "to": [
+        5,
+        15.0,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_flag"
+        },
+        "south": {
+          "texture": "#mailbox_flag"
+        },
+        "west": {
+          "texture": "#mailbox_flag"
+        },
+        "east": {
+          "texture": "#mailbox_flag"
+        },
+        "up": {
+          "texture": "#mailbox_flag"
+        },
+        "down": {
+          "texture": "#mailbox_flag"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        14.0,
+        3.5
+      ],
+      "to": [
+        5,
+        16.0,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mailbox_flag"
+        },
+        "south": {
+          "texture": "#mailbox_flag"
+        },
+        "west": {
+          "texture": "#mailbox_flag"
+        },
+        "east": {
+          "texture": "#mailbox_flag"
+        },
+        "up": {
+          "texture": "#mailbox_flag"
+        },
+        "down": {
+          "texture": "#mailbox_flag"
+        }
+      }
+    }
+  ]
+}

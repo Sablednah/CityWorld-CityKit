@@ -1,0 +1,14 @@
+{
+  "block": "cityworld_citykit:wrecked_van",
+  "at": "roadway:4-4",
+  "odds": 0.06,
+  "lots": [
+    "road"
+  ],
+  "styles": [
+    "apocalypse",
+    "destroyed"
+  ],
+  "count": 1,
+  "group": "dressing/wreck"
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_citykit:block/paper_tray"
+    },
+    "facing=east": {
+      "model": "cityworld_citykit:block/paper_tray",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_citykit:block/paper_tray",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_citykit:block/paper_tray",
+      "y": 270
+    }
+  }
+}

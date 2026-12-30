@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lamp_pole": "cityworld_citykit:block/lamp_pole",
+    "give_way": "cityworld_citykit:block/give_way",
+    "give_way_back": "cityworld_citykit:block/give_way_back",
+    "particle": "cityworld_citykit:block/lamp_pole"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lamp_pole"
+        },
+        "south": {
+          "texture": "#lamp_pole"
+        },
+        "west": {
+          "texture": "#lamp_pole"
+        },
+        "east": {
+          "texture": "#lamp_pole"
+        },
+        "up": {
+          "texture": "#lamp_pole"
+        },
+        "down": {
+          "texture": "#lamp_pole"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        1,
+        6.5
+      ],
+      "to": [
+        15,
+        14,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#give_way",
+          "uv": [
+            1,
+            1,
+            15,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#give_way_back",
+          "uv": [
+            1,
+            1,
+            15,
+            14
+          ]
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

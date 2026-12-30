@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:chainlink_fence",
+  "result": {
+    "id": "cityworld_citykit:worn_sheet_fence_gate",
+    "count": 1
+  }
+}

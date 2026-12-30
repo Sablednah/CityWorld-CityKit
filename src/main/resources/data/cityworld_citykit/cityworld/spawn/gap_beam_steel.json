@@ -1,0 +1,25 @@
+{
+  "block": "cityworld_citykit:steel_truss",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "highrise",
+    "lowrise"
+  ],
+  "at": "gap:6",
+  "odds": 0.225,
+  "count": 1,
+  "count_max": 1,
+  "row": 16,
+  "lift": 12,
+  "run": "across",
+  "group": "dressing/girder"
+}

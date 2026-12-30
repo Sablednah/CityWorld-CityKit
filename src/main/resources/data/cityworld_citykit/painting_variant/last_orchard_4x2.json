@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_citykit:last_orchard_4x2",
+  "width": 4,
+  "height": 2,
+  "title": {
+    "text": "The Last Orchard",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: City Kit",
+    "color": "gray"
+  }
+}

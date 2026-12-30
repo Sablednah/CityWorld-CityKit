@@ -1,0 +1,24 @@
+{
+  "block": "cityworld_citykit:cable_bracket[size=*]",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "construction"
+  ],
+  "at": "overstreet:8-20",
+  "odds": 0.1584,
+  "count": 1,
+  "count_max": 2,
+  "lots": [
+    "RoadLot"
+  ],
+  "run": "span",
+  "group": "dressing/cable"
+}

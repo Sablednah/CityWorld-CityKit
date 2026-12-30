@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "SRS",
+    "SAS"
+  ],
+  "key": {
+    "A": "minecraft:paper",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "S": "cityworld_citykit:ribbed_steel"
+  },
+  "result": {
+    "id": "cityworld_citykit:photocopier",
+    "count": 1
+  }
+}

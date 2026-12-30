@@ -1,0 +1,23 @@
+{
+  "block": "cityworld_citykit:power_cable",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "industrial"
+  ],
+  "at": "gap:6",
+  "odds": 0.144,
+  "count": 1,
+  "count_max": 2,
+  "row": 16,
+  "lift": 8,
+  "run": "across",
+  "group": "dressing/cable"
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_citykit:block/dark_concrete",
+    "up": "cityworld_citykit:block/dark_concrete",
+    "north": "cityworld_citykit:block/dark_concrete_2",
+    "south": "cityworld_citykit:block/dark_concrete_2",
+    "west": "cityworld_citykit:block/dark_concrete_3",
+    "east": "cityworld_citykit:block/dark_concrete_3",
+    "particle": "cityworld_citykit:block/dark_concrete"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "cityworld_citykit:block/sack_pallet_0"
+      },
+      {
+        "model": "cityworld_citykit:block/sack_pallet_1"
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "cityworld_citykit:block/sack_pallet_0",
+        "y": 90
+      },
+      {
+        "model": "cityworld_citykit:block/sack_pallet_1",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "cityworld_citykit:block/sack_pallet_0",
+        "y": 180
+      },
+      {
+        "model": "cityworld_citykit:block/sack_pallet_1",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "cityworld_citykit:block/sack_pallet_0",
+        "y": 270
+      },
+      {
+        "model": "cityworld_citykit:block/sack_pallet_1",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:glowstone_dust",
+    "S": "cityworld_citykit:ribbed_steel"
+  },
+  "result": {
+    "id": "cityworld_citykit:strip_light",
+    "count": 4
+  }
+}

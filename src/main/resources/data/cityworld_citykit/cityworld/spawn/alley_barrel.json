@@ -1,0 +1,24 @@
+{
+  "block": "minecraft:barrel[facing=up]",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "alley",
+  "odds": 0.225,
+  "count": 1,
+  "count_max": 1,
+  "group": "dressing/rubbish"
+}

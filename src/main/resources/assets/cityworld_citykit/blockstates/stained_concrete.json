@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "cityworld_citykit:block/stained_concrete__m1"
+      },
+      {
+        "model": "cityworld_citykit:block/stained_concrete__m2"
+      },
+      {
+        "model": "cityworld_citykit:block/stained_concrete__m3"
+      },
+      {
+        "model": "cityworld_citykit:block/stained_concrete__m4"
+      },
+      {
+        "model": "cityworld_citykit:block/stained_concrete__m5"
+      },
+      {
+        "model": "cityworld_citykit:block/stained_concrete__m6"
+      }
+    ]
+  }
+}

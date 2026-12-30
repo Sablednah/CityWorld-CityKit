@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X  ",
+    "XXX",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "X": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "cityworld_citykit:sofa",
+    "count": 1
+  }
+}

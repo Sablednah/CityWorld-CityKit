@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "SXS",
+    "SSS"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "S": "cityworld_citykit:ribbed_steel",
+    "X": "minecraft:lever"
+  },
+  "result": {
+    "id": "cityworld_citykit:control_cabinet",
+    "count": 1
+  }
+}

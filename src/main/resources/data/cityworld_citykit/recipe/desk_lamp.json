@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DS",
+    " S"
+  ],
+  "key": {
+    "D": "minecraft:glowstone_dust",
+    "S": "cityworld_citykit:ribbed_steel"
+  },
+  "result": {
+    "id": "cityworld_citykit:desk_lamp",
+    "count": 1
+  }
+}

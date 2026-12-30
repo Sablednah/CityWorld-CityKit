@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:mangrove_planks",
+  "result": {
+    "id": "cityworld_citykit:mangrove_open_balcony",
+    "count": 2
+  }
+}

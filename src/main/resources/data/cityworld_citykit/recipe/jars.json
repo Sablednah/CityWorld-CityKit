@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "X"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "X": "minecraft:glass"
+  },
+  "result": {
+    "id": "cityworld_citykit:jars",
+    "count": 2
+  }
+}

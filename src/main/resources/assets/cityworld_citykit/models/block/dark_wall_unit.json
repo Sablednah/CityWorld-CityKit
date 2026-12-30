@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "cityworld_citykit:block/wall_unit_front_dark",
+    "side": "cityworld_citykit:block/unit_side_dark",
+    "chrome": "cityworld_citykit:block/chrome",
+    "particle": "cityworld_citykit:block/wall_unit_front_dark"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        6,
+        9
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

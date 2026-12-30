@@ -1,0 +1,21 @@
+{
+  "block": "cityworld_citykit:vending_machine",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise"
+  ],
+  "at": "alley",
+  "odds": 0.125,
+  "count": 1,
+  "count_max": 1,
+  "group": "dressing/vending"
+}

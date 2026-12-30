@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "IXI",
+    " I "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "X": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "cityworld_citykit:ribbed_steel",
+    "count": 8
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W ",
+    "WW"
+  ],
+  "key": {
+    "W": "cityworld_citykit:white_composite_panel"
+  },
+  "result": {
+    "id": "cityworld_citykit:plastic_chair",
+    "count": 2
+  }
+}

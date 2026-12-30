@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "U",
+    "W"
+  ],
+  "key": {
+    "U": "minecraft:bucket",
+    "W": "cityworld_citykit:white_composite_panel",
+    "X": "minecraft:glass"
+  },
+  "result": {
+    "id": "cityworld_citykit:water_cooler",
+    "count": 1
+  }
+}

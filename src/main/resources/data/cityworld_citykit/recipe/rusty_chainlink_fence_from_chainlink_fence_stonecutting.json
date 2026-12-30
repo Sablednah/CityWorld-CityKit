@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:chainlink_fence",
+  "result": {
+    "id": "cityworld_citykit:rusty_chainlink_fence",
+    "count": 1
+  }
+}

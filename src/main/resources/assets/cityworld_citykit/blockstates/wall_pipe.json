@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cityworld_citykit:block/wall_pipe"
+    },
+    "facing=east": {
+      "model": "cityworld_citykit:block/wall_pipe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cityworld_citykit:block/wall_pipe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cityworld_citykit:block/wall_pipe",
+      "y": 270
+    }
+  }
+}

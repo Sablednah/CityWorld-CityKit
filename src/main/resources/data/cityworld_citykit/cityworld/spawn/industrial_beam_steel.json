@@ -1,0 +1,25 @@
+{
+  "block": "cityworld_citykit:steel_truss",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "industrial"
+  ],
+  "at": "overstreet:11-22",
+  "odds": 0.2475,
+  "count": 1,
+  "count_max": 1,
+  "lots": [
+    "RoadLot"
+  ],
+  "row": 24,
+  "run": "across",
+  "group": "dressing/girder"
+}

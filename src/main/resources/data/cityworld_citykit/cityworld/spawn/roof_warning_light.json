@@ -1,0 +1,27 @@
+{
+  "block": "cityworld_citykit:warning_light",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction",
+    "highrise",
+    "municipal",
+    "shopping"
+  ],
+  "at": "roof:40",
+  "odds": 0.525,
+  "count": 1,
+  "count_max": 1,
+  "group": "dressing/warning_light"
+}

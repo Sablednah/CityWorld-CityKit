@@ -1,0 +1,24 @@
+{
+  "where": {
+    "tiers": [
+      "side"
+    ],
+    "districts": [
+      "lowrise",
+      "midrise"
+    ],
+    "styles": [
+      "modern",
+      "apocalypse",
+      "classic",
+      "flooded",
+      "metro",
+      "sparse",
+      "destroyed"
+    ]
+  },
+  "surface": {
+    "cityworld_citykit:asphalt": 80,
+    "cityworld_citykit:asphalt_pothole": 1
+  }
+}

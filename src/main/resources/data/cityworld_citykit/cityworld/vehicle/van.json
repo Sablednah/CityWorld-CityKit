@@ -1,0 +1,17 @@
+{
+  "vehicle": "cityworld_citykit:van",
+  "kind": "car",
+  "weight": 0.25,
+  "paints": [
+    "white",
+    "white",
+    "white",
+    "white",
+    "white",
+    "silver",
+    "silver",
+    "blue",
+    "sand"
+  ],
+  "data": "{PersistenceRequired:1b,Paint:\"{paint}\"}"
+}

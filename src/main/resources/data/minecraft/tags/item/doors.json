@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:glass_door",
+    "cityworld_citykit:stall_door",
+    "cityworld_citykit:blue_stall_door",
+    "cityworld_citykit:cell_door"
+  ]
+}

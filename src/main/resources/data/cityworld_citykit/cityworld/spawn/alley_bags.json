@@ -1,0 +1,24 @@
+{
+  "block": "cityworld_citykit:rubbish_bags[bags=*]",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "alley",
+  "odds": 0.375,
+  "count": 1,
+  "count_max": 3,
+  "group": "dressing/rubbish"
+}

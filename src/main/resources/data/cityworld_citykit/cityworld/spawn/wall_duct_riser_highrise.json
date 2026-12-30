@@ -1,0 +1,23 @@
+{
+  "block": "cityworld_citykit:wall_duct",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "highrise"
+  ],
+  "at": "facade:8-250",
+  "odds": 0.025,
+  "count": 1,
+  "count_max": 1,
+  "stack": 4,
+  "per": 40,
+  "whole": true,
+  "group": "dressing/duct"
+}

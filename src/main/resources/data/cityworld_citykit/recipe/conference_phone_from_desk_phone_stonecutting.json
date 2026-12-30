@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:desk_phone",
+  "result": {
+    "id": "cityworld_citykit:conference_phone",
+    "count": 1
+  }
+}

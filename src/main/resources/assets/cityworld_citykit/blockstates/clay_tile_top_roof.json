@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "east=false,north=false,south=false,west=false": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_flat"
+    },
+    "east=false,north=true,south=false,west=false": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_n"
+    },
+    "east=false,north=false,south=true,west=false": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_s"
+    },
+    "east=false,north=true,south=true,west=false": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_ns"
+    },
+    "east=true,north=false,south=false,west=false": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_e"
+    },
+    "east=true,north=true,south=false,west=false": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_ne"
+    },
+    "east=true,north=false,south=true,west=false": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_se"
+    },
+    "east=true,north=true,south=true,west=false": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_nse"
+    },
+    "east=false,north=false,south=false,west=true": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_w"
+    },
+    "east=false,north=true,south=false,west=true": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_nw"
+    },
+    "east=false,north=false,south=true,west=true": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_sw"
+    },
+    "east=false,north=true,south=true,west=true": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_nsw"
+    },
+    "east=true,north=false,south=false,west=true": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_ew"
+    },
+    "east=true,north=true,south=false,west=true": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_new"
+    },
+    "east=true,north=false,south=true,west=true": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_sew"
+    },
+    "east=true,north=true,south=true,west=true": {
+      "model": "cityworld_citykit:block/clay_tile_top_roof_nsew"
+    }
+  }
+}

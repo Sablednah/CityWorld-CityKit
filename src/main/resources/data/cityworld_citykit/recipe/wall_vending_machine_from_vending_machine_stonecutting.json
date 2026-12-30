@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:vending_machine",
+  "result": {
+    "id": "cityworld_citykit:wall_vending_machine",
+    "count": 1
+  }
+}

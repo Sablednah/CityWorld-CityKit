@@ -1,0 +1,20 @@
+{
+  "block": "minecraft:lightning_rod",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "highrise"
+  ],
+  "at": "roof",
+  "odds": 0.075,
+  "count": 1,
+  "count_max": 1,
+  "group": "dressing/aerial"
+}

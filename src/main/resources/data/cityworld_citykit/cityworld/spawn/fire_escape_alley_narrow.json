@@ -1,0 +1,27 @@
+{
+  "structure": "cityworld_citykit:fire_escape/narrow_middle",
+  "structure_bottom": "cityworld_citykit:fire_escape/narrow_bottom",
+  "structure_top": "cityworld_citykit:fire_escape/narrow_top",
+  "every": 4,
+  "stack": 16,
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial"
+  ],
+  "at": "alley",
+  "odds": 0.2333,
+  "count": 1,
+  "count_max": 2,
+  "group": "dressing/fire_escape"
+}

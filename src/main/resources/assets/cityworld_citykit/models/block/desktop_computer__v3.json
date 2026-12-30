@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_citykit:block/desktop_computer",
+  "textures": {
+    "crt_screen": "cityworld_citykit:block/furniture/crt_screen_3"
+  }
+}

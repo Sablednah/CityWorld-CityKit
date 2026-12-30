@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "cityworld_citykit:block/folding_table"
+      },
+      {
+        "model": "cityworld_citykit:block/folding_table__v2"
+      },
+      {
+        "model": "cityworld_citykit:block/folding_table__v3"
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "cityworld_citykit:block/folding_table",
+        "y": 90
+      },
+      {
+        "model": "cityworld_citykit:block/folding_table__v2",
+        "y": 90
+      },
+      {
+        "model": "cityworld_citykit:block/folding_table__v3",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "cityworld_citykit:block/folding_table",
+        "y": 180
+      },
+      {
+        "model": "cityworld_citykit:block/folding_table__v2",
+        "y": 180
+      },
+      {
+        "model": "cityworld_citykit:block/folding_table__v3",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "cityworld_citykit:block/folding_table",
+        "y": 270
+      },
+      {
+        "model": "cityworld_citykit:block/folding_table__v2",
+        "y": 270
+      },
+      {
+        "model": "cityworld_citykit:block/folding_table__v3",
+        "y": 270
+      }
+    ]
+  }
+}

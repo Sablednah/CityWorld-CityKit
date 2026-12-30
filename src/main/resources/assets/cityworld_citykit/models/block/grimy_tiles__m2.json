@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_citykit:block/grimy_tiles",
+    "up": "cityworld_citykit:block/grimy_tiles",
+    "north": "cityworld_citykit:block/grimy_tiles_3",
+    "south": "cityworld_citykit:block/grimy_tiles_3",
+    "west": "cityworld_citykit:block/grimy_tiles_2",
+    "east": "cityworld_citykit:block/grimy_tiles_2",
+    "particle": "cityworld_citykit:block/grimy_tiles"
+  }
+}

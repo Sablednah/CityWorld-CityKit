@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L  ",
+    "LLL",
+    "PPP"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "cityworld_citykit:leather_sofa",
+    "count": 1
+  }
+}

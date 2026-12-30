@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_desk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cityworld_citykit:desk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cityworld_citykit:workstation"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_desk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cityworld_citykit:workstation"
+    ]
+  }
+}

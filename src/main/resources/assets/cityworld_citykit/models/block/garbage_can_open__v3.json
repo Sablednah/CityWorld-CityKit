@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_citykit:block/garbage_can_open",
+  "textures": {
+    "inside": "cityworld_citykit:block/clutter/bin_rubbish_3"
+  }
+}

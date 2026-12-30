@@ -1,0 +1,13 @@
+{
+  "asset_id": "cityworld_citykit:green_room_1x2",
+  "width": 1,
+  "height": 2,
+  "title": {
+    "text": "The Green Room",
+    "color": "yellow"
+  },
+  "author": {
+    "text": "CityWorld: City Kit",
+    "color": "gray"
+  }
+}

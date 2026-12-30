@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:after_rain_3x3",
+    "cityworld_citykit:bonsai_1x1",
+    "cityworld_citykit:boxing_night_2x2",
+    "cityworld_citykit:green_room_1x2",
+    "cityworld_citykit:koi_1x1",
+    "cityworld_citykit:last_bowl_2x1",
+    "cityworld_citykit:last_light_1x1",
+    "cityworld_citykit:last_orchard_4x2",
+    "cityworld_citykit:missing_cat_1x1",
+    "cityworld_citykit:moon_pond_2x2",
+    "cityworld_citykit:moth_1x1",
+    "cityworld_citykit:oranges_1x1",
+    "cityworld_citykit:remembered_mountain_1x2",
+    "cityworld_citykit:specimen_09_2x3",
+    "cityworld_citykit:sunset_wires_2x1",
+    "cityworld_citykit:tea_break_1x1",
+    "cityworld_citykit:transit_map_2x1"
+  ]
+}

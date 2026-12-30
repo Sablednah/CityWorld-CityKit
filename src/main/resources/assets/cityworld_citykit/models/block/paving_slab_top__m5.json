@@ -1,0 +1,9 @@
+{
+  "parent": "cityworld_citykit:block/paving_slab_top",
+  "textures": {
+    "bottom": "cityworld_citykit:block/paving_slabs_3",
+    "side": "cityworld_citykit:block/paving_slabs",
+    "top": "cityworld_citykit:block/paving_slabs_2",
+    "particle": "cityworld_citykit:block/paving_slabs"
+  }
+}

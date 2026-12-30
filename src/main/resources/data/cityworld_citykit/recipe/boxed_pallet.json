@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cityworld_citykit:pallet",
+    "cityworld_citykit:cardboard_boxes"
+  ],
+  "result": {
+    "id": "cityworld_citykit:boxed_pallet",
+    "count": 1
+  }
+}

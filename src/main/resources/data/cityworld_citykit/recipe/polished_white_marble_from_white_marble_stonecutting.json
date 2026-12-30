@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:white_marble",
+  "result": {
+    "id": "cityworld_citykit:polished_white_marble",
+    "count": 1
+  }
+}

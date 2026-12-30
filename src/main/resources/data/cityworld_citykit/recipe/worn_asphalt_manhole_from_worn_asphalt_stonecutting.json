@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:worn_asphalt",
+  "result": {
+    "id": "cityworld_citykit:worn_asphalt_manhole",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": "#minecraft:wooden_slabs"
+  },
+  "result": {
+    "id": "cityworld_citykit:pallet",
+    "count": 2
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "kerb": "cityworld_citykit:block/kerb",
+    "kerb_top": "cityworld_citykit:block/kerb_top",
+    "particle": "cityworld_citykit:block/kerb"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kerb"
+        },
+        "south": {
+          "texture": "#kerb"
+        },
+        "west": {
+          "texture": "#kerb"
+        },
+        "east": {
+          "texture": "#kerb"
+        },
+        "up": {
+          "texture": "#kerb_top"
+        },
+        "down": {
+          "texture": "#kerb_top"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        5
+      ],
+      "to": [
+        5,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kerb"
+        },
+        "south": {
+          "texture": "#kerb"
+        },
+        "west": {
+          "texture": "#kerb"
+        },
+        "east": {
+          "texture": "#kerb"
+        },
+        "up": {
+          "texture": "#kerb_top"
+        },
+        "down": {
+          "texture": "#kerb_top"
+        }
+      }
+    }
+  ]
+}

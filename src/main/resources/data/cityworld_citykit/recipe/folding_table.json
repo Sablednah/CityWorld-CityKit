@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "N N"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "W": "cityworld_citykit:white_composite_panel"
+  },
+  "result": {
+    "id": "cityworld_citykit:folding_table",
+    "count": 2
+  }
+}

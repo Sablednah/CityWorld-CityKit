@@ -1,0 +1,101 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "atm_side": "cityworld_citykit:block/atm_side",
+    "atm_front": "cityworld_citykit:block/atm_front",
+    "atm_screen": "cityworld_citykit:block/atm_screen",
+    "atm_keys": "cityworld_citykit:block/atm_keys",
+    "particle": "cityworld_citykit:block/atm_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        5
+      ],
+      "to": [
+        15,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atm_front"
+        },
+        "south": {
+          "texture": "#atm_side"
+        },
+        "west": {
+          "texture": "#atm_side"
+        },
+        "east": {
+          "texture": "#atm_side"
+        },
+        "up": {
+          "texture": "#atm_side"
+        },
+        "down": {
+          "texture": "#atm_side"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        9,
+        4.9
+      ],
+      "to": [
+        12,
+        14,
+        5
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#atm_screen",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5.5,
+        3
+      ],
+      "to": [
+        13,
+        6.5,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#atm_side"
+        },
+        "south": {
+          "texture": "#atm_side"
+        },
+        "west": {
+          "texture": "#atm_side"
+        },
+        "east": {
+          "texture": "#atm_side"
+        },
+        "up": {
+          "texture": "#atm_keys"
+        },
+        "down": {
+          "texture": "#atm_side"
+        }
+      }
+    }
+  ]
+}

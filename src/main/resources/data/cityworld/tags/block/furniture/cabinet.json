@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:metal_locker",
+    "cityworld_citykit:sleek_cabinet",
+    "cityworld_citykit:grey_cabinet",
+    "cityworld_citykit:dark_cabinet",
+    "cityworld_citykit:filing_cabinet",
+    "cityworld_citykit:black_filing_cabinet",
+    "cityworld_citykit:beige_filing_cabinet"
+  ]
+}

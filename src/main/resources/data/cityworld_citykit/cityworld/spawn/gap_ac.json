@@ -1,0 +1,24 @@
+{
+  "block": "cityworld_citykit:air_conditioner",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "facade:2-14",
+  "odds": 0.1875,
+  "count": 1,
+  "count_max": 1,
+  "group": "dressing/air_conditioner"
+}

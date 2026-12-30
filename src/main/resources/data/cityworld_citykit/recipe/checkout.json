@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "WWW",
+    "SRS"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "S": "cityworld_citykit:ribbed_steel",
+    "W": "cityworld_citykit:white_composite_panel"
+  },
+  "result": {
+    "id": "cityworld_citykit:checkout",
+    "count": 1
+  }
+}

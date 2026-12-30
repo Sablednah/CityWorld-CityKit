@@ -1,0 +1,123 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tiles": "cityworld_citykit:block/clay_tile",
+    "plane_n": "cityworld_citykit:block/clay_tile_roof_2",
+    "plane_w": "cityworld_citykit:block/clay_tile_roof_7",
+    "under": "minecraft:block/spruce_planks",
+    "end_north": "cityworld_citykit:block/clay_tile_roof_1",
+    "end_west": "cityworld_citykit:block/clay_tile_roof_2",
+    "particle": "cityworld_citykit:block/clay_tile"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        8,
+        -3.313708498984761
+      ],
+      "to": [
+        16,
+        8,
+        19.31370849898476
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      },
+      "faces": {
+        "up": {
+          "texture": "#plane_n",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -3.313708498984761,
+        8,
+        0
+      ],
+      "to": [
+        19.31370849898476,
+        8,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": -45
+      },
+      "faces": {
+        "up": {
+          "texture": "#plane_w",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#under",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#end_north",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "north"
+        },
+        "west": {
+          "texture": "#end_west",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "west"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

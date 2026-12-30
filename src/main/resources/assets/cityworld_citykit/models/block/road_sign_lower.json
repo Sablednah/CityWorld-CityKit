@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lamp_pole": "cityworld_citykit:block/lamp_pole",
+    "particle": "cityworld_citykit:block/lamp_pole"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lamp_pole"
+        },
+        "south": {
+          "texture": "#lamp_pole"
+        },
+        "west": {
+          "texture": "#lamp_pole"
+        },
+        "east": {
+          "texture": "#lamp_pole"
+        },
+        "up": {
+          "texture": "#lamp_pole"
+        },
+        "down": {
+          "texture": "#lamp_pole"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "cityworld_citykit:block/fire_escape_stairs_rail_right",
+  "textures": {
+    "i": "cityworld_citykit:block/terrazzo_handrail",
+    "particle": "cityworld_citykit:block/terrazzo_handrail"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "cityworld_citykit:block/table_walnut",
+    "edge": "cityworld_citykit:block/table_edge",
+    "leg": "cityworld_citykit:block/table_leg",
+    "particle": "cityworld_citykit:block/table_walnut"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#edge"
+        },
+        "up": {
+          "texture": "#edge"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15.9,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0.75
+      ],
+      "faces": {
+        "south": {
+          "texture": "#edge"
+        }
+      }
+    }
+  ]
+}

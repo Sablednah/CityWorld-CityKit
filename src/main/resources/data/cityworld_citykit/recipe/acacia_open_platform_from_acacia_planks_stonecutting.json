@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:acacia_planks",
+  "result": {
+    "id": "cityworld_citykit:acacia_open_platform",
+    "count": 2
+  }
+}

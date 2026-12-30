@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:pale_oak_planks",
+  "result": {
+    "id": "cityworld_citykit:pale_oak_closed_railing",
+    "count": 4
+  }
+}

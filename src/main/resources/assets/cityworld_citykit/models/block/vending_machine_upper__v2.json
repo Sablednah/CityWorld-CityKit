@@ -1,0 +1,6 @@
+{
+  "parent": "cityworld_citykit:block/vending_machine_upper",
+  "textures": {
+    "front": "cityworld_citykit:block/clutter/vending_upper_2"
+  }
+}

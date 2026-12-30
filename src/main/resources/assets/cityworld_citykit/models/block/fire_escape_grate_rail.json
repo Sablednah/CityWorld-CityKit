@@ -1,0 +1,96 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "r": "cityworld_citykit:block/fire_escape_railing",
+    "particle": "cityworld_citykit:block/fire_escape_railing"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#r",
+          "uv": [
+            0,
+            1,
+            16,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#r",
+          "uv": [
+            0,
+            1,
+            16,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#r",
+          "uv": [
+            0,
+            1,
+            16,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.05,
+        2,
+        0
+      ],
+      "to": [
+        0.05,
+        16,
+        0.75
+      ],
+      "faces": {
+        "west": {
+          "texture": "#r",
+          "uv": [
+            1,
+            1,
+            2,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15.95,
+        2,
+        0
+      ],
+      "to": [
+        15.95,
+        16,
+        0.75
+      ],
+      "faces": {
+        "east": {
+          "texture": "#r",
+          "uv": [
+            1,
+            1,
+            2,
+            15
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:black_wool",
+  "result": {
+    "id": "cityworld_citykit:rubbish_bags",
+    "count": 2
+  }
+}

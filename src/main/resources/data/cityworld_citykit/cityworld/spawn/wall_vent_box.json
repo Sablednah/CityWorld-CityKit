@@ -1,0 +1,25 @@
+{
+  "block": "cityworld_citykit:vent_box",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "facade:2-250",
+  "odds": 0.3,
+  "count": 1,
+  "count_max": 1,
+  "per": 24,
+  "group": "dressing/vent"
+}

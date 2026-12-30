@@ -1,0 +1,117 @@
+{
+  "schematic": "G45station",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "car"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "mts"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "pos": [
+        6,
+        1,
+        7
+      ],
+      "block": "cityworld_citykit:gas_pump[facing=west,half=lower]"
+    },
+    {
+      "pos": [
+        6,
+        2,
+        7
+      ],
+      "block": "cityworld_citykit:gas_pump[facing=west,half=upper]"
+    },
+    {
+      "pos": [
+        7,
+        1,
+        7
+      ],
+      "block": "cityworld_citykit:gas_pump[facing=east,half=lower]"
+    },
+    {
+      "pos": [
+        7,
+        2,
+        7
+      ],
+      "block": "cityworld_citykit:gas_pump[facing=east,half=upper]"
+    },
+    {
+      "pos": [
+        6,
+        1,
+        8
+      ],
+      "block": "cityworld_citykit:gas_pump[facing=west,half=lower]"
+    },
+    {
+      "pos": [
+        6,
+        2,
+        8
+      ],
+      "block": "cityworld_citykit:gas_pump[facing=west,half=upper]"
+    },
+    {
+      "pos": [
+        7,
+        1,
+        8
+      ],
+      "block": "cityworld_citykit:gas_pump[facing=east,half=lower]"
+    },
+    {
+      "pos": [
+        7,
+        2,
+        8
+      ],
+      "block": "cityworld_citykit:gas_pump[facing=east,half=upper]"
+    },
+    {
+      "pos": [
+        5,
+        1,
+        7
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "pos": [
+        8,
+        1,
+        7
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "pos": [
+        5,
+        1,
+        8
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "pos": [
+        8,
+        1,
+        8
+      ],
+      "block": "minecraft:air"
+    }
+  ]
+}

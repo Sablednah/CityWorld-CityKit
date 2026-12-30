@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "XXX"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "X": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "cityworld_citykit:spice_rack",
+    "count": 1
+  }
+}

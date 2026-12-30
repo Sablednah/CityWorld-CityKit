@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:plastic_chair",
+  "result": {
+    "id": "cityworld_citykit:red_plastic_chair",
+    "count": 1
+  }
+}

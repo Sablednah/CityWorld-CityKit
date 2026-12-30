@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:red_dye",
+    "minecraft:yellow_dye",
+    "minecraft:blue_dye",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "cityworld_citykit:graffiti",
+    "count": 4
+  }
+}

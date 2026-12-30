@@ -1,0 +1,23 @@
+{
+  "block": "cityworld_citykit:rusty_truss",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "industrial"
+  ],
+  "at": "gap:8",
+  "odds": 0.28,
+  "count": 1,
+  "count_max": 2,
+  "row": 16,
+  "lift": 7,
+  "run": "across",
+  "group": "dressing/girder"
+}

@@ -1,0 +1,24 @@
+{
+  "block": "cityworld_citykit:flattened_cardboard",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood",
+    "industrial",
+    "construction"
+  ],
+  "at": "gap",
+  "odds": 0.2667,
+  "count": 1,
+  "count_max": 2,
+  "group": "dressing/rubbish"
+}

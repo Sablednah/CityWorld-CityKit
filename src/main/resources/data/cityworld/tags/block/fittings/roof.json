@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:slate_tile_roof",
+    "cityworld_citykit:clay_tile_roof",
+    "cityworld_citykit:wood_slat_roof"
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_front",
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_front",
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_front",
+          "y": 90,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_front",
+          "y": 90,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_front",
+          "y": 180,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_front",
+          "y": 180,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_front",
+          "y": 270,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_front",
+          "y": 270,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_back",
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_back",
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_back",
+          "y": 90,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_back",
+          "y": 90,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_back",
+          "y": 180,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_back",
+          "y": 180,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_back",
+          "y": 270,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_back",
+          "y": 270,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_back",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_glass_front",
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_glass_front",
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_glass_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_glass_front",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_glass_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_glass_front",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_glass_front"
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_glass_front"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_glass_front",
+          "y": 90,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_glass_front",
+          "y": 90,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_glass_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_glass_front",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_glass_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_glass_front",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_glass_front",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_glass_front",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_glass_front",
+          "y": 180,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_glass_front",
+          "y": 180,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_glass_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_glass_front",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_glass_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_glass_front",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_glass_front",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_glass_front",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "front"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_glass_front",
+          "y": 270,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_glass_front",
+          "y": 270,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_glass_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_glass_front",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_glass_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_glass_front",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_glass_front",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_glass_front",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_glass_back",
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_glass_back",
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_glass_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_glass_back",
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_glass_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_glass_back",
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_glass_back"
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_glass_back"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_glass_back",
+          "y": 90,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_glass_back",
+          "y": 90,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_glass_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_glass_back",
+          "y": 90,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_glass_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_glass_back",
+          "y": 90,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_glass_back",
+          "y": 90
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_glass_back",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_glass_back",
+          "y": 180,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_glass_back",
+          "y": 180,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_glass_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_glass_back",
+          "y": 180,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_glass_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_glass_back",
+          "y": 180,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_glass_back",
+          "y": 180
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_glass_back",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "part": "back"
+      },
+      "apply": [
+        {
+          "model": "cityworld_citykit:block/car/parked_car_white_glass_back",
+          "y": 270,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_silver_glass_back",
+          "y": 270,
+          "weight": 4
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_black_glass_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_grey_glass_back",
+          "y": 270,
+          "weight": 3
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_blue_glass_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_red_glass_back",
+          "y": 270,
+          "weight": 2
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_green_glass_back",
+          "y": 270
+        },
+        {
+          "model": "cityworld_citykit:block/car/parked_car_sand_glass_back",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

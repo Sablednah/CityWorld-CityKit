@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "cityworld_citykit:kitchen_sink",
+  "result": {
+    "id": "cityworld_citykit:dark_kitchen_sink",
+    "count": 1
+  }
+}

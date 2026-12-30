@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS",
+    "SBS"
+  ],
+  "key": {
+    "B": "minecraft:iron_bars",
+    "S": "cityworld_citykit:ribbed_steel"
+  },
+  "result": {
+    "id": "cityworld_citykit:chainlink_fence",
+    "count": 12
+  }
+}

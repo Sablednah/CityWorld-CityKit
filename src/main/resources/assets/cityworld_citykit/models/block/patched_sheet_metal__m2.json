@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "cityworld_citykit:block/patched_sheet_metal",
+    "up": "cityworld_citykit:block/patched_sheet_metal",
+    "north": "cityworld_citykit:block/patched_sheet_metal_2",
+    "south": "cityworld_citykit:block/patched_sheet_metal_2",
+    "west": "cityworld_citykit:block/patched_sheet_metal_4",
+    "east": "cityworld_citykit:block/patched_sheet_metal_4",
+    "particle": "cityworld_citykit:block/patched_sheet_metal"
+  }
+}

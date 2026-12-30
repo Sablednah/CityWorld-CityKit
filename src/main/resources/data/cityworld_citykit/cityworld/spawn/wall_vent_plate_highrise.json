@@ -1,0 +1,21 @@
+{
+  "block": "cityworld_citykit:vent_plate",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "highrise"
+  ],
+  "at": "facade:6-250",
+  "odds": 0.0338,
+  "count": 1,
+  "count_max": 1,
+  "per": 40,
+  "group": "dressing/vent"
+}

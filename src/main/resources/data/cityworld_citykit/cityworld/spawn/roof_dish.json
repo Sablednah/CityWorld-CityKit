@@ -1,0 +1,22 @@
+{
+  "block": "cityworld_citykit:satellite_dish[facing=*]",
+  "styles": [
+    "modern",
+    "apocalypse",
+    "classic",
+    "flooded",
+    "metro",
+    "sparse",
+    "destroyed"
+  ],
+  "districts": [
+    "midrise",
+    "lowrise",
+    "neighborhood"
+  ],
+  "at": "roof",
+  "odds": 0.3333,
+  "count": 1,
+  "count_max": 2,
+  "group": "dressing/aerial"
+}
