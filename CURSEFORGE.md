@@ -46,7 +46,8 @@ Everything can be crafted too, so you can build with it yourself.
 ## Settings
 
 Speeds for the cars and trains, how long a train waits at a station, how fast chemicals flow and more are in the mod's
-config screen. Which blocks a city uses is decided by CityWorld's datapack tags, so a pack can add to City Kit's pieces or
+config screen; on Fabric and on 1.20.1, which have no such screen, in the `cityworld_citykit-*.toml` files in the `config` folder.
+Which blocks a city uses is decided by CityWorld's datapack tags, so a pack can add to City Kit's pieces or
 leave some out: see [CityWorld's wiki](https://github.com/Sablednah/CityWorld-ReForged/wiki).
 
 ## In your language
