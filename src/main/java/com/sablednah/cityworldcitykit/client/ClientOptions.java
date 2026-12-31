@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcitykit.client;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.sablednah.cityworldcitykit.platform.ModConfigSpec;
 
 /**
  * The client's own choices: how far one sees under a chemical, and steady lights. Some of the kit's lights blink (the
