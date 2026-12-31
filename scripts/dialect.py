@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """What the generated files say differently on this Minecraft line. The generators' tables stay in the form of `main`
-(1.21.11) on every line, so one table serves them all and a change to one is carried by a merge; scripts/gen_kit.py calls
-this at its end, and it goes over what was written and puts it in the form this line's game reads. Which line that is, it
-reads from gradle.properties. Run by itself it does the same over what is on disk, and a second run changes nothing:
+(1.21.11) on every line, so one table serves them all and a change to one is carried by a merge; the generators call this at
+their end, and it goes over what was written and puts it in the form this line's game reads. Which line and which mod that
+is, it reads from gradle.properties: CityWorld: City Kit and CityWorld: Cyberpunk have THE SAME FILE, on every line (change
+it in one and copy it). Run by itself it does the same over what is on disk, and a second run changes nothing:
 
     python3 scripts/dialect.py
 
@@ -13,18 +14,19 @@ reads from gradle.properties. Run by itself it does the same over what is on dis
   left in the files: nothing minds it.)
 - the resource pack inside the jar (steady lights) names this line's pack format.
 
-26.3 (each read from the game's own files and codecs; as CityWorld: Cyberpunk's scripts/dialect.py has them):
+26.3 (each read from the game's own files and codecs):
 - loot tables: a pool's, an entry's and a function's "conditions" list is one "condition" (several: all_of with "terms");
   "functions" is "modifier"; a condition or a function names itself by "type"; block_state_property {block, properties} is
   match_block {blocks, state}. The old names are not an error there: they are not read, and the table drops everything.
+- a villager trade's "given_item_modifiers" list is one "given_item_modifier", in the same form.
 - recipe unlocks: the recipe_unlocked trigger's condition is "recipes" (it was "recipe").
 - a model element's "shade": false is no longer read; the game's own models say "shade_direction_override": "up" where they
   said it (lit as a face that looks up is: fully).
 - the generated Java: PushReaction.DESTROY is POPPED, and isViewBlocking's test is given a box as well.
 - what blocks motion (rain and heightmaps, water and lava, suffocation, what a mob may teleport to) is not worked out from a
   block's shape any more: it is the tag #minecraft:blocks_motion_no_leaves, and what water carries off is
-  #minecraft:washed_away_by_fluids, both of vanilla's blocks alone. Without ours in them it rains through every roof of the
-  kit and water runs through its walls. scripts/blocks_motion.json has every block of the kit under what 26.2's own code
+  #minecraft:washed_away_by_fluids, both of vanilla's blocks alone. Without ours in them it rains through every roof of
+  them and water runs through their walls. scripts/blocks_motion.json has every block of the mod under what 26.2's own code
   (BlockState.blocksMotion, FlowingFluid.canHoldAnyFluid) says of it, asked state by state; the same question asked of
   vanilla's 1,196 blocks gives 26.3's tags, signs apart. A tag holds a block and not a state: one whose states differ
   ("by_state": how many of them block) is where most of its states are, and at a half, where its default is.
@@ -36,16 +38,12 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-MODID = "cityworld_citykit"
 # the resource pack format of each line (version.json in the game's jar: pack_version.resource_major)
 PACK_FORMAT = {(26, 1): 84, (26, 2): 88, (26, 3): 97}
-GENERATED_JAVA = ("KitBlocks.java", "fluid/Chemicals.java")
-
-
-def line(root):
-    """This line's Minecraft version as numbers, its first two: (26, 1), (1, 21)."""
-    text = open(os.path.join(root, "gradle.properties"), encoding="utf-8").read()
-    return tuple(int(n) for n in re.search(r"^minecraft_version=(\d+)\.(\d+)", text, re.M).groups())
+PROPERTIES = dict(re.findall(r"^(\w+)=(.*?)\s*$", open(os.path.join(ROOT, "gradle.properties"), encoding="utf-8").read(), re.M))
+MODID = PROPERTIES["mod_id"]
+# this line's Minecraft version as numbers, its first two: (26, 1), (1, 21)
+LINE = tuple(int(n) for n in PROPERTIES["minecraft_version"].split(".")[:2])
 
 
 # ---- 26.3 --------------------------------------------------------------------------------------------------------
@@ -72,6 +70,16 @@ def loot(o):
     if out.get("type") == "minecraft:block_state_property":
         out = {"type": "minecraft:match_block", "blocks": out["block"], "state": out.get("properties", {})}
     return out
+
+
+def trade(o):
+    if "given_item_modifiers" not in o:
+        return o
+    mods = [loot(f) for f in o["given_item_modifiers"]]
+    o = {k: v for k, v in o.items() if k != "given_item_modifiers"}
+    if mods:
+        o["given_item_modifier"] = mods[0] if len(mods) == 1 else mods
+    return o
 
 
 def unlock(o):
@@ -142,7 +150,7 @@ def settle_cutouts(assets):
 
 
 def motion(root, res):
-    """The two tags of scripts/blocks_motion.json. (gen_kit.py writes neither.)"""
+    """The two tags of scripts/blocks_motion.json. (No generator writes either.)"""
     says = json.load(open(os.path.join(root, "scripts/blocks_motion.json"), encoding="utf-8"))
     ours = {name[:-5] for name in os.listdir(os.path.join(res, "assets", MODID, "blockstates"))}
     listed = says["moves"] + says["washed"] + says["neither"]
@@ -158,26 +166,27 @@ def motion(root, res):
 
 
 def port_tree(root=ROOT):
-    version, res = line(root), os.path.join(root, "src/main/resources")
-    assets, data = os.path.join(res, "assets", MODID), os.path.join(res, "data", MODID)
+    res = os.path.join(root, "src/main/resources")
+    assets, data = os.path.join(res, "assets", MODID), os.path.join(res, "data")
+    spaces = [os.path.join(data, space) for space in sorted(os.listdir(data))]
     done = {}
-    if version >= (26, 1):
+    if LINE >= (26, 1):
         done["pictures settled"] = settle_cutouts(assets)
         done["pack format"] = rewrite(os.path.join(res, "resourcepacks/steady_lights/pack.mcmeta"), lambda o: {
-            "pack": dict(o["pack"], min_format=PACK_FORMAT[version], max_format=PACK_FORMAT[version])})
-    if version >= (26, 3):
-        done["loot tables"] = sum(rewrite(p, loot) for p in files(os.path.join(data, "loot_table")))
-        done["recipe unlocks"] = sum(rewrite(p, unlock) for p in files(os.path.join(data, "advancement")))
+            "pack": dict(o["pack"], min_format=PACK_FORMAT[LINE], max_format=PACK_FORMAT[LINE])})
+    if LINE >= (26, 3):
+        done["loot tables"] = sum(rewrite(p, loot) for space in spaces for p in files(os.path.join(space, "loot_table")))
+        done["villager trades"] = sum(rewrite(p, trade) for space in spaces for p in files(os.path.join(space, "villager_trade")))
+        done["recipe unlocks"] = sum(rewrite(p, unlock) for space in spaces for p in files(os.path.join(space, "advancement")))
         done["models"] = sum(rewrite(p, shade) for p in files(os.path.join(assets, "models")))
         done["blocks in the motion tags"] = motion(root, res)
         done["java"] = 0
-        for name in GENERATED_JAVA:
-            path = os.path.join(root, "src/main/java/com/sablednah/cityworldcitykit", name)
+        for path in files(os.path.join(root, "src/main/java"), ".java"):
             text = open(path, encoding="utf-8").read()
-            if java(text) != text:
+            if "GENERATED by scripts/" in text and java(text) != text:
                 done["java"] += 1
                 open(path, "w", encoding="utf-8").write(java(text))
-    print(f"dialect: Minecraft {'.'.join(map(str, version))}: " + (", ".join(f"{n} {what}" for what, n in done.items()) or "as main"))
+    print(f"dialect: Minecraft {PROPERTIES['minecraft_version']}: " + (", ".join(f"{n} {what}" for what, n in done.items()) or "as main"))
 
 
 if __name__ == "__main__":

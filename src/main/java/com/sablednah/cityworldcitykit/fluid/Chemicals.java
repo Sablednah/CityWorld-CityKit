@@ -6,12 +6,15 @@ import java.util.List;
 import com.sablednah.cityworldcitykit.KitBlocks;
 import com.sablednah.cityworldcitykit.CityKitMod;
 import com.sablednah.cityworldcitykit.KitOptions;
+import com.sablednah.cityworldcitykit.mixin.LiquidMoves;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,6 +25,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.SoundActions;
@@ -67,7 +71,7 @@ public final class Chemicals {
 
     private static void add(String colour, int tint, MapColor map) {
         String id = "chemical_" + colour;
-        var type = TYPES.register(id, () -> new FluidType(FluidType.Properties.create()
+        DeferredHolder<FluidType, FluidType> type = TYPES.register(id, () -> new Kind(FluidType.Properties.create()
                 .descriptionId("block." + CityKitMod.MODID + "." + id)
                 .canDrown(false).fallDistanceModifier(0.0F).canExtinguish(true).canConvertToSource(false).supportsBoating(true)
                 .density(1400).viscosity(3000)
@@ -101,6 +105,39 @@ public final class Chemicals {
         FLUIDS.register(modEventBus);
         modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> ALL
                 .forEach(one -> DispenserBlock.registerBehavior(one.bucket().get(), POUR))));
+    }
+
+    /**
+     * What sort of liquid they are. 26.x moves a body in a mod's liquid only if the liquid does it itself (it hung still at
+     * the height it was put); 1.21.11 did it, and this is how: with its eyes under as in water, else as in lava, heavier.
+     * Not by isWaterLike, which makes it water to the whole game: it would hurt an enderman and a blaze, drown a zombie
+     * and let a fish breathe.
+     */
+    private static final class Kind extends FluidType {
+
+        Kind(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public boolean move(LivingEntity body, Vec3 input, double gravity) {
+            if (body.isInWater())
+                return false; // water beside it: the game moves it
+            boolean falling = body.getDeltaMovement().y <= 0.0;
+            LiquidMoves moves = (LiquidMoves) body;
+            if (body.getFluidInteraction().isEyeInFluidMatching(body, (entity, type, height) -> type instanceof Kind))
+                moves.cityworld_citykit$travelInWater(input, gravity, falling, body.getY());
+            else
+                moves.cityworld_citykit$travelInLava(input, gravity, falling, body.getY());
+            return true;
+        }
+    }
+
+    /** A fall into one is broken, however shallow: asked each time a body looks what liquid it is in (mixin/LiquidFalls).
+     *  (26.x asks fallDistanceModifier for lava alone at that point, where 1.21.11 asked it for every liquid.) */
+    public static void breakFall(Entity body) {
+        if (body.fallDistance > 0.0 && body.isInFluidType((entity, type, height) -> type instanceof Kind))
+            body.resetFallDistance();
     }
 
     /** A dispenser pours a bucket out and keeps the empty one, as it does with water. (NeoForge's own behaviour for a
