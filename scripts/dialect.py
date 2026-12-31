@@ -426,8 +426,14 @@ def port_tree(root=ROOT):
             if said in o:
                 names[f"painting.{MODID}.{os.path.basename(path)[:-5]}.{said}"] = o.pop(said)["text"]
                 put(path, o)
-    done["language"] = rewrite(os.path.join(assets, "lang/en_us.json"), lambda o: dict(sorted(
+    english = os.path.join(assets, "lang/en_us.json")
+    done["languages"] = rewrite(english, lambda o: dict(sorted(
         {k: v for k, v in {**o, **names}.items() if f".{ABSENT}" not in k}.items())))
+    # (the other languages have no line for a painting: main's players all read its title and author in English)
+    painted = {k: v for k, v in json.load(open(english, encoding="utf-8")).items() if k.startswith("painting.")}
+    done["languages"] += sum(rewrite(p, lambda o: dict(sorted(
+        {k: v for k, v in {**painted, **o}.items() if f".{ABSENT}" not in k}.items())))
+        for p in files(os.path.join(assets, "lang")) if p != english)
     if version == (1, 21, 1):
         put(os.path.join(data, "minecraft/tags/entity_type/can_breathe_under_water.json"),
             {"replace": False, "values": [f"{MODID}:car", f"{MODID}:van"]})
