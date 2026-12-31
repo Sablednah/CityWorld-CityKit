@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -24,17 +23,11 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
  */
 public class RoadMarkSlabBlock extends SlabBlock {
 
-    public static final MapCodec<RoadMarkSlabBlock> CODEC = simpleCodec(RoadMarkSlabBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public RoadMarkSlabBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    public MapCodec<? extends SlabBlock> codec() {
-        return CODEC;
     }
 
     @Override

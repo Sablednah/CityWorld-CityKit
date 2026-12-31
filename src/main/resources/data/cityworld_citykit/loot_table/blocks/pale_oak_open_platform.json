@@ -9,11 +9,9 @@
           "name": "cityworld_citykit:pale_oak_open_platform"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class RoofTopBlock extends Block {
 
-    public static final MapCodec<RoofTopBlock> CODEC = simpleCodec(RoofTopBlock::new);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH, SOUTH = BlockStateProperties.SOUTH,
             EAST = BlockStateProperties.EAST, WEST = BlockStateProperties.WEST;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 8, 16);
@@ -41,11 +39,6 @@ public class RoofTopBlock extends Block {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(NORTH, false).setValue(SOUTH, false).setValue(EAST, false)
                 .setValue(WEST, false));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

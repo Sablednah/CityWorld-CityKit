@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:server_rack"
+        "recipes": "cityworld_citykit:server_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

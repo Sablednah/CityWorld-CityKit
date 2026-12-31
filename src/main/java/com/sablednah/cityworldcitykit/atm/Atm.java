@@ -69,7 +69,7 @@ public final class Atm {
         // paid: the emerald into their inventory, or at their feet when that is full
         ItemStack emerald = new ItemStack(Items.EMERALD);
         if (!player.getInventory().add(emerald))
-            player.drop(emerald, false);
+            player.drop(emerald, false, net.minecraft.util.Prediction.SERVER_ONLY);
         show(player, pos, AtmPayloads.PAID);
     }
 }

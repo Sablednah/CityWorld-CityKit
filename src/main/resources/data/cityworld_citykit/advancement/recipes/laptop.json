@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:laptop"
+        "recipes": "cityworld_citykit:laptop"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

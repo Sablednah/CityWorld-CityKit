@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:steel_post"
+        "recipes": "cityworld_citykit:steel_post"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

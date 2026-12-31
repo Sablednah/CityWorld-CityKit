@@ -91,7 +91,7 @@ public final class KitBlocks {
     private static void door(String id) {
         DeferredBlock<DoorBlock> block = BLOCKS.registerBlock(id, p -> new DoorBlock(BlockSetType.COPPER, p),
                 p -> p.mapColor(MapColor.NONE).strength(1.5F).sound(SoundType.GLASS).noOcclusion()
-                        .pushReaction(PushReaction.DESTROY));
+                        .pushReaction(PushReaction.POPPED));
         TAB.add(ITEMS.registerItem(id, p -> new DoubleHighBlockItem(block.get(), p.useBlockDescriptionPrefix())));
         ALL.add(block);
     }
@@ -99,7 +99,7 @@ public final class KitBlocks {
     /** A toilet cubicle's door: the game's door, of a kind a hand opens (a wooden door's set). Its item stands both halves. */
     private static void stallDoor(String id, MapColor colour) {
         DeferredBlock<DoorBlock> block = BLOCKS.registerBlock(id, p -> new DoorBlock(BlockSetType.BIRCH, p),
-                p -> p.mapColor(colour).strength(1.5F).noOcclusion().pushReaction(PushReaction.DESTROY));
+                p -> p.mapColor(colour).strength(1.5F).noOcclusion().pushReaction(PushReaction.POPPED));
         TAB.add(ITEMS.registerItem(id, p -> new DoubleHighBlockItem(block.get(), p.useBlockDescriptionPrefix())));
         ALL.add(block);
     }
@@ -107,7 +107,7 @@ public final class KitBlocks {
     /** A cell's door of bars: the game's iron door in all but its look, so only a signal opens it. Its item stands both halves. */
     private static void cellDoor(String id) {
         DeferredBlock<DoorBlock> block = BLOCKS.registerBlock(id, p -> new DoorBlock(BlockSetType.IRON, p),
-                p -> p.mapColor(MapColor.METAL).strength(5.0F).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.DESTROY));
+                p -> p.mapColor(MapColor.METAL).strength(5.0F).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.POPPED));
         TAB.add(ITEMS.registerItem(id, p -> new DoubleHighBlockItem(block.get(), p.useBlockDescriptionPrefix())));
         ALL.add(block);
     }
@@ -119,7 +119,7 @@ public final class KitBlocks {
 
     /** A ladder: it comes away when a piston pushes it, as the game's does. */
     private static BlockBehaviour.Properties ladder(BlockBehaviour.Properties p) {
-        return p.mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY);
+        return p.mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.POPPED);
     }
 
     /** A road block: as hard as stone, and it wants a pickaxe. */
@@ -146,7 +146,7 @@ public final class KitBlocks {
     /** A strip light: a slim fitting that is walked through and comes away at a touch, giving so much light. */
     private static BlockBehaviour.Properties strip(BlockBehaviour.Properties p, int light) {
         return p.mapColor(MapColor.METAL).strength(0.3F).sound(SoundType.GLASS).noCollision().noOcclusion()
-                .lightLevel(s -> light).pushReaction(PushReaction.DESTROY);
+                .lightLevel(s -> light).pushReaction(PushReaction.POPPED);
     }
 
     /** A piece that is not a whole block (it hides nothing behind it), giving so much light. */
@@ -362,7 +362,7 @@ public final class KitBlocks {
         add("bathroom_cabinet", p -> new com.sablednah.cityworldcitykit.block.CupboardBlock(p, 2, 2, 11, 14, 14, 16, 1, 0),
                 p -> piece(p, MapColor.QUARTZ, SoundType.WOOD, 0));
         add("frosted_glass", TransparentBlock::new, p -> p.mapColor(MapColor.SNOW).strength(0.3F).sound(SoundType.GLASS).noOcclusion()
-                .isValidSpawn((s, l, at, t) -> false).isRedstoneConductor((s, l, at) -> false).isSuffocating((s, l, at) -> false).isViewBlocking((s, l, at) -> false));
+                .isValidSpawn((s, l, at, t) -> false).isRedstoneConductor((s, l, at) -> false).isSuffocating((s, l, at) -> false).isViewBlocking((s, l, at, box) -> false));
         add("frosted_glass_pane", IronBarsBlock::new, p -> p.mapColor(MapColor.SNOW).strength(0.3F).sound(SoundType.GLASS).noOcclusion());
         add("kitchen_unit", p -> new com.sablednah.cityworldcitykit.block.KitchenUnitBlock(p, 0),
                 p -> piece(p, MapColor.QUARTZ, SoundType.WOOD, 0));
@@ -510,11 +510,11 @@ public final class KitBlocks {
         add("patched_sheet_metal", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("rusted_ribbed_steel", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
         add("rusted_panel", Block::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
-        add("corporate_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
-        add("mirror_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
-        add("smoked_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
-        add("amber_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
-        add("seamless_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
+        add("corporate_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos, box) -> false).isSuffocating((s, l, pos) -> false));
+        add("mirror_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos, box) -> false).isSuffocating((s, l, pos) -> false));
+        add("smoked_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos, box) -> false).isSuffocating((s, l, pos) -> false));
+        add("amber_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos, box) -> false).isSuffocating((s, l, pos) -> false));
+        add("seamless_glass", TransparentBlock::new, p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().isViewBlocking((s, l, pos, box) -> false).isSuffocating((s, l, pos) -> false));
         add("seamless_glass_pane", IronBarsBlock::new,
                 p -> p.mapColor(MapColor.NONE).strength(0.3F).sound(SoundType.GLASS).noOcclusion());
         door("glass_door");
@@ -536,8 +536,8 @@ public final class KitBlocks {
                 p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
         add("rusty_post", com.sablednah.cityworldcitykit.block.PostBlock::new,
                 p -> p.mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
-        add("steel_truss", TransparentBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos) -> false).requiresCorrectToolForDrops());
-        add("rusty_truss", TransparentBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos) -> false).requiresCorrectToolForDrops());
+        add("steel_truss", TransparentBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos, box) -> false).requiresCorrectToolForDrops());
+        add("rusty_truss", TransparentBlock::new, p -> p.mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion().isViewBlocking((s, l, pos, box) -> false).requiresCorrectToolForDrops());
         add("metal_ladder", com.sablednah.cityworldcitykit.block.MetalLadderBlock::new, KitBlocks::ladder);
         add("rusty_metal_ladder", com.sablednah.cityworldcitykit.block.MetalLadderBlock::new, KitBlocks::ladder);
         add("fire_escape_grate", com.sablednah.cityworldcitykit.block.GrateBlock::new, KitBlocks::iron);

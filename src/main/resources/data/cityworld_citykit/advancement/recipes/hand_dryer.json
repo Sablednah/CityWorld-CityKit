@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:hand_dryer"
+        "recipes": "cityworld_citykit:hand_dryer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

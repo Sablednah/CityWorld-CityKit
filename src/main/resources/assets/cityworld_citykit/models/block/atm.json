@@ -52,7 +52,6 @@
         5
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#atm_screen",
@@ -63,7 +62,8 @@
             16
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     },
     {
       "from": [

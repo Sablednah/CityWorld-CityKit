@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,11 +38,6 @@ public class CheckoutBlock extends ClutterBlock {
         this.y1 = y1;
         this.z1 = z1;
         registerDefaultState(defaultBlockState().setValue(LEFT, false).setValue(RIGHT, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new CheckoutBlock(p, x0, y0, z0, x1, y1, z1));
     }
 
     @Override

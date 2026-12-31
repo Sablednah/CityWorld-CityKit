@@ -6,16 +6,21 @@ import com.mojang.logging.LogUtils;
 import com.sablednah.cityworldcitykit.block.CoffeeMachineBlock;
 import com.sablednah.cityworldcitykit.fluid.Chemicals;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -56,7 +61,8 @@ public class CityKitMod {
                     .build());
 
     public CityKitMod(IEventBus modEventBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, KitOptions.SPEC);
+        // (26.3 calls LOCAL what was COMMON: this installation's own file, sent to nobody; it is cityworld_citykit-local.toml)
+        container.registerConfig(ModConfig.Type.LOCAL, KitOptions.SPEC);
         LOGGER.info("CityWorld: City Kit {} initialising", BuildInfo.describe());
         KitEntities.init(modEventBus); // (its car item joins the items below)
         Chemicals.init(modEventBus); // (their blocks and buckets join the blocks and items below)
@@ -71,6 +77,13 @@ public class CityKitMod {
         modEventBus.addListener(BlockEntityTypeAddBlocksEvent.class, event -> KitBlocks.ALL.forEach(block -> {
             if (block.get() instanceof CoffeeMachineBlock machine)
                 event.modify(BlockEntityTypes.BREWING_STAND, machine);
+        }));
+        // 26.3: an item is fuel by a component of its own and no longer by a tag, so the wooden fence and its gate, fuel by
+        // #wooden_fences and #fence_gates on the other lines, are given what the game's wooden fences have
+        modEventBus.addListener(ModifyDefaultComponentsEvent.class, event -> KitBlocks.ALL.forEach(block -> {
+            if (block.getId().getPath().startsWith("white_picket_fence"))
+                event.modify(block.get(), (components, context, item) -> components.set(DataComponents.COOKING_FUEL,
+                        new CookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS, ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER)));
         }));
         TABS.register(modEventBus);
         modEventBus.addListener(RegisterPayloadHandlersEvent.class, com.sablednah.cityworldcitykit.atm.Atm::register);

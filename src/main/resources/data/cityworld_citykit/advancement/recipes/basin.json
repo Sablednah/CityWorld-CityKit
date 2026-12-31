@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:basin"
+        "recipes": "cityworld_citykit:basin"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

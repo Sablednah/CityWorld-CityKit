@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:wall_unit"
+        "recipes": "cityworld_citykit:wall_unit"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

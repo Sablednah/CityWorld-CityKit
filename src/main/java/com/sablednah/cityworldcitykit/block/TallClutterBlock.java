@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -53,11 +52,6 @@ public class TallClutterBlock extends HorizontalDirectionalBlock {
         this.x1 = x1;
         this.z1 = z1;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new TallClutterBlock(p, x0, z0, x1, z1, canopy));
     }
 
     @Override

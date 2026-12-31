@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -42,11 +41,6 @@ public class RunBlock extends VariantBlock {
         this.z1 = z1;
         this.twoSided = twoSided;
         registerDefaultState(defaultBlockState().setValue(LEFT, false).setValue(RIGHT, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new RunBlock(p, x0, y0, z0, x1, y1, z1, twoSided));
     }
 
     @Override

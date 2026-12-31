@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:oven"
+        "recipes": "cityworld_citykit:oven"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

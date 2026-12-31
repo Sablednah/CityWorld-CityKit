@@ -107,25 +107,25 @@ public class TrainRenderer extends AbstractMinecartRenderer<TrainEntity, TrainRe
         float pitch = (float) (Mth.atan2(y, Math.sqrt(x * x + z * z)) * Mth.RAD_TO_DEG);
         // as any entity's model is stood up: turned to its yaw, then (nose toward -z, up +y) a turn about +x lifts
         // the nose
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F - yaw));
-        pose.mulPose(Axis.XP.rotationDegrees(pitch));
+        pose.rotate(Axis.YP.rotationDegrees(180.0F - yaw));
+        pose.rotate(Axis.XP.rotationDegrees(pitch));
         if (state.hurtTime > 0.0F) {
             // hit, it rocks on the rail as a minecart does, a quarter as far: it is a good deal heavier
-            pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(state.hurtTime) * state.hurtTime * state.damageTime / 40.0F * state.hurtDir));
+            pose.rotate(Axis.ZP.rotationDegrees(Mth.sin(state.hurtTime) * state.hurtTime * state.damageTime / 40.0F * state.hurtDir));
         }
         pose.scale(-1.0F, -1.0F, 1.0F);
         pose.translate(0.0F, -1.501F, 0.0F);
 
         Parts kind = parts.get(state.kind);
         collector.submitModel(kind.body, state, pose, kind.body.renderType(kind.skin), state.lightCoords, OverlayTexture.NO_OVERLAY,
-                state.outlineColor, null);
+                state.outlineColor);
         // the strips and lamps are lit whatever the light they stand in
         collector.submitModel(kind.lights, state, pose, kind.lights.renderType(kind.skin), LightCoordsUtil.FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+                OverlayTexture.NO_OVERLAY, state.outlineColor);
         // the windows, see-through, after every solid thing: so whoever rides is seen through them and not cut
         // out by them
         collector.order(1).submitModel(kind.glass, state, pose, RenderTypes.entityTranslucent(kind.skin), state.lightCoords,
-                OverlayTexture.NO_OVERLAY, -1, null, state.outlineColor, null);
+                OverlayTexture.NO_OVERLAY, -1, null, state.outlineColor);
         pose.popPose();
     }
 
@@ -134,7 +134,7 @@ public class TrainRenderer extends AbstractMinecartRenderer<TrainEntity, TrainRe
      * dropped from view while its ends still show (a mainline carriage on a bend reaches 2.1 blocks from its middle).
      */
     @Override
-    protected AABB getBoundingBoxForCulling(TrainEntity train) {
-        return train.getBoundingBox().inflate(1.8, 1.0, 1.8);
+    protected AABB getBoundingBoxForCulling(TrainEntity train, float partialTicks) {
+        return super.getBoundingBoxForCulling(train, partialTicks).inflate(1.8, 1.0, 1.8);
     }
 }

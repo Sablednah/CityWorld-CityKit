@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:cardboard_boxes"
+        "recipes": "cityworld_citykit:cardboard_boxes"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

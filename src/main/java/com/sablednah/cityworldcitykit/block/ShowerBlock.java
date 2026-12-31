@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,7 +21,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class ShowerBlock extends TallClutterBlock {
 
-    public static final MapCodec<ShowerBlock> CODEC = simpleCodec(ShowerBlock::new);
     private static final VoxelShape TRAY = Block.box(0, 0, 0, 16, 1, 16);
     // the screens of a shower that opens north or south, then of one that opens east or west; lower half, upper half
     private static final VoxelShape[] SCREENS = {
@@ -33,11 +31,6 @@ public class ShowerBlock extends TallClutterBlock {
 
     public ShowerBlock(BlockBehaviour.Properties properties) {
         super(properties, 0, 0, 16, 16);
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

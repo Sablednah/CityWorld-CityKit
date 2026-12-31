@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:fridge_freezer"
+        "recipes": "cityworld_citykit:fridge_freezer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

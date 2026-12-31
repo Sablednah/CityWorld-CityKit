@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.entity.SeatEntity;
 
 import net.minecraft.core.BlockPos;
@@ -49,11 +48,6 @@ public class SofaBlock extends ClutterBlock {
         this.z1 = z1;
         this.seat = seat;
         registerDefaultState(defaultBlockState().setValue(SHAPE, StairsShape.STRAIGHT));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new SofaBlock(p, x0, y0, z0, x1, y1, z1, seat));
     }
 
     @Override

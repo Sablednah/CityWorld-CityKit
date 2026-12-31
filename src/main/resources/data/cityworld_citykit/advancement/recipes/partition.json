@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:partition"
+        "recipes": "cityworld_citykit:partition"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

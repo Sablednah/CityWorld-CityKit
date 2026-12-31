@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.entity.SeatEntity;
 
 import net.minecraft.core.BlockPos;
@@ -51,18 +50,12 @@ public class BathBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<BathBlock> CODEC = simpleCodec(BathBlock::new);
     public static final EnumProperty<End> TYPE = EnumProperty.create("type", End.class);
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 9, 16);
 
     public BathBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TYPE, End.BOTTOM));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

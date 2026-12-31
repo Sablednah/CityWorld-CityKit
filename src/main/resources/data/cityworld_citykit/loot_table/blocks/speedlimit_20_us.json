@@ -9,11 +9,9 @@
           "name": "cityworld_citykit:speedlimit_20_us"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -16,15 +15,8 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
  */
 public class CellBarsBlock extends KerbBlock {
 
-    public static final MapCodec<CellBarsBlock> CODEC = simpleCodec(CellBarsBlock::new);
-
     public CellBarsBlock(BlockBehaviour.Properties properties) {
         super(properties, 3, 16);
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

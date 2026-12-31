@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:serve_over"
+        "recipes": "cityworld_citykit:serve_over"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

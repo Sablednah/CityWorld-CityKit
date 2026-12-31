@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:wood_slat"
+        "recipes": "cityworld_citykit:wood_slat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

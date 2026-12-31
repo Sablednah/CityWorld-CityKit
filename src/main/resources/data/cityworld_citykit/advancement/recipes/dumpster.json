@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:dumpster"
+        "recipes": "cityworld_citykit:dumpster"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

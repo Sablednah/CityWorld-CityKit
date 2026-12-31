@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:white_picket_fence_gate"
+        "recipes": "cityworld_citykit:white_picket_fence_gate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

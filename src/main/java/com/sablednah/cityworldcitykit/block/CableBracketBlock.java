@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class CableBracketBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
-    public static final MapCodec<CableBracketBlock> CODEC = simpleCodec(CableBracketBlock::new);
     public static final IntegerProperty SIZE = IntegerProperty.create("size", 0, 2);
     private static final VoxelShape NORTH = Block.box(6, 7, 12, 10, 10, 16), SOUTH = Block.box(6, 7, 0, 10, 10, 4),
             WEST = Block.box(12, 7, 6, 16, 10, 10), EAST = Block.box(0, 7, 6, 4, 10, 10);
@@ -40,11 +38,6 @@ public class CableBracketBlock extends HorizontalDirectionalBlock implements Ent
     public CableBracketBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SIZE, 0));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

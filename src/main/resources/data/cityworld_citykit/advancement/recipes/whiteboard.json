@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:whiteboard"
+        "recipes": "cityworld_citykit:whiteboard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

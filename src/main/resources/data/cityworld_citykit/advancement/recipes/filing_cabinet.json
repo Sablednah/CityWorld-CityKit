@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:filing_cabinet"
+        "recipes": "cityworld_citykit:filing_cabinet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

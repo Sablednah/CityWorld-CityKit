@@ -2,7 +2,6 @@ package com.sablednah.cityworldcitykit.block;
 
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -42,11 +41,6 @@ public class TallVariantBlock extends VariantBlock {
         this.lower = TwoHigh.shapes(x0, z0, x1, z1, 16);
         this.upper = TwoHigh.shapes(x0, z0, x1, z1, top - 16);
         registerDefaultState(defaultBlockState().setValue(TwoHigh.HALF, DoubleBlockHalf.LOWER));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new TallVariantBlock(p, x0, z0, x1, z1, top));
     }
 
     @Override

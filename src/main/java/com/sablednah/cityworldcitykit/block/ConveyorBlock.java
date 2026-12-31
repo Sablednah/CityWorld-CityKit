@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,11 +28,6 @@ public class ConveyorBlock extends ShelfTopBlock {
     public ConveyorBlock(BlockBehaviour.Properties properties) {
         super(properties, 1, 0, 0, 15, 16, 16);
         registerDefaultState(defaultBlockState().setValue(AHEAD, false).setValue(BEHIND, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(ConveyorBlock::new);
     }
 
     @Override

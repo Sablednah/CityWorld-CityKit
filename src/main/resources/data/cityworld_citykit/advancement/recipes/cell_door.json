@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:cell_door"
+        "recipes": "cityworld_citykit:cell_door"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

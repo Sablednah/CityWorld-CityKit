@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -55,7 +54,6 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<CarShellBlock> CODEC = simpleCodec(CarShellBlock::new);
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
     // (in sixteenths, the nose to the north: the body and the bonnet, then the cabin over it)
     private static final Map<Direction, VoxelShape> FRONTS = turned(new double[][] { { -8, 0, -15, 24, 12, 16 }, { -6, 12, 6, 22, 29, 16 } });
@@ -75,11 +73,6 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
         super(properties);
         this.van = van;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, Part.FRONT));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

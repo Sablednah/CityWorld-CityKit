@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:oven_hood"
+        "recipes": "cityworld_citykit:oven_hood"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

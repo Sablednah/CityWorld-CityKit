@@ -2,7 +2,6 @@ package com.sablednah.cityworldcitykit.block;
 
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.KitOptions;
 
 import net.minecraft.core.BlockPos;
@@ -44,7 +43,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class CoffeeMachineBlock extends BrewingStandBlock {
 
-    public static final MapCodec<BrewingStandBlock> CODEC = simpleCodec(CoffeeMachineBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     /** A bean-to-cup machine, or one for pods. */
     public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 1);
@@ -53,11 +51,6 @@ public class CoffeeMachineBlock extends BrewingStandBlock {
     public CoffeeMachineBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(STYLE, 0));
-    }
-
-    @Override
-    public MapCodec<BrewingStandBlock> codec() {
-        return CODEC;
     }
 
     @Override

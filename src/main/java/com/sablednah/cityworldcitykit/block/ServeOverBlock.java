@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.KitOptions;
 
 import net.minecraft.core.BlockPos;
@@ -60,11 +59,6 @@ public class ServeOverBlock extends CupboardRunBlock {
         for (Direction facing : Direction.Plane.HORIZONTAL)
             shapes.put(facing, Shapes.or(Turned.box(facing, 0, 0, 0, 16, DECK, 16), Turned.box(facing, 0, DECK, 0, 16, GLASS, 6)));
         registerDefaultState(defaultBlockState().setValue(GOODS, Goods.MEAT));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(ServeOverBlock::new);
     }
 
     @Override

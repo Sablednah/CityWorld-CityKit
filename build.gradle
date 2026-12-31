@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.144'
+    id 'net.neoforged.moddev' version '2.0.147'
     id 'idea'
 }
 
@@ -10,7 +10,7 @@ tasks.named('wrapper', Wrapper).configure {
 }
 
 // The jar carries the Minecraft version it was built against, on EVERY branch:
-// cityworld_citykit-0.1.0+mc26.2.jar. All version branches share a mod_version, so the files would
+// cityworld_citykit-0.1.0+mc26.3.jar. All version branches share a mod_version, so the files would
 // otherwise be indistinguishable in a mods folder. The version INSIDE neoforge.mods.toml stays plain.
 version = "${mod_version}+mc${minecraft_version}"
 group = mod_group_id

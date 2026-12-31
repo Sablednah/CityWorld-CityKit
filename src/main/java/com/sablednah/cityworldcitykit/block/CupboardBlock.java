@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,11 +38,6 @@ public class CupboardBlock extends ClutterBlock implements EntityBlock, Cupboard
         this.z1 = z1;
         this.rows = rows;
         this.door = door;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new CupboardBlock(p, x0, y0, z0, x1, y1, z1, rows, door));
     }
 
     @Override

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:chainlink_fence"
+        "recipes": "cityworld_citykit:chainlink_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

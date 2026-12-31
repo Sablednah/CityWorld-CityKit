@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:crane_magnet"
+        "recipes": "cityworld_citykit:crane_magnet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

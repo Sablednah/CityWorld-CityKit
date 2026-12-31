@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:asphalt"
+        "recipes": "cityworld_citykit:asphalt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

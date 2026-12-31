@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:frosted_glass_pane"
+        "recipes": "cityworld_citykit:frosted_glass_pane"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

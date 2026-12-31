@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:parked_van"
+        "recipes": "cityworld_citykit:parked_van"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

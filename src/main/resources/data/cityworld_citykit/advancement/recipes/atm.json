@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:atm"
+        "recipes": "cityworld_citykit:atm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

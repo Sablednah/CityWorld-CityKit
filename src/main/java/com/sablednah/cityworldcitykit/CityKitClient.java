@@ -62,6 +62,9 @@ public class CityKitClient {
                 event.registerLayerDefinition(com.sablednah.cityworldcitykit.client.TrainModel.layer(kind),
                         () -> com.sablednah.cityworldcitykit.client.TrainModel.mesh(kind));
         });
+        // 26.3: the wires' own render layer (client/CableRenderer.WIRE_PIPELINE)
+        modEventBus.addListener(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent.class,
+                event -> event.registerPipeline(CableRenderer.WIRE_PIPELINE));
         ChemicalLooks.init(modEventBus);
         // the server's "show this cash machine" message puts up its screen
         modEventBus.addListener(RegisterClientPayloadHandlersEvent.class,

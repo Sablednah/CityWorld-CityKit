@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:office_chair"
+        "recipes": "cityworld_citykit:office_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

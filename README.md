@@ -4,7 +4,7 @@ Streets, homes, shops, offices and trains for [CityWorld ReForged](https://githu
 cities: almost 400 blocks and items, on the client and the server. CityWorld itself is server-only; it places these through its public
 datapack hooks, so this mod is also a worked example of them. `CURSEFORGE.md` is what players read.
 
-**Not released yet.** It needs CityWorld 8.2, which is not out either. This branch is Minecraft 26.2 on NeoForge (`main` is 1.21.11); the other
+**Not released yet.** It needs CityWorld 8.2, which is not out either. This branch is Minecraft 26.3 on NeoForge (`main` is 1.21.11); the other
 versions and Fabric follow. `PLAN.md` is the working record: what was asked for, what was built, and what was checked and how.
 
 GPL-3.0-only, like CityWorld.
@@ -17,7 +17,7 @@ Java 25. On the author's machine `tools` is a link to CityWorld's JDKs (git-igno
 python3 scripts/gen_kit.py        # everything under src/main/resources, KitBlocks.java, client/CarMeshes.java,
                                   # client/TrainMeshes.java
 JAVA_HOME="$PWD/tools/jdk25" PATH="$PWD/tools/jdk25/bin:$PATH" ./gradlew build
-# -> build/libs/cityworld_citykit-0.1.0+mc26.2.jar
+# -> build/libs/cityworld_citykit-0.1.0+mc26.3.jar
 ```
 
 ## What is generated

@@ -3,8 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -39,9 +37,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BanisterStairBlock extends StairBlock {
 
-    public static final MapCodec<BanisterStairBlock> CODEC = RecordCodecBuilder.mapCodec(
-            i -> i.group(BlockState.CODEC.fieldOf("base_state").forGetter(b -> b.baseState), propertiesCodec())
-                    .apply(i, BanisterStairBlock::new));
     public static final BooleanProperty LEFT = BooleanProperty.create("left");
     public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 
@@ -50,11 +45,6 @@ public class BanisterStairBlock extends StairBlock {
     public BanisterStairBlock(BlockState base, BlockBehaviour.Properties properties) {
         super(base, properties);
         registerDefaultState(defaultBlockState().setValue(LEFT, false).setValue(RIGHT, false));
-    }
-
-    @Override
-    public MapCodec<? extends StairBlock> codec() {
-        return CODEC;
     }
 
     @Override

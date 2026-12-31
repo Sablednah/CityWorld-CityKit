@@ -426,7 +426,6 @@
         7
       ],
       "light_emission": 15,
-      "shade": false,
       "faces": {
         "north": {
           "texture": "#display",
@@ -437,7 +436,8 @@
             16
           ]
         }
-      }
+      },
+      "shade_direction_override": "up"
     },
     {
       "from": [

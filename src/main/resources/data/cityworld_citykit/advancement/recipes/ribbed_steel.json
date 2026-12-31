@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:ribbed_steel"
+        "recipes": "cityworld_citykit:ribbed_steel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

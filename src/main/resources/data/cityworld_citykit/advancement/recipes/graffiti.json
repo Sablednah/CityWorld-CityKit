@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:graffiti"
+        "recipes": "cityworld_citykit:graffiti"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

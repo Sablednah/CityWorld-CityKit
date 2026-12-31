@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:desk_phone"
+        "recipes": "cityworld_citykit:desk_phone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

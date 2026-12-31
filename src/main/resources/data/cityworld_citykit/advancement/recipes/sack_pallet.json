@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:sack_pallet"
+        "recipes": "cityworld_citykit:sack_pallet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

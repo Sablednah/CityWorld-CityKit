@@ -9,18 +9,21 @@
           "name": "cityworld_citykit:parked_van"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "cityworld_citykit:parked_van",
-          "properties": {
-            "part": "front"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "cityworld_citykit:parked_van",
+            "state": {
+              "part": "front"
+            }
           }
-        }
-      ]
+        ]
+      }
     }
   ]
 }

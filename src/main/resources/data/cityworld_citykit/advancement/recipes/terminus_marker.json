@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:terminus_marker"
+        "recipes": "cityworld_citykit:terminus_marker"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -35,11 +34,6 @@ public class EndSignBlock extends ClutterBlock {
         this.y1 = y1;
         this.z1 = z1;
         registerDefaultState(defaultBlockState().setValue(END, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new EndSignBlock(p, x0, y0, z0, x1, y1, z1));
     }
 
     @Override

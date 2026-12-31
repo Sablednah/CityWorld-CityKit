@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,11 +30,6 @@ public class RackUprightBlock extends ClutterBlock {
     public RackUprightBlock(BlockBehaviour.Properties properties) {
         super(properties, 6.5, 0, 0.5, 9.5, 16, 15.5);
         registerDefaultState(defaultBlockState().setValue(LEFT, false).setValue(RIGHT, false).setValue(FOOT, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(RackUprightBlock::new);
     }
 
     @Override

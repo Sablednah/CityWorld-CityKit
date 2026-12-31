@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:washer"
+        "recipes": "cityworld_citykit:washer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

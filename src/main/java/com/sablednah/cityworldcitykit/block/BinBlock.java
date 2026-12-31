@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,18 +31,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** A garbage can: nine slots under a lid that lifts while it is open. */
 public class BinBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
-    public static final MapCodec<BinBlock> CODEC = simpleCodec(BinBlock::new);
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 14, 13);
 
     public BinBlock(BlockBehaviour.Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

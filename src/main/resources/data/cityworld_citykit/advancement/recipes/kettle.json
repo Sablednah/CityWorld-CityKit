@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:kettle"
+        "recipes": "cityworld_citykit:kettle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

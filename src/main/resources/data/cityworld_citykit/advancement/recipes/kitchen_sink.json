@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:kitchen_sink"
+        "recipes": "cityworld_citykit:kitchen_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

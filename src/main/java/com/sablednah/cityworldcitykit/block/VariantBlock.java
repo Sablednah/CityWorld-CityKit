@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.KitOptions;
 
 import net.minecraft.core.BlockPos;
@@ -39,11 +38,6 @@ public class VariantBlock extends ClutterBlock {
         this.y1 = y1;
         this.z1 = z1;
         registerDefaultState(defaultBlockState().setValue(STYLE, 0));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new VariantBlock(p, x0, y0, z0, x1, y1, z1));
     }
 
     @Override

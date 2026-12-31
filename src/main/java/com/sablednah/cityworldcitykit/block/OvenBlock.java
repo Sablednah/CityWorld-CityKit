@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.KitBlockEntities;
 
 import net.minecraft.core.BlockPos;
@@ -22,15 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class OvenBlock extends AbstractFurnaceBlock implements KitchenRun {
 
-    public static final MapCodec<OvenBlock> CODEC = simpleCodec(OvenBlock::new);
-
     public OvenBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends AbstractFurnaceBlock> codec() {
-        return CODEC;
     }
 
     @Override

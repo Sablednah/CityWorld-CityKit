@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:folding_table"
+        "recipes": "cityworld_citykit:folding_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

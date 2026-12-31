@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,11 +40,6 @@ public class CupboardRunBlock extends CupboardBlock {
         this.rows = rows;
         this.door = door;
         registerDefaultState(defaultBlockState().setValue(LEFT, false).setValue(RIGHT, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new CupboardRunBlock(p, x0, y0, z0, x1, y1, z1, rows, door));
     }
 
     @Override

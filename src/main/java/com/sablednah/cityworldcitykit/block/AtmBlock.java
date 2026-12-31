@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.atm.Atm;
 import com.sablednah.cityworldcitykit.atm.AtmPayloads;
 
@@ -31,11 +30,6 @@ public class AtmBlock extends ClutterBlock {
         this.x1 = x1;
         this.y1 = y1;
         this.z1 = z1;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new AtmBlock(p, x0, y0, z0, x1, y1, z1));
     }
 
     @Override

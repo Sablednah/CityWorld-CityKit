@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,7 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BanisterBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<BanisterBlock> CODEC = simpleCodec(BanisterBlock::new);
     public static final BooleanProperty TOGGLE = BooleanProperty.create("toggle");
 
     private final Map<BlockState, VoxelShape> shapes = new HashMap<>();
@@ -49,11 +47,6 @@ public class BanisterBlock extends HorizontalDirectionalBlock {
     static VoxelShape rail(Direction facing, boolean left) {
         double x0 = left ? 0 : 14, x1 = x0 + 2;
         return Shapes.or(Turned.box(facing, x0, 0, 8, x1, 24, 16), Turned.box(facing, x0, 0, 0, x1, 32, 8));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

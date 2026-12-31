@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,7 +37,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class KerbBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<KerbBlock> CODEC = simpleCodec(KerbBlock::new);
     public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
     /** How deep the lip is and how high, in sixteenths. */
     private static final double DEEP = 5, HIGH = 8;
@@ -64,11 +62,6 @@ public class KerbBlock extends HorizontalDirectionalBlock {
                 case OUTER_RIGHT -> Turned.box(f, 16 - deep, 0, 0, 16, high, deep);
             });
         }
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

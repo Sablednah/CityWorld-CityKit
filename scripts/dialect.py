@@ -21,6 +21,14 @@ reads from gradle.properties. Run by itself it does the same over what is on dis
 - a model element's "shade": false is no longer read; the game's own models say "shade_direction_override": "up" where they
   said it (lit as a face that looks up is: fully).
 - the generated Java: PushReaction.DESTROY is POPPED, and isViewBlocking's test is given a box as well.
+- what blocks motion (rain and heightmaps, water and lava, suffocation, what a mob may teleport to) is not worked out from a
+  block's shape any more: it is the tag #minecraft:blocks_motion_no_leaves, and what water carries off is
+  #minecraft:washed_away_by_fluids, both of vanilla's blocks alone. Without ours in them it rains through every roof of the
+  kit and water runs through its walls. scripts/blocks_motion.json has every block of the kit under what 26.2's own code
+  (BlockState.blocksMotion, FlowingFluid.canHoldAnyFluid) says of it, asked state by state; the same question asked of
+  vanilla's 1,196 blocks gives 26.3's tags, signs apart. A tag holds a block and not a state: one whose states differ
+  ("by_state": how many of them block) is where most of its states are, and at a half, where its default is.
+  A NEW block has to be put in that file: this stops with an error for one that is not.
 """
 import json
 import os
@@ -133,6 +141,22 @@ def settle_cutouts(assets):
     return done
 
 
+def motion(root, res):
+    """The two tags of scripts/blocks_motion.json. (gen_kit.py writes neither.)"""
+    says = json.load(open(os.path.join(root, "scripts/blocks_motion.json"), encoding="utf-8"))
+    ours = {name[:-5] for name in os.listdir(os.path.join(res, "assets", MODID, "blockstates"))}
+    listed = says["moves"] + says["washed"] + says["neither"]
+    if set(listed) != ours or len(listed) != len(ours):
+        raise SystemExit(f"dialect: scripts/blocks_motion.json lacks {sorted(ours - set(listed))}, has too many of "
+                         f"{sorted(set(listed) - ours) + sorted({b for b in listed if listed.count(b) > 1})}")
+    for tag, blocks in (("blocks_motion_no_leaves", says["moves"]), ("washed_away_by_fluids", says["washed"])):
+        path = os.path.join(res, "data/minecraft/tags/block", tag + ".json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"replace": False, "values": [f"{MODID}:{b}" for b in blocks]}, f, indent=2)
+            f.write("\n")
+    return len(says["moves"]) + len(says["washed"])
+
+
 def port_tree(root=ROOT):
     version, res = line(root), os.path.join(root, "src/main/resources")
     assets, data = os.path.join(res, "assets", MODID), os.path.join(res, "data", MODID)
@@ -145,6 +169,7 @@ def port_tree(root=ROOT):
         done["loot tables"] = sum(rewrite(p, loot) for p in files(os.path.join(data, "loot_table")))
         done["recipe unlocks"] = sum(rewrite(p, unlock) for p in files(os.path.join(data, "advancement")))
         done["models"] = sum(rewrite(p, shade) for p in files(os.path.join(assets, "models")))
+        done["blocks in the motion tags"] = motion(root, res)
         done["java"] = 0
         for name in GENERATED_JAVA:
             path = os.path.join(root, "src/main/java/com/sablednah/cityworldcitykit", name)

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:kitchen_unit"
+        "recipes": "cityworld_citykit:kitchen_unit"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

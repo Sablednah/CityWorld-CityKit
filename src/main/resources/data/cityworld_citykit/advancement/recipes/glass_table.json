@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:glass_table"
+        "recipes": "cityworld_citykit:glass_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

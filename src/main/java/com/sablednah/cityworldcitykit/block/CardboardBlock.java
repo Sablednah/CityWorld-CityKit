@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -26,7 +25,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class CardboardBlock extends Block {
 
-    public static final MapCodec<CardboardBlock> CODEC = simpleCodec(CardboardBlock::new);
     public static final IntegerProperty BOXES = IntegerProperty.create("boxes", 1, 3);
     public static final BooleanProperty CRUMPLED = BooleanProperty.create("crumpled");
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
@@ -37,11 +35,6 @@ public class CardboardBlock extends Block {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(BOXES, 1).setValue(CRUMPLED, false)
                 .setValue(ROTATION, 0));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

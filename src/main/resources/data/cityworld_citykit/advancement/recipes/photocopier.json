@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:photocopier"
+        "recipes": "cityworld_citykit:photocopier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

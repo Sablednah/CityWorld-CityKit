@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.Map;
 import java.util.function.Function;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,7 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class TableBlock extends Block {
 
-    public static final MapCodec<TableBlock> CODEC = simpleCodec(TableBlock::new);
     private static final Map<Direction, BooleanProperty> SIDES = Map.of(Direction.NORTH, BlockStateProperties.NORTH,
             Direction.EAST, BlockStateProperties.EAST, Direction.SOUTH, BlockStateProperties.SOUTH, Direction.WEST,
             BlockStateProperties.WEST);
@@ -56,11 +54,6 @@ public class TableBlock extends Block {
             if (!state.getValue(SIDES.get(leg.getKey())) && !state.getValue(SIDES.get(leg.getKey().getClockWise())))
                 shape = Shapes.or(shape, leg.getValue());
         return shape;
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

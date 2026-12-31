@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -18,17 +17,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class WaterCoolerBlock extends TallClutterBlock {
 
-    public static final MapCodec<WaterCoolerBlock> CODEC = simpleCodec(WaterCoolerBlock::new);
     private static final VoxelShape STAND = Block.box(4, 0, 4, 12, 16, 12);
     private static final VoxelShape BOTTLE = Block.box(4.5, 0, 4.5, 11.5, 10, 11.5);
 
     public WaterCoolerBlock(BlockBehaviour.Properties properties) {
         super(properties, 4, 4, 12, 12);
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

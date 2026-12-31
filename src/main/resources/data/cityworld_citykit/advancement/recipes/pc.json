@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:pc"
+        "recipes": "cityworld_citykit:pc"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

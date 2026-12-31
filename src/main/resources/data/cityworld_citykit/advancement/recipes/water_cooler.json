@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:water_cooler"
+        "recipes": "cityworld_citykit:water_cooler"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

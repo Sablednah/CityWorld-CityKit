@@ -7,76 +7,66 @@
         {
           "type": "minecraft:item",
           "name": "cityworld_citykit:birch_open_balcony",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "add": true,
               "count": 1,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "cityworld_citykit:birch_open_balcony",
-                  "properties": {
-                    "north": "true"
-                  }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "cityworld_citykit:birch_open_balcony",
+                "state": {
+                  "north": "true"
                 }
-              ]
+              }
             },
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "add": true,
               "count": 1,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "cityworld_citykit:birch_open_balcony",
-                  "properties": {
-                    "south": "true"
-                  }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "cityworld_citykit:birch_open_balcony",
+                "state": {
+                  "south": "true"
                 }
-              ]
+              }
             },
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "add": true,
               "count": 1,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "cityworld_citykit:birch_open_balcony",
-                  "properties": {
-                    "east": "true"
-                  }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "cityworld_citykit:birch_open_balcony",
+                "state": {
+                  "east": "true"
                 }
-              ]
+              }
             },
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "add": true,
               "count": 1,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "cityworld_citykit:birch_open_balcony",
-                  "properties": {
-                    "west": "true"
-                  }
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "cityworld_citykit:birch_open_balcony",
+                "state": {
+                  "west": "true"
                 }
-              ]
+              }
             },
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "add": true,
               "count": -1
             }
           ]
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

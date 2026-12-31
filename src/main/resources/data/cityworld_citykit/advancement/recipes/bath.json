@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:bath"
+        "recipes": "cityworld_citykit:bath"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

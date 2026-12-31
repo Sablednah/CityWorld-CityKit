@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -25,11 +24,6 @@ public class DeskLampBlock extends ClutterBlock {
     public DeskLampBlock(BlockBehaviour.Properties properties) {
         super(properties, 4.5, 0, 3, 11.5, 11, 13);
         registerDefaultState(defaultBlockState().setValue(LIT, true));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(DeskLampBlock::new);
     }
 
     @Override

@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class LandingRailBlock extends Block {
 
-    public static final MapCodec<LandingRailBlock> CODEC = simpleCodec(LandingRailBlock::new);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH, SOUTH = BlockStateProperties.SOUTH,
             EAST = BlockStateProperties.EAST, WEST = BlockStateProperties.WEST;
 
@@ -57,11 +55,6 @@ public class LandingRailBlock extends Block {
 
     private static BooleanProperty side(Direction d) {
         return PipeBlock.PROPERTY_BY_DIRECTION.get(d);
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

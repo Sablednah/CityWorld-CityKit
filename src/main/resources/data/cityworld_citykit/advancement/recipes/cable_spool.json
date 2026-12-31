@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:cable_spool"
+        "recipes": "cityworld_citykit:cable_spool"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

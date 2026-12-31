@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:till"
+        "recipes": "cityworld_citykit:till"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

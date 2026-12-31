@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,11 +47,6 @@ public class StallPanelBlock extends TallClutterBlock {
         if (front)
             north = Shapes.or(north, Block.box(0, 0, 0.5, 16, high, 2.5));
         return new EnumMap<>(Shapes.rotateHorizontal(north));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(StallPanelBlock::new);
     }
 
     @Override

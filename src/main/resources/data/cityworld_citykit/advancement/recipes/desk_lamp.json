@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:desk_lamp"
+        "recipes": "cityworld_citykit:desk_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -4,7 +4,6 @@ import java.util.function.Function;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.CityKitMod;
 
 import net.minecraft.core.BlockPos;
@@ -188,7 +187,6 @@ public class PartitionBlock extends CrossCollisionBlock {
         }
     }
 
-    public static final MapCodec<PartitionBlock> CODEC = simpleCodec(PartitionBlock::new);
     public static final EnumProperty<Desk> DESK = EnumProperty.create("desk", Desk.class);
     public static final EnumProperty<Worktop> WORKTOP = EnumProperty.create("worktop", Worktop.class);
     public static final BooleanProperty PANE = BooleanProperty.create("pane");
@@ -217,11 +215,6 @@ public class PartitionBlock extends CrossCollisionBlock {
                             shape = Shapes.or(shape, state.getValue(WORKTOP).fromBacks(side, half));
             return shape;
         }, WATERLOGGED);
-    }
-
-    @Override
-    protected MapCodec<? extends CrossCollisionBlock> codec() {
-        return CODEC;
     }
 
     @Override

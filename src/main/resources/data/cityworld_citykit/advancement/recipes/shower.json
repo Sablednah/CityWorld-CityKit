@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:shower"
+        "recipes": "cityworld_citykit:shower"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

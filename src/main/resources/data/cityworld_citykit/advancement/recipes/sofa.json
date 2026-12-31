@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:sofa"
+        "recipes": "cityworld_citykit:sofa"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

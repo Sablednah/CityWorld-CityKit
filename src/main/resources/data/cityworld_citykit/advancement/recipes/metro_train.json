@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:metro_train"
+        "recipes": "cityworld_citykit:metro_train"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

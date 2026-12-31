@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,11 +32,6 @@ public class FridgeBlock extends TallClutterBlock implements EntityBlock, Cupboa
         this.z0 = z0;
         this.x1 = x1;
         this.z1 = z1;
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new FridgeBlock(p, x0, z0, x1, z1));
     }
 
     @Override

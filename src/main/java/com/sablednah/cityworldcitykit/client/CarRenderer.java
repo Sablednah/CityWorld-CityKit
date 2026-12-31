@@ -64,7 +64,7 @@ public class CarRenderer extends MobRenderer<CarEntity, CarRenderer.State, CarMo
             if (state.isInvisible)
                 return;
             collector.order(1).submitModel(model, state, pose, RenderTypes.entityTranslucent(panes), light,
-                    LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor, null);
+                    LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor);
         }
     }
 

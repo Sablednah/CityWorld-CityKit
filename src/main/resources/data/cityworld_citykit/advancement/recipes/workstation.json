@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cityworld_citykit:workstation"
+        "recipes": "cityworld_citykit:workstation"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
