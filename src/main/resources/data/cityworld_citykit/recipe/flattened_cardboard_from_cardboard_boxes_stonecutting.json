@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:cardboard_boxes",
+  "ingredient": {
+    "item": "cityworld_citykit:cardboard_boxes"
+  },
   "result": {
     "id": "cityworld_citykit:flattened_cardboard",
     "count": 2

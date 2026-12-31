@@ -7,10 +7,18 @@
     "SSS"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "G": "minecraft:glass_pane",
-    "M": "minecraft:minecart",
-    "S": "minecraft:smooth_stone_slab"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "M": {
+      "item": "minecraft:minecart"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone_slab"
+    }
   },
   "result": {
     "id": "cityworld_citykit:metro_car",

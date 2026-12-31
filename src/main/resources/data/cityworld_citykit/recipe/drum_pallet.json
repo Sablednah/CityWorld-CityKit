@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_citykit:pallet",
-    "minecraft:cauldron"
+    {
+      "item": "cityworld_citykit:pallet"
+    },
+    {
+      "item": "minecraft:cauldron"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:drum_pallet",

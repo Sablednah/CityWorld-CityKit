@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_citykit:pallet",
-    "minecraft:white_wool"
+    {
+      "item": "cityworld_citykit:pallet"
+    },
+    {
+      "item": "minecraft:white_wool"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:sack_pallet",

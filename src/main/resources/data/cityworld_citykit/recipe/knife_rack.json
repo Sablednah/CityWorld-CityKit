@@ -6,8 +6,12 @@
     "PPP"
   ],
   "key": {
-    "N": "minecraft:iron_nugget",
-    "P": "#minecraft:planks"
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
   },
   "result": {
     "id": "cityworld_citykit:knife_rack",

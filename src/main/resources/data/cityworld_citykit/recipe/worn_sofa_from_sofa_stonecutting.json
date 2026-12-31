@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:sofa",
+  "ingredient": {
+    "item": "cityworld_citykit:sofa"
+  },
   "result": {
     "id": "cityworld_citykit:worn_sofa",
     "count": 1

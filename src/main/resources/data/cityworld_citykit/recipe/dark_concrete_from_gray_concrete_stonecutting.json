@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:gray_concrete",
+  "ingredient": {
+    "item": "minecraft:gray_concrete"
+  },
   "result": {
     "id": "cityworld_citykit:dark_concrete",
     "count": 1

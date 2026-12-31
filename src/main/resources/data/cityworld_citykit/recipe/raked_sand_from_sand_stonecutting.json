@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sand",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
   "result": {
     "id": "cityworld_citykit:raked_sand",
     "count": 1

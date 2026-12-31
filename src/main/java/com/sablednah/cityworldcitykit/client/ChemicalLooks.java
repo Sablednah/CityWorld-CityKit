@@ -1,20 +1,21 @@
 package com.sablednah.cityworldcitykit.client;
 
-import org.joml.Vector4f;
-import org.jspecify.annotations.Nullable;
+import org.joml.Vector3f;
 
+import com.mojang.blaze3d.shaders.FogShape;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.sablednah.cityworldcitykit.CityKitMod;
 import com.sablednah.cityworldcitykit.fluid.Chemicals;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.renderer.fog.FogData;
-import net.minecraft.client.renderer.fog.environment.FogEnvironment;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
@@ -24,8 +25,8 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
  */
 public final class ChemicalLooks implements IClientFluidTypeExtensions {
 
-    private static final Identifier STILL = Identifier.fromNamespaceAndPath(CityKitMod.MODID, "block/chemical_still");
-    private static final Identifier FLOWING = Identifier.fromNamespaceAndPath(CityKitMod.MODID, "block/chemical_flow");
+    private static final ResourceLocation STILL = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "block/chemical_still");
+    private static final ResourceLocation FLOWING = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "block/chemical_flow");
     /** How bright the murk is against the liquid seen from above. */
     private static final float MURK = 0.6F;
 
@@ -39,9 +40,12 @@ public final class ChemicalLooks implements IClientFluidTypeExtensions {
         modEventBus.addListener(RegisterClientExtensionsEvent.class, event -> Chemicals.ALL
                 .forEach(one -> event.registerFluidType(new ChemicalLooks(one.tint()), one.type().get())));
         modEventBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> Chemicals.ALL.forEach(one -> {
-            ItemBlockRenderTypes.setRenderLayer(one.still().get(), ChunkSectionLayer.TRANSLUCENT);
-            ItemBlockRenderTypes.setRenderLayer(one.running().get(), ChunkSectionLayer.TRANSLUCENT);
+            ItemBlockRenderTypes.setRenderLayer(one.still().get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(one.running().get(), RenderType.translucent());
         })));
+        // 1.21.1: what is in a bucket is tinted here (on later lines the item's own definition says it)
+        modEventBus.addListener(RegisterColorHandlersEvent.Item.class, event -> Chemicals.ALL.forEach(one -> event
+                .register((stack, layer) -> layer == 1 ? 0xFF000000 | one.tint() : 0xFFFFFFFF, one.bucket().get())));
     }
 
     @Override
@@ -50,27 +54,26 @@ public final class ChemicalLooks implements IClientFluidTypeExtensions {
     }
 
     @Override
-    public Identifier getStillTexture() {
+    public ResourceLocation getStillTexture() {
         return STILL;
     }
 
     @Override
-    public Identifier getFlowingTexture() {
+    public ResourceLocation getFlowingTexture() {
         return FLOWING;
     }
 
     @Override
-    public Vector4f modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount,
-            Vector4f fluidFogColor) {
-        return new Vector4f((tint >> 16 & 255) / 255.0F * MURK, (tint >> 8 & 255) / 255.0F * MURK, (tint & 255) / 255.0F * MURK, 1.0F);
+    public Vector3f modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount,
+            Vector3f fluidFogColor) {
+        return new Vector3f((tint >> 16 & 255) / 255.0F * MURK, (tint >> 8 & 255) / 255.0F * MURK, (tint & 255) / 255.0F * MURK);
     }
 
     @Override
-    public void modifyFogRender(Camera camera, @Nullable FogEnvironment environment, float renderDistance, float partialTick, FogData fog) {
+    public void modifyFogRender(Camera camera, FogRenderer.FogMode mode, float renderDistance, float partialTick,
+            float nearDistance, float farDistance, FogShape shape) {
         float sight = Math.min(ClientOptions.chemicalSight(), renderDistance);
-        fog.environmentalStart = 0.0F;
-        fog.environmentalEnd = sight;
-        fog.skyEnd = sight;
-        fog.cloudEnd = sight;
+        RenderSystem.setShaderFogStart(0.0F);
+        RenderSystem.setShaderFogEnd(sight);
     }
 }

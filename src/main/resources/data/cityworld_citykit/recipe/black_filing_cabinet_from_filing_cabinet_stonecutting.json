@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:filing_cabinet",
+  "ingredient": {
+    "item": "cityworld_citykit:filing_cabinet"
+  },
   "result": {
     "id": "cityworld_citykit:black_filing_cabinet",
     "count": 1

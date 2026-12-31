@@ -2,7 +2,7 @@ package com.sablednah.cityworldcitykit;
 
 import java.util.Optional;
 
-import com.sablednah.cityworldcitykit.atm.AtmPayloads;
+import com.sablednah.cityworldcitykit.atm.Atm;
 import com.sablednah.cityworldcitykit.client.AtmScreen;
 import com.sablednah.cityworldcitykit.client.CableRenderer;
 import com.sablednah.cityworldcitykit.client.CarMeshes;
@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.BuiltInPackSource;
 import net.minecraft.server.packs.repository.KnownPack;
 import net.minecraft.server.packs.repository.Pack;
@@ -30,9 +31,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.resource.JarContentsPackResources;
 
 /**
  * The client half: the car's, the van's and the trains' renderers and meshes, the wires between cable brackets, the cash machine's screen, the
@@ -64,9 +63,13 @@ public class CityKitClient {
                         () -> com.sablednah.cityworldcitykit.client.TrainModel.mesh(kind));
         });
         ChemicalLooks.init(modEventBus);
+        // 1.21.1: a car's and a train's glass is drawn once every entity has been
+        com.sablednah.cityworldcitykit.client.LateGlass.listen();
+        // 1.21.1: the car shells' boxes are turned as only the mod's own model loader can
+        modEventBus.addListener(net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders.class,
+                com.sablednah.cityworldcitykit.client.TurnedModel::register);
         // the server's "show this cash machine" message puts up its screen
-        modEventBus.addListener(RegisterClientPayloadHandlersEvent.class,
-                event -> event.register(AtmPayloads.Open.TYPE, AtmScreen::open));
+        Atm.screen = AtmScreen::open;
         // Mods > CityWorld: City Kit > Config edits KitOptions and ClientOptions
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
@@ -88,11 +91,12 @@ public class CityKitClient {
                 return;
             var info = container.getModInfo();
             String id = "mod/" + CityKitMod.MODID + ":steady_lights";
+            // (1.21.1: a mod file hands out a path into itself on this line, and a pack is read from the path)
+            var folder = info.getOwningFile().getFile().findResource("resourcepacks/steady_lights");
             Pack pack = Pack.readMetaAndCreate(
                     new PackLocationInfo(id, Component.literal("CityWorld: City Kit steady lights"), PackSource.BUILT_IN,
                             Optional.of(new KnownPack("neoforge", id, info.getVersion().toString()))),
-                    BuiltInPackSource.fromName(location -> new JarContentsPackResources(location,
-                            info.getOwningFile().getFile().getContents(), "resourcepacks/steady_lights")),
+                    BuiltInPackSource.fromName(location -> new PathPackResources(location, folder)),
                     PackType.CLIENT_RESOURCES, new PackSelectionConfig(true, Pack.Position.TOP, true));
             if (pack == null) {
                 CityKitMod.LOGGER.warn("The steady-lights resource pack is missing from the jar");

@@ -5,7 +5,7 @@
     "car": "cityworld_citykit:block/car/wrecked_car_open",
     "particle": "cityworld_citykit:block/car/wrecked_car_open"
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         -1.79076,
@@ -1740,5 +1740,6 @@
         "z": -6.09593
       }
     }
-  ]
+  ],
+  "loader": "cityworld_citykit:turned"
 }

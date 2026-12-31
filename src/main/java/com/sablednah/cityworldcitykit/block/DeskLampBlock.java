@@ -44,6 +44,6 @@ public class DeskLampBlock extends ClutterBlock {
             level.setBlock(pos, state.cycle(LIT), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.3F, state.getValue(LIT) ? 0.5F : 0.6F);
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 }

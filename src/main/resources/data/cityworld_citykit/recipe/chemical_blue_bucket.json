@@ -2,9 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:bucket",
-    "minecraft:slime_ball",
-    "minecraft:blue_dye"
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "minecraft:blue_dye"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:chemical_blue_bucket",

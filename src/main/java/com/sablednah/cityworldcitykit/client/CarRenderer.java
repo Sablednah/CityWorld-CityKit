@@ -6,33 +6,24 @@ import com.sablednah.cityworldcitykit.entity.CarEntity;
 import com.sablednah.cityworldcitykit.entity.VanEntity;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Draws the car, or the van: its body and wheels in its paint, then its windows see-through over them. */
-public class CarRenderer extends MobRenderer<CarEntity, CarRenderer.State, CarModel> {
-
-    public static class State extends LivingEntityRenderState {
-        /** How far the wheels have turned, in radians (CarEntity.spin). */
-        float spin;
-        /** The picture its body is drawn with. */
-        Identifier paint = PAINT;
-    }
+public class CarRenderer extends MobRenderer<CarEntity, CarModel> {
 
     /** The car's one paint and its glass (both written by scripts/gen_kit.py); a van's are by its paint's name. */
-    private static final Identifier PAINT = Identifier.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/commuter_red.png");
-    private static final Identifier GLASS = Identifier.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/commuter_glass.png");
+    private static final ResourceLocation PAINT = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/commuter_red.png");
+    private static final ResourceLocation GLASS = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/commuter_glass.png");
 
-    private static final Identifier VAN_GLASS = Identifier.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/van_glass.png");
+    private static final ResourceLocation VAN_GLASS = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/van_glass.png");
 
-    private CarRenderer(EntityRendererProvider.Context context, ModelLayerLocation body, ModelLayerLocation glass, Identifier panes) {
+    private CarRenderer(EntityRendererProvider.Context context, ModelLayerLocation body, ModelLayerLocation glass, ResourceLocation panes) {
         super(context, new CarModel(context.bakeLayer(body)), 1.4F);
         addLayer(new Glass(this, new CarModel(context.bakeLayer(glass)), panes));
     }
@@ -47,47 +38,35 @@ public class CarRenderer extends MobRenderer<CarEntity, CarRenderer.State, CarMo
 
     /**
      * The windows, see-through, as a layer of their own: a see-through model is drawn after every solid one, so
-     * whoever sits in the car is seen through the glass and not cut out by it.
+     * whoever sits in the car is seen through the glass and not cut out by it ({@link LateGlass}).
      */
-    private static class Glass extends RenderLayer<State, CarModel> {
+    private static class Glass extends RenderLayer<CarEntity, CarModel> {
         private final CarModel model;
-        private final Identifier panes;
+        private final ResourceLocation panes;
 
-        Glass(RenderLayerParent<State, CarModel> parent, CarModel model, Identifier panes) {
+        Glass(RenderLayerParent<CarEntity, CarModel> parent, CarModel model, ResourceLocation panes) {
             super(parent);
             this.model = model;
             this.panes = panes;
         }
 
         @Override
-        public void submit(PoseStack pose, SubmitNodeCollector collector, int light, State state, float yRot, float xRot) {
-            if (state.isInvisible)
-                return;
-            collector.order(1).submitModel(model, state, pose, RenderTypes.entityTranslucent(panes), light,
-                    LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor, null);
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, CarEntity car, float limbSwing, float limbSwingAmount,
+                float partialTick, float ageInTicks, float headYaw, float headPitch) {
+            if (!car.isInvisible())
+                LateGlass.add(model, () -> {
+                }, panes, pose, buffers, light, LivingEntityRenderer.getOverlayCoords(car, 0.0F));
         }
     }
 
     @Override
-    public State createRenderState() {
-        return new State();
+    public ResourceLocation getTextureLocation(CarEntity car) {
+        return car instanceof VanEntity van
+                ? ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/van_" + van.paint() + ".png") : PAINT;
     }
 
     @Override
-    public void extractRenderState(CarEntity car, State state, float partialTick) {
-        super.extractRenderState(car, state, partialTick);
-        state.spin = car.spin(partialTick);
-        state.paint = car instanceof VanEntity van
-                ? Identifier.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/van_" + van.paint() + ".png") : PAINT;
-    }
-
-    @Override
-    public Identifier getTextureLocation(State state) {
-        return state.paint;
-    }
-
-    @Override
-    protected float getFlipDegrees() {
+    protected float getFlipDegrees(CarEntity car) {
         return 0.0F; // a machine does not keel over
     }
 }

@@ -7,9 +7,15 @@
     "S"
   ],
   "key": {
-    "G": "minecraft:glass_pane",
-    "R": "minecraft:redstone",
-    "S": "cityworld_citykit:ribbed_steel"
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:laptop",

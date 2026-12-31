@@ -339,7 +339,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -349,6 +348,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -545,7 +548,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -555,6 +557,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -753,7 +759,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -763,6 +768,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -959,7 +968,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -969,6 +977,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -1165,7 +1177,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -1175,6 +1186,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -1235,7 +1250,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -1245,6 +1259,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -1305,7 +1323,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -1315,6 +1332,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -1375,7 +1396,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -1385,6 +1405,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -1445,7 +1469,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -1455,6 +1478,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -1515,7 +1542,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -1525,6 +1551,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     },
     {
@@ -1585,7 +1615,6 @@
           ]
         }
       },
-      "light_emission": 15,
       "shade": false,
       "rotation": {
         "axis": "x",
@@ -1595,6 +1624,10 @@
           9.5,
           3
         ]
+      },
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
       }
     }
   ]

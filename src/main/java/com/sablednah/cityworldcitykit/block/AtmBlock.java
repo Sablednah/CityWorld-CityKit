@@ -42,6 +42,6 @@ public class AtmBlock extends ClutterBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (player instanceof ServerPlayer customer)
             Atm.show(customer, pos, AtmPayloads.NOTHING);
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 }

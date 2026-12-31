@@ -6,8 +6,12 @@
     "SCS"
   ],
   "key": {
-    "C": "minecraft:chest",
-    "S": "cityworld_citykit:ribbed_steel"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:mailbox",

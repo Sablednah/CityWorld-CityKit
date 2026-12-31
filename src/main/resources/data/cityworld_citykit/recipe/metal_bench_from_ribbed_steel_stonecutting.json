@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:ribbed_steel",
+  "ingredient": {
+    "item": "cityworld_citykit:ribbed_steel"
+  },
   "result": {
     "id": "cityworld_citykit:metal_bench",
     "count": 1

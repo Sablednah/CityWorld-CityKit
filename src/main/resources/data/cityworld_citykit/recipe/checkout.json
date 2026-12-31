@@ -7,9 +7,15 @@
     "SRS"
   ],
   "key": {
-    "R": "minecraft:redstone",
-    "S": "cityworld_citykit:ribbed_steel",
-    "W": "cityworld_citykit:white_composite_panel"
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:checkout",

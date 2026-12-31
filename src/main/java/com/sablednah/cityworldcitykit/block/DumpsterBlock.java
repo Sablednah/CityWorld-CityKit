@@ -10,8 +10,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -72,8 +70,8 @@ public class DumpsterBlock extends HorizontalDirectionalBlock implements net.min
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos, BlockPos neighbourPos) {
         if (!direction.getAxis().isHorizontal())
             return state;
         if (neighbour.is(this) && neighbour.getValue(FACING) == state.getValue(FACING)) {
@@ -120,10 +118,12 @@ public class DumpsterBlock extends HorizontalDirectionalBlock implements net.min
         return BinBlock.open(level, pos, player);
     }
 
+    // 1.21.1: a block that goes drops what it holds and tells its neighbours here (later lines: the block entity's own
+    // leave-taking, and affectNeighborsAfterRemoval)
     @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
-            boolean moved) {
-        net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+    protected void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean moved) {
+        net.minecraft.world.Containers.dropContentsOnDestroy(state, newState, level, pos);
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override
@@ -138,8 +138,7 @@ public class DumpsterBlock extends HorizontalDirectionalBlock implements net.min
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, net.minecraft.world.level.Level level, BlockPos pos,
-            Direction direction) {
+    protected int getAnalogOutputSignal(BlockState state, net.minecraft.world.level.Level level, BlockPos pos) {
         return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
     }
 }

@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#minecraft:fence_gates",
-    "minecraft:white_dye"
+    {
+      "tag": "minecraft:fence_gates"
+    },
+    {
+      "item": "minecraft:white_dye"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:white_picket_fence_gate",

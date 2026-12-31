@@ -71,7 +71,7 @@
       ]
     }
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         -0.73004,
@@ -3639,5 +3639,6 @@
         "z": 5.27026
       }
     }
-  ]
+  ],
+  "loader": "cityworld_citykit:turned"
 }

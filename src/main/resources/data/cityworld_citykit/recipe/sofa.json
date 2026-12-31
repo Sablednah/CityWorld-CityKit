@@ -7,8 +7,12 @@
     "PPP"
   ],
   "key": {
-    "P": "#minecraft:planks",
-    "X": "minecraft:white_wool"
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "X": {
+      "item": "minecraft:white_wool"
+    }
   },
   "result": {
     "id": "cityworld_citykit:sofa",

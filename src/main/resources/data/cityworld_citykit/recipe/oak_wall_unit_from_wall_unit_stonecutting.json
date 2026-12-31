@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:wall_unit",
+  "ingredient": {
+    "item": "cityworld_citykit:wall_unit"
+  },
   "result": {
     "id": "cityworld_citykit:oak_wall_unit",
     "count": 1

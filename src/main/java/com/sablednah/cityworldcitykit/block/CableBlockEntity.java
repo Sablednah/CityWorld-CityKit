@@ -13,8 +13,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 /**
@@ -117,17 +115,19 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
-        span = input.getIntArray(SPAN).filter(a -> a.length == 3).orElse(null);
-        spans = input.getIntArray(SPANS).filter(a -> a.length >= 3 && a.length % 3 == 0).orElse(null);
-        broken = input.getIntArray(BROKEN).orElse(null);
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+        super.loadAdditional(input, registries);
+        // (a key that is not there answers an empty list)
+        int[] one = input.getIntArray(SPAN), all = input.getIntArray(SPANS), parted = input.getIntArray(BROKEN);
+        span = one.length == 3 ? one : null;
+        spans = all.length >= 3 && all.length % 3 == 0 ? all : null;
+        broken = parted.length == 0 ? null : parted;
         rooms = null;
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+        super.saveAdditional(output, registries);
         if (span != null)
             output.putIntArray(SPAN, span);
         if (spans != null)

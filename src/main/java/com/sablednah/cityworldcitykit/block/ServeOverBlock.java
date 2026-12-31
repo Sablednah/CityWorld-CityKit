@@ -81,7 +81,7 @@ public class ServeOverBlock extends CupboardRunBlock {
                 level.setBlock(pos, state.cycle(GOODS), Block.UPDATE_ALL);
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 0.6F, 1.0F);
             }
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return super.useWithoutItem(state, level, pos, player, hit);
     }

@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:polished_diorite",
+  "ingredient": {
+    "item": "minecraft:polished_diorite"
+  },
   "result": {
     "id": "cityworld_citykit:terrazzo_stairs",
     "count": 1

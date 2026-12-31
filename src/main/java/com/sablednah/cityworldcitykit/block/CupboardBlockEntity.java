@@ -1,9 +1,9 @@
 package com.sablednah.cityworldcitykit.block;
 
-import java.util.List;
-
 import com.sablednah.cityworldcitykit.KitBlockEntities;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -13,7 +13,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -24,8 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * What is in a kitchen unit, a wall cupboard, a bathroom cabinet (one row of nine), a fridge-freezer or a filing
@@ -82,18 +79,18 @@ public class CupboardBlockEntity extends RandomizableContainerBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(ValueOutput output) {
-        super.saveAdditional(output);
+    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
+        super.saveAdditional(output, registries);
         if (!trySaveLootTable(output))
-            ContainerHelper.saveAllItems(output, items);
+            ContainerHelper.saveAllItems(output, items, registries);
     }
 
     @Override
-    protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
+    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
+        super.loadAdditional(input, registries);
         items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
         if (!tryLoadLootTable(input))
-            ContainerHelper.loadAllItems(input, items);
+            ContainerHelper.loadAllItems(input, items, registries);
     }
 
     @Override
@@ -118,21 +115,15 @@ public class CupboardBlockEntity extends RandomizableContainerBlockEntity {
     }
 
     @Override
-    public void startOpen(ContainerUser user) {
-        if (!remove && !user.getLivingEntity().isSpectator())
-            openers.incrementOpeners(user.getLivingEntity(), getLevel(), getBlockPos(), getBlockState(),
-                    user.getContainerInteractionRange());
+    public void startOpen(Player user) {
+        if (!remove && !user.isSpectator())
+            openers.incrementOpeners(user, getLevel(), getBlockPos(), getBlockState());
     }
 
     @Override
-    public void stopOpen(ContainerUser user) {
-        if (!remove && !user.getLivingEntity().isSpectator())
-            openers.decrementOpeners(user.getLivingEntity(), getLevel(), getBlockPos(), getBlockState());
-    }
-
-    @Override
-    public List<ContainerUser> getEntitiesWithContainerOpen() {
-        return openers.getEntitiesWithContainerOpen(getLevel(), getBlockPos());
+    public void stopOpen(Player user) {
+        if (!remove && !user.isSpectator())
+            openers.decrementOpeners(user, getLevel(), getBlockPos(), getBlockState());
     }
 
     /** The block's scheduled tick: whoever had it open may have walked away. */
@@ -155,6 +146,6 @@ public class CupboardBlockEntity extends RandomizableContainerBlockEntity {
     public static InteractionResult open(Level level, BlockPos pos, Player player) {
         if (level instanceof ServerLevel && level.getBlockEntity(pos) instanceof CupboardBlockEntity cupboard)
             player.openMenu(cupboard);
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 }

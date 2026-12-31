@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
@@ -64,9 +63,12 @@ public class FridgeBlock extends TallClutterBlock implements EntityBlock, Cupboa
         return CupboardBlockEntity.open(level, store(state, pos), player);
     }
 
+    // 1.21.1: a block that goes drops what it holds and tells its neighbours here (later lines: the block entity's own
+    // leave-taking, and affectNeighborsAfterRemoval)
     @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
-        Containers.updateNeighboursAfterDestroy(state, level, pos);
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        Containers.dropContentsOnDestroy(state, newState, level, pos);
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override
@@ -81,7 +83,7 @@ public class FridgeBlock extends TallClutterBlock implements EntityBlock, Cupboa
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(store(state, pos)));
     }
 }

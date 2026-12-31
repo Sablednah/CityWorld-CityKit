@@ -13,8 +13,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -77,8 +75,8 @@ public class KitchenUnitBlock extends HorizontalDirectionalBlock implements Enti
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos, BlockPos neighbourPos) {
         return direction.getAxis().isHorizontal() ? state.setValue(SHAPE, shapeOf(state, level, pos)) : state;
     }
 
@@ -114,9 +112,12 @@ public class KitchenUnitBlock extends HorizontalDirectionalBlock implements Enti
         return CupboardBlockEntity.open(level, pos, player);
     }
 
+    // 1.21.1: a block that goes drops what it holds and tells its neighbours here (later lines: the block entity's own
+    // leave-taking, and affectNeighborsAfterRemoval)
     @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
-        Containers.updateNeighboursAfterDestroy(state, level, pos);
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        Containers.dropContentsOnDestroy(state, newState, level, pos);
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override
@@ -131,7 +132,7 @@ public class KitchenUnitBlock extends HorizontalDirectionalBlock implements Enti
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
     }
 }

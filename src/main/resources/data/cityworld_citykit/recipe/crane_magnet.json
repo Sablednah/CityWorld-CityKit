@@ -7,9 +7,15 @@
     "R"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "R": "minecraft:redstone",
-    "S": "cityworld_citykit:ribbed_steel"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:crane_magnet",

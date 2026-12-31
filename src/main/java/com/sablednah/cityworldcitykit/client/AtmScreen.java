@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
@@ -46,7 +46,7 @@ public class AtmScreen extends Screen {
             line(result, y + 36);
         if (said.withdraw())
             addRenderableWidget(Button.builder(Component.translatable("screen.cityworld_citykit.atm.withdraw", said.price()),
-                    button -> ClientPacketDistributor.sendToServer(new AtmPayloads.Withdraw(said.pos())))
+                    button -> PacketDistributor.sendToServer(new AtmPayloads.Withdraw(said.pos())))
                     .bounds(width / 2 - 100, y + 54, 200, 20).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
                 .bounds(width / 2 - 100, y + 80, 200, 20).build());

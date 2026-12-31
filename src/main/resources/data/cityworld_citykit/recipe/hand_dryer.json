@@ -6,9 +6,15 @@
     "RN"
   ],
   "key": {
-    "N": "minecraft:iron_nugget",
-    "R": "minecraft:redstone",
-    "W": "cityworld_citykit:white_composite_panel"
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:hand_dryer",

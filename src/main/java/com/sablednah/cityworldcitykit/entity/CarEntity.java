@@ -161,8 +161,8 @@ public class CarEntity extends Mob {
         // whoever gets in is turned to face the way the car does, so their first look is out of the windscreen
         if (!level().isClientSide() && player.startRiding(this)
                 && player instanceof net.minecraft.server.level.ServerPlayer rider)
-            rider.forceSetRotation(getYRot(), false, 0.0F, true); // the yaw set, the pitch as it is
-        return InteractionResult.SUCCESS;
+            com.sablednah.cityworldcitykit.compat.Turn.face(rider, getYRot()); // the yaw set, the pitch as it is
+        return InteractionResult.sidedSuccess(level().isClientSide());
     }
 
     @Override
@@ -223,14 +223,16 @@ public class CarEntity extends Mob {
     // ---- a thing, not a creature -------------------------------------------------------------------------------
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
+        if (level().isClientSide())
+            return false;
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
-            return super.hurtServer(level, source, amount);
+            return super.hurt(source, amount);
         if (source.getEntity() instanceof Player player && source.getDirectEntity() == player) {
             // hit by hand: picked up, as a boat is
             ejectPassengers();
             if (!player.hasInfiniteMaterials())
-                spawnAtLocation(level, asItem());
+                spawnAtLocation(asItem());
             discard();
             return true;
         }
@@ -248,7 +250,7 @@ public class CarEntity extends Mob {
     }
 
     @Override
-    public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
         return false;
     }
 
@@ -272,8 +274,6 @@ public class CarEntity extends Mob {
         return true;
     }
 
-    @Override
-    public boolean canBreatheUnderwater() {
-        return true;
-    }
+    // 1.21.1: that it does not drown is the entity tag can_breathe_under_water's to say (scripts/dialect.py puts the
+    // car and the van in it): the method is final here
 }

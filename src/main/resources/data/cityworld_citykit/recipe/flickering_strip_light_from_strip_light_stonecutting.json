@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:strip_light",
+  "ingredient": {
+    "item": "cityworld_citykit:strip_light"
+  },
   "result": {
     "id": "cityworld_citykit:flickering_strip_light",
     "count": 1

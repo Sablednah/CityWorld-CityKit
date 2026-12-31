@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:chainlink_fence",
+  "ingredient": {
+    "item": "cityworld_citykit:chainlink_fence"
+  },
   "result": {
     "id": "cityworld_citykit:cell_bars",
     "count": 1

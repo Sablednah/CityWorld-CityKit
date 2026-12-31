@@ -6,9 +6,15 @@
     "SUR"
   ],
   "key": {
-    "R": "minecraft:redstone",
-    "S": "cityworld_citykit:ribbed_steel",
-    "U": "minecraft:bucket"
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "U": {
+      "item": "minecraft:bucket"
+    }
   },
   "result": {
     "id": "cityworld_citykit:coffee_machine",

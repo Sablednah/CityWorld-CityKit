@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:parked_van",
+  "ingredient": {
+    "item": "cityworld_citykit:parked_van"
+  },
   "result": {
     "id": "cityworld_citykit:wrecked_van",
     "count": 1

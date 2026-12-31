@@ -1,5 +1,7 @@
 package com.sablednah.cityworldcitykit.atm;
 
+import java.util.function.BiConsumer;
+
 import com.sablednah.cityworldcitykit.KitOptions;
 import com.sablednah.cityworldcitykit.block.AtmBlock;
 import com.sablednah.cityworldcitykit.compat.StandardsBank;
@@ -30,10 +32,14 @@ public final class Atm {
     /** The reason Standards is given for the money taken, for whoever asks where it went. */
     private static final String REASON = "cityworld_citykit:atm:emerald";
 
+    /** 1.21.1: a message's handler is given where the message is registered, on both sides: this is the client's, set by it. */
+    public static volatile BiConsumer<AtmPayloads.Open, IPayloadContext> screen = (message, context) -> {
+    };
+
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
-        // (the client's handler for the first is registered by the client half, CityKitClient: a server has no screen)
-        registrar.playToClient(AtmPayloads.Open.TYPE, AtmPayloads.Open.CODEC);
+        // (what the client does with the first is given by the client half, CityKitClient: a server has no screen)
+        registrar.playToClient(AtmPayloads.Open.TYPE, AtmPayloads.Open.CODEC, (message, context) -> screen.accept(message, context));
         registrar.playToServer(AtmPayloads.Withdraw.TYPE, AtmPayloads.Withdraw.CODEC, Atm::onWithdraw);
     }
 

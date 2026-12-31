@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:obsidian",
+  "ingredient": {
+    "item": "minecraft:obsidian"
+  },
   "result": {
     "id": "cityworld_citykit:obsidian_panel",
     "count": 4

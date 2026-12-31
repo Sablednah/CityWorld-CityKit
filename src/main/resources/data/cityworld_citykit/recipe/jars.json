@@ -6,8 +6,12 @@
     "X"
   ],
   "key": {
-    "P": "#minecraft:planks",
-    "X": "minecraft:glass"
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "X": {
+      "item": "minecraft:glass"
+    }
   },
   "result": {
     "id": "cityworld_citykit:jars",

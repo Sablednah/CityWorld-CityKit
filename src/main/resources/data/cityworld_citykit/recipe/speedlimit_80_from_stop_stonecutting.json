@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:stop",
+  "ingredient": {
+    "item": "cityworld_citykit:stop"
+  },
   "result": {
     "id": "cityworld_citykit:speedlimit_80",
     "count": 1

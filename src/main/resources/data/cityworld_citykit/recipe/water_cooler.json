@@ -7,9 +7,15 @@
     "W"
   ],
   "key": {
-    "U": "minecraft:bucket",
-    "W": "cityworld_citykit:white_composite_panel",
-    "X": "minecraft:glass"
+    "U": {
+      "item": "minecraft:bucket"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    },
+    "X": {
+      "item": "minecraft:glass"
+    }
   },
   "result": {
     "id": "cityworld_citykit:water_cooler",

@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:black_marble",
+  "ingredient": {
+    "item": "cityworld_citykit:black_marble"
+  },
   "result": {
     "id": "cityworld_citykit:polished_black_marble",
     "count": 1

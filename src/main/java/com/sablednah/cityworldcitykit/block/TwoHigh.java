@@ -1,7 +1,8 @@
 package com.sablednah.cityworldcitykit.block;
 
-import java.util.EnumMap;
 import java.util.Map;
+
+import com.sablednah.cityworldcitykit.compat.Boxes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,7 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -34,7 +34,7 @@ final class TwoHigh {
     static boolean room(BlockPlaceContext context) {
         BlockPos pos = context.getClickedPos();
         Level level = context.getLevel();
-        return pos.getY() < level.getMaxY() && level.getBlockState(pos.above()).canBeReplaced(context);
+        return pos.getY() < level.getMaxBuildHeight() - 1 && level.getBlockState(pos.above()).canBeReplaced(context);
     }
 
     static void crown(Level level, BlockPos pos, BlockState state) {
@@ -52,6 +52,6 @@ final class TwoHigh {
 
     /** A box for each way the piece may face, given facing north. */
     static Map<Direction, VoxelShape> shapes(double x0, double z0, double x1, double z1, double top) {
-        return new EnumMap<>(Shapes.rotateHorizontal(Block.box(x0, 0, z0, x1, top, z1)));
+        return Boxes.rotateHorizontal(Block.box(x0, 0, z0, x1, top, z1));
     }
 }

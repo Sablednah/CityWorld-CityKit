@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:worn_asphalt",
+  "ingredient": {
+    "item": "cityworld_citykit:worn_asphalt"
+  },
   "result": {
     "id": "cityworld_citykit:worn_asphalt_pothole",
     "count": 1

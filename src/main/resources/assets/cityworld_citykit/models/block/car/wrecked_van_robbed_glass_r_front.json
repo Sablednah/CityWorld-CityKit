@@ -5,7 +5,7 @@
     "car": "cityworld_citykit:block/car/wrecked_van_robbed_glass",
     "particle": "cityworld_citykit:block/car/wrecked_van_robbed_glass"
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         24.59811,
@@ -238,5 +238,6 @@
       }
     }
   ],
-  "render_type": "minecraft:translucent"
+  "render_type": "minecraft:translucent",
+  "loader": "cityworld_citykit:turned"
 }

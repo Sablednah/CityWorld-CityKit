@@ -8,7 +8,6 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -16,8 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -123,8 +120,8 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos, BlockPos neighbourPos) {
         // the other half gone: this one goes too (the loot table drops the car from its front only)
         if (direction == toOther(state) && !(neighbour.is(this) && neighbour.getValue(PART) != state.getValue(PART)))
             return Blocks.AIR.defaultBlockState();
@@ -134,7 +131,7 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         // (as a bed: whoever builds without counting gets nothing from the front when they break the back)
-        if (!level.isClientSide() && player.preventsBlockDrops() && state.getValue(PART) == Part.BACK) {
+        if (!level.isClientSide() && player.getAbilities().instabuild && state.getValue(PART) == Part.BACK) {
             BlockPos front = pos.relative(toOther(state));
             BlockState there = level.getBlockState(front);
             if (there.is(this) && there.getValue(PART) == Part.FRONT) {
@@ -152,7 +149,7 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state) {
+    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return true;
     }
 

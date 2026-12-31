@@ -7,10 +7,18 @@
     "SUS"
   ],
   "key": {
-    "G": "minecraft:glass_pane",
-    "R": "minecraft:redstone",
-    "S": "cityworld_citykit:ribbed_steel",
-    "U": "minecraft:bucket"
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "U": {
+      "item": "minecraft:bucket"
+    }
   },
   "result": {
     "id": "cityworld_citykit:gas_pump",

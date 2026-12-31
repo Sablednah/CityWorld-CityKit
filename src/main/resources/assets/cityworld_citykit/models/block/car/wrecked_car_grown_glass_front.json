@@ -5,7 +5,7 @@
     "car": "cityworld_citykit:block/car/wrecked_car_grown_glass",
     "particle": "cityworld_citykit:block/car/wrecked_car_grown_glass"
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         24.02036,
@@ -238,5 +238,6 @@
       }
     }
   ],
-  "render_type": "minecraft:translucent"
+  "render_type": "minecraft:translucent",
+  "loader": "cityworld_citykit:turned"
 }

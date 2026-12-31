@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:birch_planks",
+  "ingredient": {
+    "item": "minecraft:birch_planks"
+  },
   "result": {
     "id": "cityworld_citykit:birch_open_platform",
     "count": 2

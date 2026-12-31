@@ -60,6 +60,6 @@ public class VariantBlock extends ClutterBlock {
             level.setBlock(pos, state.cycle(STYLE), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 0.6F, 1.0F);
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 }

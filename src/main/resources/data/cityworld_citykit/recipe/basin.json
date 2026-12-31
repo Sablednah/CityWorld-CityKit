@@ -6,8 +6,12 @@
     "WWW"
   ],
   "key": {
-    "I": "minecraft:iron_ingot",
-    "W": "cityworld_citykit:white_composite_panel"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:basin",

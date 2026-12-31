@@ -5,9 +5,8 @@ import com.sablednah.cityworldcitykit.KitEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -43,11 +42,15 @@ public class TrainItem extends Item {
         Player player = context.getPlayer();
         // (where the game stands a minecart: on the rail's surface, half a block up on a slope)
         RailShape shape = ((BaseRailBlock) state.getBlock()).getRailDirection(state, level, pos, null);
-        TrainEntity train = AbstractMinecart.createMinecart(level, pos.getX() + 0.5,
-                pos.getY() + 0.0625 + (shape.isSlope() ? 0.5 : 0.0), pos.getZ() + 0.5, KitEntities.TRAINS.get(kind).get(),
-                EntitySpawnReason.DISPENSER, stack, player);
+        TrainEntity train = KitEntities.TRAINS.get(kind).get().create(level);
         if (train == null)
             return InteractionResult.FAIL;
+        train.setPos(pos.getX() + 0.5, pos.getY() + 0.0625 + (shape.isAscending() ? 0.5 : 0.0), pos.getZ() + 0.5);
+        train.xo = train.getX();
+        train.yo = train.getY();
+        train.zo = train.getZ();
+        if (level instanceof ServerLevel server)
+            EntityType.<TrainEntity>createDefaultStackConfig(server, stack, player).accept(train);
         if (level instanceof ServerLevel server) {
             if (player != null) {
                 Vec3 look = player.getLookAngle();
@@ -59,6 +62,6 @@ public class TrainItem extends Item {
             server.gameEvent(GameEvent.ENTITY_PLACE, pos, GameEvent.Context.of(player, server.getBlockState(pos.below())));
         }
         stack.shrink(1);
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 }

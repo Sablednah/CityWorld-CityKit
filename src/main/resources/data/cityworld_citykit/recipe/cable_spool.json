@@ -7,9 +7,15 @@
     "XYX"
   ],
   "key": {
-    "Q": "minecraft:stick",
-    "X": "minecraft:string",
-    "Y": "minecraft:copper_ingot"
+    "Q": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "minecraft:string"
+    },
+    "Y": {
+      "item": "minecraft:copper_ingot"
+    }
   },
   "result": {
     "id": "cityworld_citykit:cable_spool",

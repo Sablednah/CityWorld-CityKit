@@ -6,8 +6,12 @@
     "S S"
   ],
   "key": {
-    "S": "cityworld_citykit:ribbed_steel",
-    "X": "minecraft:glass"
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "X": {
+      "item": "minecraft:glass"
+    }
   },
   "result": {
     "id": "cityworld_citykit:glass_table",

@@ -31,11 +31,14 @@ base {
     archivesName = mod_id
 }
 
-// Minecraft 1.21.11 runs on Java 21.
+// Minecraft 1.21.1 runs on Java 21.
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     version = project.neo_version
+
+    // 1.21.1: the trains read two things the game keeps to itself on this line (see the file)
+    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
 
     if (project.parchment_minecraft_version?.trim() && project.parchment_mappings_version?.trim()) {
         parchment {

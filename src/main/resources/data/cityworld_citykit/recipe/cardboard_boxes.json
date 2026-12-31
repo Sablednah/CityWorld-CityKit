@@ -7,7 +7,9 @@
     "AAA"
   ],
   "key": {
-    "A": "minecraft:paper"
+    "A": {
+      "item": "minecraft:paper"
+    }
   },
   "result": {
     "id": "cityworld_citykit:cardboard_boxes",

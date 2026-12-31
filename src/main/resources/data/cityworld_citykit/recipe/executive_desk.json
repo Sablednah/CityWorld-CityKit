@@ -6,8 +6,12 @@
     "XCX"
   ],
   "key": {
-    "C": "minecraft:chest",
-    "X": "minecraft:dark_oak_planks"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "X": {
+      "item": "minecraft:dark_oak_planks"
+    }
   },
   "result": {
     "id": "cityworld_citykit:executive_desk",

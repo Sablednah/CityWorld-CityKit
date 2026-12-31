@@ -88,7 +88,7 @@ public final class Chemicals {
         made.still = FLUIDS.register(id, () -> new Still(made.properties()));
         made.running = FLUIDS.register("flowing_" + id, () -> new Running(made.properties()));
         made.block = KitBlocks.BLOCKS.registerBlock(id, p -> new LiquidBlock(made.still.get(), p),
-                p -> p.mapColor(map).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.DESTROY)
+                p -> p.mapColor(map).replaceable().noCollission().strength(100.0F).pushReaction(PushReaction.DESTROY)
                         .noLootTable().liquid().sound(SoundType.EMPTY));
         made.bucket = KitBlocks.ITEMS.registerItem(id + "_bucket", p -> new BucketItem(made.still.get(), p),
                 p -> p.craftRemainder(Items.BUCKET).stacksTo(1));

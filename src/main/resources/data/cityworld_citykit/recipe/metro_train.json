@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_citykit:metro_car",
-    "minecraft:redstone_block"
+    {
+      "item": "cityworld_citykit:metro_car"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:metro_train",

@@ -2,9 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:bucket",
-    "minecraft:slime_ball",
-    "minecraft:cyan_dye"
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "minecraft:cyan_dye"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:chemical_cyan_bucket",

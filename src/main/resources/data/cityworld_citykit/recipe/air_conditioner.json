@@ -6,8 +6,12 @@
     "SXS"
   ],
   "key": {
-    "S": "cityworld_citykit:ribbed_steel",
-    "X": "cityworld_citykit:exhaust_fan"
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "X": {
+      "item": "cityworld_citykit:exhaust_fan"
+    }
   },
   "result": {
     "id": "cityworld_citykit:air_conditioner",

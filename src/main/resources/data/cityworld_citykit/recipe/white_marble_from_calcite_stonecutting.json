@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:calcite",
+  "ingredient": {
+    "item": "minecraft:calcite"
+  },
   "result": {
     "id": "cityworld_citykit:white_marble",
     "count": 1

@@ -7,9 +7,15 @@
     "WWW"
   ],
   "key": {
-    "C": "minecraft:chest",
-    "T": "minecraft:smooth_stone_slab",
-    "W": "cityworld_citykit:white_composite_panel"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "T": {
+      "item": "minecraft:smooth_stone_slab"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:kitchen_unit",

@@ -71,7 +71,7 @@
       ]
     }
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         15.75,
@@ -413,5 +413,6 @@
       }
     }
   ],
-  "render_type": "minecraft:translucent"
+  "render_type": "minecraft:translucent",
+  "loader": "cityworld_citykit:turned"
 }

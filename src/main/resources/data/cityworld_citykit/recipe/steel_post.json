@@ -6,7 +6,9 @@
     "S"
   ],
   "key": {
-    "S": "cityworld_citykit:ribbed_steel"
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:steel_post",

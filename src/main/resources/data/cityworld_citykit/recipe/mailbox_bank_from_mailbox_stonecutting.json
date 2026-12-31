@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:mailbox",
+  "ingredient": {
+    "item": "cityworld_citykit:mailbox"
+  },
   "result": {
     "id": "cityworld_citykit:mailbox_bank",
     "count": 1

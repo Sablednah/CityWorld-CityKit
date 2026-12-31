@@ -11,7 +11,6 @@ import net.minecraft.world.inventory.SmokerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -31,8 +30,8 @@ public class OvenBlockEntity extends AbstractFurnaceBlockEntity {
     }
 
     @Override
-    protected int getBurnDuration(FuelValues fuels, ItemStack stack) {
-        return (int) (super.getBurnDuration(fuels, stack) * KitOptions.ovenFuelShare());
+    protected int getBurnDuration(ItemStack stack) {
+        return (int) (super.getBurnDuration(stack) * KitOptions.ovenFuelShare());
     }
 
     @Override

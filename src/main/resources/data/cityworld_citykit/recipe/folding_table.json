@@ -6,8 +6,12 @@
     "N N"
   ],
   "key": {
-    "N": "minecraft:iron_nugget",
-    "W": "cityworld_citykit:white_composite_panel"
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:folding_table",

@@ -2,9 +2,15 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:paper",
-    "minecraft:paper",
-    "cityworld_citykit:ribbed_steel"
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:paper_tray",

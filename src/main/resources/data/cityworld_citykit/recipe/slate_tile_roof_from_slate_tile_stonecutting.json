@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:slate_tile",
+  "ingredient": {
+    "item": "cityworld_citykit:slate_tile"
+  },
   "result": {
     "id": "cityworld_citykit:slate_tile_roof",
     "count": 1

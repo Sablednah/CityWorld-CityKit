@@ -6,7 +6,9 @@
     "XXX"
   ],
   "key": {
-    "X": "cityworld_citykit:frosted_glass"
+    "X": {
+      "item": "cityworld_citykit:frosted_glass"
+    }
   },
   "result": {
     "id": "cityworld_citykit:frosted_glass_pane",

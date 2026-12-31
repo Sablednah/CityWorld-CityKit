@@ -5,7 +5,7 @@
     "car": "cityworld_citykit:block/car/wrecked_car_doorless",
     "particle": "cityworld_citykit:block/car/wrecked_car_doorless"
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         -7.9375,
@@ -1481,5 +1481,6 @@
         "angle": -8.18366
       }
     }
-  ]
+  ],
+  "loader": "cityworld_citykit:turned"
 }

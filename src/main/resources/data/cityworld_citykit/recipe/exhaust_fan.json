@@ -7,8 +7,12 @@
     " B "
   ],
   "key": {
-    "B": "minecraft:iron_bars",
-    "S": "cityworld_citykit:ribbed_steel"
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:exhaust_fan",

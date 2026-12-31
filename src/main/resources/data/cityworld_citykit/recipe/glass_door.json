@@ -7,7 +7,9 @@
     "XX"
   ],
   "key": {
-    "X": "cityworld_citykit:seamless_glass"
+    "X": {
+      "item": "cityworld_citykit:seamless_glass"
+    }
   },
   "result": {
     "id": "cityworld_citykit:glass_door",

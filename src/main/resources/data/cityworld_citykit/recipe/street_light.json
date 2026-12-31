@@ -7,8 +7,12 @@
     " S"
   ],
   "key": {
-    "S": "cityworld_citykit:ribbed_steel",
-    "X": "minecraft:glowstone"
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "X": {
+      "item": "minecraft:glowstone"
+    }
   },
   "result": {
     "id": "cityworld_citykit:street_light",

@@ -7,10 +7,18 @@
     "WEW"
   ],
   "key": {
-    "C": "minecraft:chest",
-    "E": "minecraft:ice",
-    "G": "minecraft:glass_pane",
-    "W": "cityworld_citykit:white_composite_panel"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "E": {
+      "item": "minecraft:ice"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:fridge_cabinet",

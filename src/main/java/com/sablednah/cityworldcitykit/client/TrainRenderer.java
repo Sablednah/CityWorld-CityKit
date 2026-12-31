@@ -8,96 +8,68 @@ import com.mojang.math.Axis;
 import com.sablednah.cityworldcitykit.CityKitMod;
 import com.sablednah.cityworldcitykit.entity.TrainEntity;
 
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.AbstractMinecartRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.entity.state.MinecartRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Draws a train where the track has it. It is the minecart's renderer underneath for one thing: that renderer
- * works out, each frame, where on the rail the cart is and the points on the rail just before and behind it
- * (which give the turn at a corner and the tilt on a slope), and that working is used here as it stands. The
- * minecart's own model is never drawn; a train's is, and since a rail has no front, the train's nose goes to
- * whichever way along the rail its heading is nearer (TrainEntity).
+ * Draws a train where the track has it. Where on the rail it is each frame, and the points on the rail just before
+ * and behind it (which give the turn at a corner and the tilt on a slope), are worked out as the game's minecart
+ * renderer does (1.21.1: that renderer works them out and draws a minecart in one go, so its few lines are here). A
+ * rail has no front: the train's nose goes to whichever way along the rail its heading is nearer (TrainEntity).
  */
-public class TrainRenderer extends AbstractMinecartRenderer<TrainEntity, TrainRenderer.State> {
-
-    public static class State extends MinecartRenderState {
-        TrainEntity.Kind kind = TrainEntity.Kind.METRO_TRAIN;
-        /** Its heading along the ground, and whether the track under it climbs that way (1), is level or falls (-1). */
-        double forwardX, forwardZ = 1.0;
-        int climb;
-        /** How far open the doors of its right and of its left are, 0 to 1. */
-        float openRight, openLeft;
-    }
+public class TrainRenderer extends EntityRenderer<TrainEntity> {
 
     /** A kind's three parts, each a model of its own so each is drawn its own way. */
-    private record Parts(TrainModel body, TrainModel lights, TrainModel glass, Identifier skin) {
+    private record Parts(TrainModel body, TrainModel lights, TrainModel glass, ResourceLocation skin) {
     }
 
     private final Map<TrainEntity.Kind, Parts> parts = new EnumMap<>(TrainEntity.Kind.class);
 
     public TrainRenderer(EntityRendererProvider.Context context) {
-        super(context, ModelLayers.MINECART); // (the minecart's model, which the renderer under this one insists on)
+        super(context);
         shadowRadius = 0.9F;
         for (TrainEntity.Kind kind : TrainEntity.Kind.values()) {
             ModelPart mesh = context.bakeLayer(TrainModel.layer(kind));
             float slide = TrainMeshes.slide(kind.id);
             parts.put(kind, new Parts(new TrainModel(mesh.getChild("body"), slide), new TrainModel(mesh.getChild("lights"), slide),
                     new TrainModel(mesh.getChild("glass"), slide),
-                    Identifier.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/train/" + kind.family + ".png")));
+                    ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/train/" + kind.family + ".png")));
         }
     }
 
-    @Override
-    public State createRenderState() {
-        return new State();
-    }
+    /** How far along the rail either way the two points are that give its line (the game's own number). */
+    private static final double EITHER_WAY = 0.3F;
 
     @Override
-    public void extractRenderState(TrainEntity train, State state, float partialTick) {
-        super.extractRenderState(train, state, partialTick);
-        state.kind = train.kind();
-        Vec3 forward = train.forward();
-        state.forwardX = forward.x;
-        state.forwardZ = forward.z;
-        state.climb = train.climb();
-        state.openRight = train.doorsOpen(true, partialTick);
-        state.openLeft = train.doorsOpen(false, partialTick);
-    }
-
-    @Override
-    public void submit(State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        // what every entity's renderer does before its own drawing (the minecart's goes on to draw a minecart, so
-        // it is not called): a leash, a name
-        if (state.leashStates != null) {
-            for (EntityRenderState.LeashState leash : state.leashStates)
-                collector.submitLeash(pose, leash);
-        }
-        submitNameTag(state, pose, collector, camera);
+    public void render(TrainEntity train, float entityYaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+        super.render(train, entityYaw, partialTick, pose, buffers, light); // (a leash, a name)
 
         pose.pushPose();
-        // The way its nose points, as a direction in the world. Off the track (or under the game's experimental
-        // minecart rules, which give no points on the rail) that is its heading, tipped as the rail under it is.
-        double x = state.forwardX, y = state.climb, z = state.forwardZ;
-        if (!state.isNewRender && state.posOnRail != null && state.frontPos != null && state.backPos != null) {
+        // The way its nose points, as a direction in the world. Off the track that is its heading, tipped as the rail
+        // under it is.
+        Vec3 forward = train.forward();
+        double x = forward.x, y = train.climb(), z = forward.z;
+        double atX = Mth.lerp(partialTick, train.xOld, train.getX()), atY = Mth.lerp(partialTick, train.yOld, train.getY()),
+                atZ = Mth.lerp(partialTick, train.zOld, train.getZ());
+        Vec3 onRail = train.getPos(atX, atY, atZ);
+        if (onRail != null) {
             // on the track: stood on the rail's line, and pointed along it (as the minecart's renderer does)
-            pose.translate(state.posOnRail.x - state.x, (state.frontPos.y + state.backPos.y) / 2.0 - state.y,
-                    state.posOnRail.z - state.z);
-            Vec3 along = state.frontPos.subtract(state.backPos);
+            Vec3 front = train.getPosOffs(atX, atY, atZ, EITHER_WAY), back = train.getPosOffs(atX, atY, atZ, -EITHER_WAY);
+            if (front == null)
+                front = onRail;
+            if (back == null)
+                back = onRail;
+            pose.translate(onRail.x - atX, (front.y + back.y) / 2.0 - atY, onRail.z - atZ);
+            Vec3 along = front.subtract(back);
             if (along.lengthSqr() > 1.0E-8) {
-                boolean about = along.x * state.forwardX + along.z * state.forwardZ < 0;
+                boolean about = along.x * forward.x + along.z * forward.z < 0;
                 x = about ? -along.x : along.x;
                 y = about ? -along.y : along.y;
                 z = about ? -along.z : along.z;
@@ -109,32 +81,29 @@ public class TrainRenderer extends AbstractMinecartRenderer<TrainEntity, TrainRe
         // the nose
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - yaw));
         pose.mulPose(Axis.XP.rotationDegrees(pitch));
-        if (state.hurtTime > 0.0F) {
+        float hurtTime = train.getHurtTime() - partialTick, damage = Math.max(train.getDamage() - partialTick, 0.0F);
+        if (hurtTime > 0.0F) {
             // hit, it rocks on the rail as a minecart does, a quarter as far: it is a good deal heavier
-            pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(state.hurtTime) * state.hurtTime * state.damageTime / 40.0F * state.hurtDir));
+            pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(hurtTime) * hurtTime * damage / 40.0F * train.getHurtDir()));
         }
         pose.scale(-1.0F, -1.0F, 1.0F);
         pose.translate(0.0F, -1.501F, 0.0F);
 
-        Parts kind = parts.get(state.kind);
-        collector.submitModel(kind.body, state, pose, kind.body.renderType(kind.skin), state.lightCoords, OverlayTexture.NO_OVERLAY,
-                state.outlineColor, null);
+        Parts kind = parts.get(train.kind());
+        kind.body.pose(train, partialTick);
+        kind.body.renderToBuffer(pose, buffers.getBuffer(kind.body.renderType(kind.skin)), light, OverlayTexture.NO_OVERLAY, -1);
         // the strips and lamps are lit whatever the light they stand in
-        collector.submitModel(kind.lights, state, pose, kind.lights.renderType(kind.skin), LightTexture.FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        kind.lights.pose(train, partialTick);
+        kind.lights.renderToBuffer(pose, buffers.getBuffer(kind.lights.renderType(kind.skin)), LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY, -1);
         // the windows, see-through, after every solid thing: so whoever rides is seen through them and not cut
         // out by them
-        collector.order(1).submitModel(kind.glass, state, pose, RenderTypes.entityTranslucent(kind.skin), state.lightCoords,
-                OverlayTexture.NO_OVERLAY, -1, null, state.outlineColor, null);
+        LateGlass.add(kind.glass, () -> kind.glass.pose(train, partialTick), kind.skin, pose, buffers, light, OverlayTexture.NO_OVERLAY);
         pose.popPose();
     }
 
-    /**
-     * It is a good deal longer and wider than the box the game collides, and the mainline's roof is higher: not
-     * dropped from view while its ends still show (a mainline carriage on a bend reaches 2.1 blocks from its middle).
-     */
     @Override
-    protected AABB getBoundingBoxForCulling(TrainEntity train) {
-        return train.getBoundingBox().inflate(1.8, 1.0, 1.8);
+    public ResourceLocation getTextureLocation(TrainEntity train) {
+        return parts.get(train.kind()).skin;
     }
 }

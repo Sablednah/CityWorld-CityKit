@@ -3,19 +3,20 @@ package com.sablednah.cityworldcitykit.entity;
 import java.util.Objects;
 import java.util.UUID;
 
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import com.mojang.datafixers.util.Pair;
 import com.sablednah.cityworldcitykit.CityKitMod;
 import com.sablednah.cityworldcitykit.KitEntities;
 import com.sablednah.cityworldcitykit.KitOptions;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -32,11 +33,9 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
-import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
-import net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
@@ -45,8 +44,6 @@ import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -77,8 +74,7 @@ import net.minecraft.world.phys.Vec3;
  * options say so.</li>
  * </ul>
  *
- * <p>All of it is worked out for the game's standing minecart rules. With the "minecart improvements" experiment
- * on, the game moves minecarts by other rules: the train still runs on them, uncorrected.</p>
+ * <p>All of it is worked out for the game's standing minecart rules, the only ones this Minecraft line has.</p>
  */
 public class TrainEntity extends AbstractMinecart {
 
@@ -137,10 +133,12 @@ public class TrainEntity extends AbstractMinecart {
     private static final double SEAT_HEIGHT = TrainSizes.SEAT_HEIGHT;
     /** Of a step along a sloping rail, the share that is ground covered: the rail climbs one in one. */
     private static final double SLOPE = Math.sqrt(0.5);
-    // Two numbers of the game's own (OldMinecartBehavior.moveAlongTrack), undone where the motor hands over its
+    // Two numbers of the game's own (AbstractMinecart.moveAlongTrack), undone where the motor hands over its
     // speed: a minecart with anyone in it moves by three quarters of its velocity, and one on a slope is first
     // pulled downhill by this much.
     private static final double RIDDEN_SHARE = 0.75, SLOPE_PULL = 0.0078125;
+    /** What a tick of rolling leaves a ridden minecart of its speed (AbstractMinecart.applyNaturalSlowdown). */
+    private static final double RIDDEN_SLOWDOWN = 0.997;
     // The coupling's give. A follower takes the speed of the one ahead plus this share of what the gap is out by,
     // and no more than so much: a share of a fifth settles without overshoot even when the one ahead is read a
     // tick late (which it is, whenever the follower's turn comes first). A gap out by less than the slack is left.
@@ -169,7 +167,7 @@ public class TrainEntity extends AbstractMinecart {
 
     /** What one takes for a train on its line, and stops a coupling's length short of: the kit's own, and other mods'. */
     public static final TagKey<EntityType<?>> TRAINS = TagKey.create(Registries.ENTITY_TYPE,
-            Identifier.fromNamespaceAndPath(CityKitMod.MODID, "trains"));
+            ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "trains"));
     /**
      * What a train in automatic mode stops for. Under its rail: a stop (it waits and goes on) or a terminus (it
      * waits and goes back). Beside its rail, at the rail's height: a platform's edge, of whose length it stops at
@@ -179,7 +177,7 @@ public class TrainEntity extends AbstractMinecart {
             PLATFORM_EDGE = blockTag("platform_edge");
 
     private static TagKey<Block> blockTag(String path) {
-        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(CityKitMod.MODID, path));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, path));
     }
 
     /**
@@ -344,7 +342,7 @@ public class TrainEntity extends AbstractMinecart {
     }
 
     private @Nullable Rail rail() {
-        return railAt(getCurrentBlockPosOrRailBelow());
+        return railAt(getCurrentRailPosition());
     }
 
     private @Nullable Rail railAt(BlockPos pos) {
@@ -453,6 +451,10 @@ public class TrainEntity extends AbstractMinecart {
         }
         workDoors(level, rail);
         movedAt = level.getGameTime();
+        // 1.21.1: the minecart code nudges a slow cart by its rider's own movement, ten times what later lines do by
+        // their keys, and off the rail's line at that: a train is moved by its motor alone
+        if (getFirstPassenger() instanceof Player rider)
+            rider.setDeltaMovement(rider.getDeltaMovement().multiply(0.0, 1.0, 0.0));
         Vec3 from = position();
         super.tick();
         if (rail == null || isRemoved())
@@ -490,7 +492,7 @@ public class TrainEntity extends AbstractMinecart {
         if (driver != null) {
             // the driver's jump key switches the mode, as it goes down: a key that was down as they boarded
             // (one who jumps aboard) counts from when it is next let go
-            boolean jump = driver.getLastClientInput().jump();
+            boolean jump = driver.jumping;
             if (jump && !jumpHeld && hadDriver)
                 switchAutomatic(driver);
             jumpHeld = jump;
@@ -507,7 +509,7 @@ public class TrainEntity extends AbstractMinecart {
             return automatic(level, rail, top);
         }
         if (driver != null)
-            return throttle(driver.getLastClientInput(), top);
+            return throttle(driver, top);
         stopHeld = false;
         return brake(speed);
     }
@@ -522,11 +524,11 @@ public class TrainEntity extends AbstractMinecart {
      * against the way it is rolling is the brake; with neither held it rolls on, losing what a ridden minecart
      * loses.
      */
-    private double throttle(Input keys, double top) {
-        int want = keys.forward() == keys.backward() ? 0 : keys.forward() ? 1 : -1;
+    private double throttle(ServerPlayer driver, double top) {
+        int want = driver.zza == 0 ? 0 : driver.zza > 0 ? 1 : -1; // (as the client reports its keys on this line)
         if (want == 0) {
             stopHeld = false;
-            double rolling = speed * getBehavior().getSlowdownFactor();
+            double rolling = speed * RIDDEN_SLOWDOWN;
             return Math.abs(rolling) < STANDSTILL ? 0 : rolling;
         }
         if (stopHeld)
@@ -664,7 +666,7 @@ public class TrainEntity extends AbstractMinecart {
         double step = Math.abs(speed), way = speed < 0 ? -1 : 1;
         double here = rail.rise == 0 ? 1.0 : SLOPE;
         double ground = step * here;
-        if (next != null && getBehavior() instanceof OldMinecartBehavior) {
+        if (next != null) {
             double moveX = forwardX * way, moveZ = forwardZ * way;
             // (a corner's rail is the short way across its block; the others run edge to edge)
             double half = rail.alongX != 0 && rail.alongZ != 0 ? SLOPE / 2 : 0.5;
@@ -677,16 +679,14 @@ public class TrainEntity extends AbstractMinecart {
         }
         ground *= way;
         double x = forwardX * ground, z = forwardZ * ground;
-        if (getBehavior() instanceof OldMinecartBehavior) {
-            if (isVehicle()) {
-                x /= RIDDEN_SHARE;
-                z /= RIDDEN_SHARE;
-            }
-            if (rail.rise != 0) {
-                double pull = SLOPE_PULL * (isInWater() ? 0.2 : 1.0);
-                x += rail.alongX * rail.rise * pull;
-                z += rail.alongZ * rail.rise * pull;
-            }
+        if (isVehicle()) {
+            x /= RIDDEN_SHARE;
+            z /= RIDDEN_SHARE;
+        }
+        if (rail.rise != 0) {
+            double pull = SLOPE_PULL * (isInWater() ? 0.2 : 1.0);
+            x += rail.alongX * rail.rise * pull;
+            z += rail.alongZ * rail.rise * pull;
         }
         setDeltaMovement(x, 0.0, z);
     }
@@ -697,8 +697,25 @@ public class TrainEntity extends AbstractMinecart {
      * into a corner is longer than the step along the track: by no more than the diagonal of a square.)
      */
     @Override
-    protected double getMaxSpeed(ServerLevel level) {
+    protected double getMaxSpeed() {
         return (KitOptions.trainTopSpeed() + CATCH_UP) * Math.sqrt(2.0);
+    }
+
+    /** 1.21.1: NeoForge asks this for a cart on a rail, and answers with the rail's own cap (0.4) and the cart's (1.2). */
+    @Override
+    public double getMaxSpeedWithRail() {
+        return getMaxSpeed();
+    }
+
+    /** 1.21.1: a cart that takes passengers by itself picks up any animal it meets; a train does not (nor on later lines). */
+    @Override
+    public boolean canBeRidden() {
+        return false;
+    }
+
+    @Override
+    public AbstractMinecart.Type getMinecartType() {
+        return AbstractMinecart.Type.RIDEABLE; // (a plain cart: what it is a cart OF is asked for loot, power and sounds)
     }
 
     // ---- automatic mode -------------------------------------------------------------------------------------------
@@ -1419,8 +1436,8 @@ public class TrainEntity extends AbstractMinecart {
     /** Whether the place a coupling's length before it (1) or behind it (-1) is loaded, entities and all. */
     private boolean loaded(ServerLevel level, int side) {
         double length = KitOptions.trainCouplingLength() * side;
-        return level.areEntitiesActuallyLoadedAndTicking(
-                new ChunkPos(BlockPos.containing(getX() + forwardX * length, getY(), getZ() + forwardZ * length)));
+        BlockPos place = BlockPos.containing(getX() + forwardX * length, getY(), getZ() + forwardZ * length);
+        return level.isPositionEntityTicking(place) && level.areEntitiesLoaded(ChunkPos.asLong(place));
     }
 
     /**
@@ -1442,14 +1459,14 @@ public class TrainEntity extends AbstractMinecart {
         if (player.isSecondaryUseActive()) {
             // sneak and use: a coupling made or let go (the automatic mode is the driver's jump key)
             if (!(level() instanceof ServerLevel level))
-                return InteractionResult.SUCCESS;
+                return InteractionResult.sidedSuccess(level().isClientSide());
             sneakUsed(level, player);
             return InteractionResult.CONSUME;
         }
         if (!canAddPassenger(player))
             return InteractionResult.PASS;
         if (level().isClientSide())
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level().isClientSide());
         return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
@@ -1482,6 +1499,16 @@ public class TrainEntity extends AbstractMinecart {
         return kind.pickRadius;
     }
 
+    /**
+     * It is a good deal longer and wider than the box the game collides, and the mainline's roof is higher: not
+     * dropped from view while its ends still show (a mainline carriage on a bend reaches 2.1 blocks from its middle).
+     * (1.21.1: the client's renderer asks the entity for this.)
+     */
+    @Override
+    public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+        return getBoundingBox().inflate(1.8, 1.0, 1.8);
+    }
+
     // ---- in the hand ------------------------------------------------------------------------------------------------
 
     private Item item() {
@@ -1501,7 +1528,7 @@ public class TrainEntity extends AbstractMinecart {
     // ---- kept ---------------------------------------------------------------------------------------------------------
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
+    protected void addAdditionalSaveData(CompoundTag output) {
         super.addAdditionalSaveData(output);
         output.putDouble("ForwardX", forwardX);
         output.putDouble("ForwardZ", forwardZ);
@@ -1534,9 +1561,9 @@ public class TrainEntity extends AbstractMinecart {
      * at all, and one saved by a build of the mod from before the mark has the game's.</p>
      */
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
+    protected void readAdditionalSaveData(CompoundTag input) {
         super.readAdditionalSaveData(input);
-        double x = input.getDoubleOr("ForwardX", 0.0), z = input.getDoubleOr("ForwardZ", 0.0);
+        double x = input.getDouble("ForwardX"), z = input.getDouble("ForwardZ");
         boolean headed = x * x + z * z >= 1.0E-6;
         if (!headed) {
             float yaw = getYRot() * Mth.DEG_TO_RAD; // (read before this)
@@ -1544,14 +1571,14 @@ public class TrainEntity extends AbstractMinecart {
             z = Mth.cos(yaw);
         }
         face(x, z);
-        entityData.set(DOORS, input.getByteOr("DoorsOpen", (byte) 0));
-        auto = input.getBooleanOr("Automatic", false);
-        way = input.getIntOr("AutomaticWay", 1) < 0 ? -1 : 1;
-        dwell = Math.max(0, input.getIntOr("AutomaticWait", 0));
-        turnBack = input.getBooleanOr("AutomaticTurnBack", false);
-        servedHere = input.getBooleanOr("AutomaticServed", false);
-        boolean parked = headed && !input.getBooleanOr(SEEN, false) && input.getInt("PortalCooldown").isEmpty()
-                && input.read("Automatic", com.mojang.serialization.Codec.BOOL).isEmpty();
+        entityData.set(DOORS, input.getByte("DoorsOpen"));
+        auto = input.getBoolean("Automatic");
+        way = (input.contains("AutomaticWay") ? input.getInt("AutomaticWay") : 1) < 0 ? -1 : 1;
+        dwell = Math.max(0, input.getInt("AutomaticWait"));
+        turnBack = input.getBoolean("AutomaticTurnBack");
+        servedHere = input.getBoolean("AutomaticServed");
+        boolean parked = headed && !input.getBoolean(SEEN) && !input.contains("PortalCooldown")
+                && !input.contains("Automatic");
         if (parked && kind.driven && KitOptions.trainAutomatic() && KitOptions.trainsStartAutomatic()
                 && getTags().stream().noneMatch(tag -> tag.startsWith(COUPLE))) {
             auto = true;

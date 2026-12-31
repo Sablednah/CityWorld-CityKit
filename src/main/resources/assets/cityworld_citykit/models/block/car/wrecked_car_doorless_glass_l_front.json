@@ -5,7 +5,7 @@
     "car": "cityworld_citykit:block/car/wrecked_car_doorless_glass",
     "particle": "cityworld_citykit:block/car/wrecked_car_doorless_glass"
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         -7.8833,
@@ -139,5 +139,6 @@
       }
     }
   ],
-  "render_type": "minecraft:translucent"
+  "render_type": "minecraft:translucent",
+  "loader": "cityworld_citykit:turned"
 }

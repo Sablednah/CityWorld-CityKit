@@ -7,11 +7,21 @@
     "K K"
   ],
   "key": {
-    "G": "minecraft:glass_pane",
-    "I": "minecraft:iron_ingot",
-    "K": "minecraft:dried_kelp_block",
-    "M": "minecraft:minecart",
-    "S": "cityworld_citykit:ribbed_steel"
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp_block"
+    },
+    "M": {
+      "item": "minecraft:minecart"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:car",

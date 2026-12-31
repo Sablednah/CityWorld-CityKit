@@ -5,7 +5,7 @@
     "car": "cityworld_citykit:block/car/wrecked_van_burnt",
     "particle": "cityworld_citykit:block/car/wrecked_van_burnt"
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         -2.3184,
@@ -1437,5 +1437,6 @@
         "angle": 22.0
       }
     }
-  ]
+  ],
+  "loader": "cityworld_citykit:turned"
 }

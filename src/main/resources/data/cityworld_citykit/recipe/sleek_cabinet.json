@@ -7,8 +7,12 @@
     "WWW"
   ],
   "key": {
-    "C": "minecraft:chest",
-    "W": "cityworld_citykit:white_composite_panel"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:sleek_cabinet",

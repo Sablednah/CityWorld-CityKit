@@ -5,7 +5,7 @@
     "car": "cityworld_citykit:block/car/wrecked_car_bonnet",
     "particle": "cityworld_citykit:block/car/wrecked_car_bonnet"
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         -8.36882,
@@ -1617,5 +1617,6 @@
         "z": 5.27026
       }
     }
-  ]
+  ],
+  "loader": "cityworld_citykit:turned"
 }

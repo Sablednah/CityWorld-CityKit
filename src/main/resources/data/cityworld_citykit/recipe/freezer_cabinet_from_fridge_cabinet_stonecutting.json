@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:fridge_cabinet",
+  "ingredient": {
+    "item": "cityworld_citykit:fridge_cabinet"
+  },
   "result": {
     "id": "cityworld_citykit:freezer_cabinet",
     "count": 1

@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** What a cash machine and a player's game say to each other: two messages, one each way. */
 public final class AtmPayloads {
@@ -31,7 +31,7 @@ public final class AtmPayloads {
     public record Open(BlockPos pos, boolean bank, String balance, boolean withdraw, String price, byte result)
             implements CustomPacketPayload {
 
-        public static final Type<Open> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CityKitMod.MODID, "atm_open"));
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "atm_open"));
         public static final StreamCodec<ByteBuf, Open> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Open::pos,
                 ByteBufCodecs.BOOL, Open::bank, ByteBufCodecs.STRING_UTF8, Open::balance, ByteBufCodecs.BOOL,
                 Open::withdraw, ByteBufCodecs.STRING_UTF8, Open::price, ByteBufCodecs.BYTE, Open::result, Open::new);
@@ -45,7 +45,7 @@ public final class AtmPayloads {
     /** Client to server: the player pressed the machine's withdraw button. The server decides everything else. */
     public record Withdraw(BlockPos pos) implements CustomPacketPayload {
 
-        public static final Type<Withdraw> TYPE = new Type<>(Identifier.fromNamespaceAndPath(CityKitMod.MODID, "atm_withdraw"));
+        public static final Type<Withdraw> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "atm_withdraw"));
         public static final StreamCodec<ByteBuf, Withdraw> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC,
                 Withdraw::pos, Withdraw::new);
 

@@ -8,14 +8,11 @@ import com.sablednah.cityworldcitykit.entity.SeatEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -69,10 +66,10 @@ public class SofaBlock extends ClutterBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos, BlockPos neighbourPos) {
         return direction.getAxis().isHorizontal() ? state.setValue(SHAPE, shapeOf(state, level, pos))
-                : super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbour, random);
+                : super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
     }
 
     /** The sitter's left is the front turned clockwise seen from above (facing north, the sitter's left is east). */

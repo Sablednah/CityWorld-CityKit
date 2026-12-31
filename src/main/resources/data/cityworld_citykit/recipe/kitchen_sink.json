@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "cityworld_citykit:kitchen_unit",
-    "minecraft:bucket"
+    {
+      "item": "cityworld_citykit:kitchen_unit"
+    },
+    {
+      "item": "minecraft:bucket"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:kitchen_sink",

@@ -7,10 +7,18 @@
     "SCS"
   ],
   "key": {
-    "C": "minecraft:chest",
-    "G": "minecraft:glass_pane",
-    "R": "minecraft:redstone",
-    "S": "cityworld_citykit:ribbed_steel"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:atm",

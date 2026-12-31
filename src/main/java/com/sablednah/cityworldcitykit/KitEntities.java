@@ -10,10 +10,10 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** The mod's vehicles (the car, the van, the trains), and what a sitter sits on. */
 public final class KitEntities {
@@ -21,7 +21,8 @@ public final class KitEntities {
     private KitEntities() {
     }
 
-    public static final DeferredRegister.Entities TYPES = DeferredRegister.createEntities(CityKitMod.MODID);
+    public static final com.sablednah.cityworldcitykit.compat.Registers.Entities TYPES =
+            new com.sablednah.cityworldcitykit.compat.Registers.Entities(CityKitMod.MODID);
 
     /**
      * A car: two seats, no fuel (entity/CarEntity). Its place is sent to clients every tick it moves, not every
@@ -31,20 +32,20 @@ public final class KitEntities {
      */
     public static final DeferredHolder<EntityType<?>, EntityType<CarEntity>> CAR = TYPES.registerEntityType("car",
             CarEntity::new, MobCategory.MISC,
-            builder -> builder.noLootTable().sized(2.2F, 1.85F).eyeHeight(1.4F).clientTrackingRange(10).updateInterval(1));
+            builder -> builder.sized(2.2F, 1.85F).eyeHeight(1.4F).clientTrackingRange(10).updateInterval(1));
 
     /** The car in the hand: a spawn egg by another picture, so standing one needs no code of its own. */
     public static final DeferredItem<SpawnEggItem> CAR_ITEM = KitBlocks.ITEMS.registerItem("car",
-            p -> new SpawnEggItem(p.stacksTo(1).spawnEgg(CAR.get())));
+            p -> new DeferredSpawnEggItem(CAR, 0xFFFFFF, 0xFFFFFF, p.stacksTo(1)));
 
     /** A van (entity/VanEntity): the car's length and width, and as high as its box. */
     public static final DeferredHolder<EntityType<?>, EntityType<VanEntity>> VAN = TYPES.registerEntityType("van",
             VanEntity::new, MobCategory.MISC,
-            builder -> builder.noLootTable().sized(2.2F, 2.05F).eyeHeight(1.4F).clientTrackingRange(10).updateInterval(1));
+            builder -> builder.sized(2.2F, 2.05F).eyeHeight(1.4F).clientTrackingRange(10).updateInterval(1));
 
     /** The van in the hand: one that was picked up keeps its paint (VanEntity.asItem). */
     public static final DeferredItem<SpawnEggItem> VAN_ITEM = KitBlocks.ITEMS.registerItem("van",
-            p -> new SpawnEggItem(p.stacksTo(1).spawnEgg(VAN.get())));
+            p -> new DeferredSpawnEggItem(VAN, 0xFFFFFF, 0xFFFFFF, p.stacksTo(1)));
 
     /**
      * What a sitter sits on (entity/SeatEntity): never summoned, nothing to see. It has to be a type that saves: the
@@ -74,7 +75,7 @@ public final class KitEntities {
         for (TrainEntity.Kind kind : TrainEntity.Kind.values()) {
             TRAINS.put(kind, TYPES.registerEntityType(kind.id, (type, level) -> new TrainEntity(type, level, kind),
                     MobCategory.MISC,
-                    builder -> builder.noLootTable()
+                    builder -> builder
                             .sized(com.sablednah.cityworldcitykit.entity.TrainSizes.BOX_WIDE,
                                     com.sablednah.cityworldcitykit.entity.TrainSizes.BOX_HIGH)
                             .nameTagOffset(com.sablednah.cityworldcitykit.entity.TrainSizes.top(kind.id))

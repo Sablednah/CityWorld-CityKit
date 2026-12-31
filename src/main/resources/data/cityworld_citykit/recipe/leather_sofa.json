@@ -7,8 +7,12 @@
     "PPP"
   ],
   "key": {
-    "L": "minecraft:leather",
-    "P": "#minecraft:planks"
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
   },
   "result": {
     "id": "cityworld_citykit:leather_sofa",

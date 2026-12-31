@@ -1,17 +1,15 @@
 package com.sablednah.cityworldcitykit.block;
 
-import java.util.EnumMap;
 import java.util.Map;
 
 import com.mojang.serialization.MapCodec;
 
+import com.sablednah.cityworldcitykit.compat.Boxes;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -47,7 +45,7 @@ public class StallPanelBlock extends TallClutterBlock {
         VoxelShape north = Block.box(7, 0, 0, 9, high, 16);
         if (front)
             north = Shapes.or(north, Block.box(0, 0, 0.5, 16, high, 2.5));
-        return new EnumMap<>(Shapes.rotateHorizontal(north));
+        return Boxes.rotateHorizontal(north);
     }
 
     @Override
@@ -74,9 +72,9 @@ public class StallPanelBlock extends TallClutterBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
-        BlockState now = super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbour, random);
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos, BlockPos neighbourPos) {
+        BlockState now = super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
         return now.is(this) && direction == now.getValue(FACING) ? now.setValue(FRONT, ends(now, neighbour)) : now;
     }
 

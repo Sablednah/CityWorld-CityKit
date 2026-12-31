@@ -1,23 +1,22 @@
 package com.sablednah.cityworldcitykit.block;
 
+import java.util.Map;
 import java.util.function.Function;
 
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.CityKitMod;
+import com.sablednah.cityworldcitykit.compat.Boxes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
@@ -154,7 +153,7 @@ public class PartitionBlock extends CrossCollisionBlock {
             this.name = name;
             this.in = in;
             this.under = under;
-            this.desks = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(CityKitMod.MODID, "worktop/" + name));
+            this.desks = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "worktop/" + name));
         }
 
         static @Nullable Worktop of(BlockState desk) {
@@ -196,16 +195,19 @@ public class PartitionBlock extends CrossCollisionBlock {
     private final Function<BlockState, VoxelShape> solid;
 
     public PartitionBlock(BlockBehaviour.Properties properties) {
-        super(2.0F, 24.0F, 2.0F, 24.0F, 24.0F, properties);
+        super(1.0F, 1.0F, 24.0F, 24.0F, 24.0F, properties);
         registerDefaultState(stateDefinition.any().setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false)
                 .setValue(WEST, false).setValue(WATERLOGGED, false).setValue(PANE, false).setValue(DESK, Desk.NONE)
                 .setValue(WORKTOP, Worktop.LAMINATE));
-        Function<BlockState, VoxelShape> panel = makeShapes(2.0F, 24.0F, 2.0F, 0.0F, 24.0F);
-        solid = getShapeForEachState(joins -> {
+        Map<Direction, VoxelShape> arms = Boxes.rotateHorizontal(Block.box(7, 0, 0, 9, 24, 8));
+        solid = Boxes.forEachState(this, joins -> {
             BlockState state = joins;
             for (Direction side : Direction.Plane.HORIZONTAL)
                 state = state.setValue(PROPERTY_BY_DIRECTION.get(side), reaches(joins, side));
-            VoxelShape shape = panel.apply(state);
+            VoxelShape shape = Block.box(7, 0, 7, 9, 24, 9);
+            for (Direction side : Direction.Plane.HORIZONTAL)
+                if (state.getValue(PROPERTY_BY_DIRECTION.get(side)))
+                    shape = Shapes.or(shape, arms.get(side));
             for (Direction side : Direction.Plane.HORIZONTAL)
                 if (!state.getValue(DESK).at(side))
                     continue;
@@ -216,7 +218,7 @@ public class PartitionBlock extends CrossCollisionBlock {
                         if (state.getValue(PROPERTY_BY_DIRECTION.get(half)))
                             shape = Shapes.or(shape, state.getValue(WORKTOP).fromBacks(side, half));
             return shape;
-        }, WATERLOGGED);
+        });
     }
 
     @Override
@@ -255,7 +257,7 @@ public class PartitionBlock extends CrossCollisionBlock {
     /** Another partition, a wall (a whole block, a block of glass) or a pane; never the desk that stands in it. */
     private static boolean joins(BlockState other) {
         return other.getBlock() instanceof PartitionBlock || isPane(other) || !isExceptionForConnection(other)
-                && (other.isSolidRender() || other.is(Tags.Blocks.GLASS_BLOCKS));
+                && (other.isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO) || other.is(Tags.Blocks.GLASS_BLOCKS));
     }
 
     /**
@@ -337,14 +339,14 @@ public class PartitionBlock extends CrossCollisionBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos, BlockPos neighbourPos) {
         if (state.getValue(WATERLOGGED))
-            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         // (every side is read again: whether a desk counts depends on which way the panel runs)
         return direction.getAxis().isHorizontal()
                 ? joined(state, side -> side == direction ? neighbour : level.getBlockState(pos.relative(side)))
-                : super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbour, random);
+                : super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
     }
 
     @Override

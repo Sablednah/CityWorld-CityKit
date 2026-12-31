@@ -5,7 +5,7 @@
     "car": "cityworld_citykit:block/car/wrecked_van_sand",
     "particle": "cityworld_citykit:block/car/wrecked_van_sand"
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         -3.40887,
@@ -1812,5 +1812,6 @@
         "z": 0.0
       }
     }
-  ]
+  ],
+  "loader": "cityworld_citykit:turned"
 }

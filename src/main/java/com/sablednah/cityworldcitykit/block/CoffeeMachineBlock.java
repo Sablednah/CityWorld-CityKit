@@ -32,7 +32,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -48,7 +47,9 @@ public class CoffeeMachineBlock extends BrewingStandBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     /** A bean-to-cup machine, or one for pods. */
     public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 1);
-    private static final Map<Direction, VoxelShape> SHAPE = Shapes.rotateHorizontal(Block.box(2, 0, 3.5, 14, 14, 15));
+    private static final Map<Direction, VoxelShape> SHAPE = Map.of(Direction.NORTH, Block.box(2, 0, 3.5, 14, 14, 15),
+            Direction.EAST, Block.box(1, 0, 2, 12.5, 14, 14), Direction.SOUTH, Block.box(2, 0, 1, 14, 14, 12.5),
+            Direction.WEST, Block.box(3.5, 0, 2, 15, 14, 14));
 
     public CoffeeMachineBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -79,14 +80,14 @@ public class CoffeeMachineBlock extends BrewingStandBlock {
                 level.setBlock(pos, state.cycle(STYLE), Block.UPDATE_ALL);
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 0.6F, 1.0F);
             }
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BrewingStandBlockEntity stand) {
             player.openMenu(new SimpleMenuProvider(stand, stand.hasCustomName() ? stand.getDisplayName()
                     : Component.translatable("container.cityworld_citykit.coffee_machine")));
             player.awardStat(Stats.INTERACT_WITH_BREWINGSTAND);
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     /** A wisp of steam now and then over each mug, and none from a machine nobody is using. */

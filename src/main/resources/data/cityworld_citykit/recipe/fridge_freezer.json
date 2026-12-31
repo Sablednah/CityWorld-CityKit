@@ -7,9 +7,15 @@
     "WWW"
   ],
   "key": {
-    "C": "minecraft:chest",
-    "E": "minecraft:ice",
-    "W": "cityworld_citykit:white_composite_panel"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "E": {
+      "item": "minecraft:ice"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:fridge_freezer",

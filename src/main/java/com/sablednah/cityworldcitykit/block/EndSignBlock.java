@@ -52,6 +52,6 @@ public class EndSignBlock extends ClutterBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide())
             level.setBlock(pos, state.cycle(END), Block.UPDATE_ALL);
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 }

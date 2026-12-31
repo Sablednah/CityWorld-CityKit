@@ -28,24 +28,25 @@ public final class KitBlockEntities {
      * wire carries bulbs and the one whose wire carries banners share it: the renderer asks which block it is.
      */
     public static final Supplier<BlockEntityType<CableBlockEntity>> CABLE = TYPES.register("cable",
-            () -> new BlockEntityType<>(CableBlockEntity::new, KitBlocks.CABLE_BRACKET.get(),
-                    KitBlocks.FESTOON_BRACKET.get(), KitBlocks.BANNER_BRACKET.get()));
+            () -> BlockEntityType.Builder.of(CableBlockEntity::new, KitBlocks.CABLE_BRACKET.get(),
+                    KitBlocks.FESTOON_BRACKET.get(), KitBlocks.BANNER_BRACKET.get()).build(null));
 
     /**
      * A garbage can's or a dumpster's contents (one type: the block says how big). The cabinets and lockers are
      * bins by another shape and are added to it when the game asks (CityKitMod).
      */
     public static final Supplier<BlockEntityType<BinBlockEntity>> BIN = TYPES.register("bin",
-            () -> new BlockEntityType<>(BinBlockEntity::new, KitBlocks.GARBAGE_CAN.get(), KitBlocks.DUMPSTER.get()));
+            () -> BlockEntityType.Builder.of(BinBlockEntity::new, KitBlocks.GARBAGE_CAN.get(), KitBlocks.DUMPSTER.get())
+                    .build(null));
 
     /** Every block of the mod that is of a kind (its class, or an interface it has): the blocks are registered first. */
-    private static java.util.Set<Block> blocksOf(Class<?> kind) {
+    private static Block[] blocksOf(Class<?> kind) {
         java.util.Set<Block> blocks = new java.util.HashSet<>();
         KitBlocks.ALL.forEach(block -> {
             if (kind.isInstance(block.get()))
                 blocks.add(block.get());
         });
-        return blocks;
+        return blocks.toArray(Block[]::new);
     }
 
     /**
@@ -53,9 +54,9 @@ public final class KitBlockEntities {
      * block that says it holds things (CupboardBlockEntity.Holder), each as big as it says.
      */
     public static final Supplier<BlockEntityType<CupboardBlockEntity>> CUPBOARD = TYPES.register("cupboard",
-            () -> new BlockEntityType<>(CupboardBlockEntity::new, blocksOf(CupboardBlockEntity.Holder.class)));
+            () -> BlockEntityType.Builder.of(CupboardBlockEntity::new, blocksOf(CupboardBlockEntity.Holder.class)).build(null));
 
     /** An oven's inside: the game's furnace entity, cooking the smoker's recipes. */
     public static final Supplier<BlockEntityType<OvenBlockEntity>> OVEN = TYPES.register("oven",
-            () -> new BlockEntityType<>(OvenBlockEntity::new, blocksOf(OvenBlock.class)));
+            () -> BlockEntityType.Builder.of(OvenBlockEntity::new, blocksOf(OvenBlock.class)).build(null));
 }

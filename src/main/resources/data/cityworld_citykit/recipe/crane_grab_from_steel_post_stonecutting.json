@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:steel_post",
+  "ingredient": {
+    "item": "cityworld_citykit:steel_post"
+  },
   "result": {
     "id": "cityworld_citykit:crane_grab",
     "count": 1

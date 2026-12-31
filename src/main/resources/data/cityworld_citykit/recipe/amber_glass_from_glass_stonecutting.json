@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:glass",
+  "ingredient": {
+    "item": "minecraft:glass"
+  },
   "result": {
     "id": "cityworld_citykit:amber_glass",
     "count": 1

@@ -7,11 +7,8 @@ import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -37,7 +34,7 @@ public class DuctBlock extends HorizontalDirectionalBlock {
     /** What a duct joins besides another duct on its wall (data: block tag cityworld_citykit:duct_joins). */
     public static final net.minecraft.tags.TagKey<Block> JOINS = net.minecraft.tags.TagKey.create(
             net.minecraft.core.registries.Registries.BLOCK,
-            net.minecraft.resources.Identifier.fromNamespaceAndPath("cityworld_citykit", "duct_joins"));
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cityworld_citykit", "duct_joins"));
 
     public DuctBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -80,8 +77,8 @@ public class DuctBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos, BlockPos neighbourPos) {
         return joined(state, level, pos);
     }
 

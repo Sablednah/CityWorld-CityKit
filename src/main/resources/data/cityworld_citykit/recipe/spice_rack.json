@@ -6,8 +6,12 @@
     "XXX"
   ],
   "key": {
-    "P": "#minecraft:planks",
-    "X": "minecraft:glass_bottle"
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "X": {
+      "item": "minecraft:glass_bottle"
+    }
   },
   "result": {
     "id": "cityworld_citykit:spice_rack",

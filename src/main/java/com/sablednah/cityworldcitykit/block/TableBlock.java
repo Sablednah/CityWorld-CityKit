@@ -5,13 +5,12 @@ import java.util.function.Function;
 
 import com.mojang.serialization.MapCodec;
 
+import com.sablednah.cityworldcitykit.compat.Boxes;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,7 +46,7 @@ public class TableBlock extends Block {
         for (BooleanProperty side : SIDES.values())
             state = state.setValue(side, false);
         registerDefaultState(state);
-        shapes = getShapeForEachState(TableBlock::shapeOf);
+        shapes = Boxes.forEachState(this, TableBlock::shapeOf);
     }
 
     private static VoxelShape shapeOf(BlockState state) {
@@ -80,8 +79,8 @@ public class TableBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
-            Direction direction, BlockPos neighbourPos, BlockState neighbour, RandomSource random) {
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+            BlockPos pos, BlockPos neighbourPos) {
         return direction.getAxis().isHorizontal() ? state.setValue(SIDES.get(direction), neighbour.getBlock() instanceof TableBlock)
                 : state;
     }

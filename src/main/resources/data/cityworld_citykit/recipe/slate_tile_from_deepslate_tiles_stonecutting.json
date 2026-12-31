@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:deepslate_tiles",
+  "ingredient": {
+    "item": "minecraft:deepslate_tiles"
+  },
   "result": {
     "id": "cityworld_citykit:slate_tile",
     "count": 1

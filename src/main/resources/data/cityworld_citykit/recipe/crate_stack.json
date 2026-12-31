@@ -7,8 +7,12 @@
     "PPP"
   ],
   "key": {
-    "C": "minecraft:chest",
-    "P": "#minecraft:planks"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
   },
   "result": {
     "id": "cityworld_citykit:crate_stack",

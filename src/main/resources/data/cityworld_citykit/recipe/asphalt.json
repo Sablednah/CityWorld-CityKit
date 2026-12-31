@@ -7,9 +7,15 @@
     "VYV"
   ],
   "key": {
-    "V": "minecraft:gravel",
-    "X": "minecraft:coal",
-    "Y": "minecraft:sand"
+    "V": {
+      "item": "minecraft:gravel"
+    },
+    "X": {
+      "item": "minecraft:coal"
+    },
+    "Y": {
+      "item": "minecraft:sand"
+    }
   },
   "result": {
     "id": "cityworld_citykit:asphalt",

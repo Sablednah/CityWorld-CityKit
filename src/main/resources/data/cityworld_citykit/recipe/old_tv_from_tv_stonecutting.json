@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:tv",
+  "ingredient": {
+    "item": "cityworld_citykit:tv"
+  },
   "result": {
     "id": "cityworld_citykit:old_tv",
     "count": 1

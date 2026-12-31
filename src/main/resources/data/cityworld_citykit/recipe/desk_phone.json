@@ -6,9 +6,15 @@
     "RSR"
   ],
   "key": {
-    "N": "minecraft:iron_nugget",
-    "R": "minecraft:redstone",
-    "S": "cityworld_citykit:ribbed_steel"
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
   },
   "result": {
     "id": "cityworld_citykit:desk_phone",

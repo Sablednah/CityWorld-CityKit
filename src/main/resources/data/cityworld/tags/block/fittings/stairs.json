@@ -18,8 +18,6 @@
     "cityworld_citykit:cherry_open_stairs",
     "cityworld_citykit:cherry_closed_stairs",
     "cityworld_citykit:bamboo_open_stairs",
-    "cityworld_citykit:bamboo_closed_stairs",
-    "cityworld_citykit:pale_oak_open_stairs",
-    "cityworld_citykit:pale_oak_closed_stairs"
+    "cityworld_citykit:bamboo_closed_stairs"
   ]
 }

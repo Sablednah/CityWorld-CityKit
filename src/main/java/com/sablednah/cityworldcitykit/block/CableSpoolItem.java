@@ -35,36 +35,36 @@ public class CableSpoolItem extends Item {
         if (!(level.getBlockEntity(pos) instanceof CableBlockEntity here))
             return InteractionResult.PASS;
         if (level.isClientSide())
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         Player player = context.getPlayer();
         ItemStack stack = context.getItemInHand();
         if (context.isSecondaryUseActive()) {
             here.clearSpans();
             stack.remove(KitItems.CABLE_START.get());
             say(player, "cut");
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         BlockPos start = stack.get(KitItems.CABLE_START.get());
         if (start == null || start.equals(pos)) {
             stack.set(KitItems.CABLE_START.get(), pos.immutable());
             say(player, "started");
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         stack.remove(KitItems.CABLE_START.get());
         if (!level.isLoaded(start) || !(level.getBlockEntity(start) instanceof CableBlockEntity from)
                 || !level.getBlockState(start).is(level.getBlockState(pos).getBlock())) {
             say(player, "lost");
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         if (start.distManhattan(pos) > REACH * 2 || !start.closerThan(pos, REACH)) {
             say(player, "too_far");
-            return InteractionResult.SUCCESS;
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         from.addSpan(pos.getX() - start.getX(), pos.getY() - start.getY(), pos.getZ() - start.getZ());
         if (player == null || !player.hasInfiniteMaterials())
             stack.shrink(1);
         say(player, "hung");
-        return InteractionResult.SUCCESS;
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     private static void say(Player player, String what) {

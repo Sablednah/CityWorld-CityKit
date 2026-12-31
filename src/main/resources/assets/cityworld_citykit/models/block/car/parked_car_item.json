@@ -71,7 +71,7 @@
       ]
     }
   },
-  "elements": [
+  "turned_elements": [
     {
       "from": [
         -0.5,
@@ -3439,5 +3439,6 @@
         "angle": -135.00032
       }
     }
-  ]
+  ],
+  "loader": "cityworld_citykit:turned"
 }

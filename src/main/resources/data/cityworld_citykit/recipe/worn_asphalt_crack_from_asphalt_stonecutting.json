@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:asphalt",
+  "ingredient": {
+    "item": "cityworld_citykit:asphalt"
+  },
   "result": {
     "id": "cityworld_citykit:worn_asphalt_crack",
     "count": 1

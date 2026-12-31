@@ -7,9 +7,15 @@
     "SSS"
   ],
   "key": {
-    "R": "minecraft:redstone",
-    "S": "cityworld_citykit:ribbed_steel",
-    "X": "minecraft:piston"
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "X": {
+      "item": "minecraft:piston"
+    }
   },
   "result": {
     "id": "cityworld_citykit:factory_press",

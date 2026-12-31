@@ -1,6 +1,8 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "cityworld_citykit:wood_slat",
+  "ingredient": {
+    "item": "cityworld_citykit:wood_slat"
+  },
   "result": {
     "id": "cityworld_citykit:wood_slat_top_roof",
     "count": 1

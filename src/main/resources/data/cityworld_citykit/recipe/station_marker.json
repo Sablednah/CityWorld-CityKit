@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:smooth_stone",
-    "minecraft:lapis_lazuli"
+    {
+      "item": "minecraft:smooth_stone"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    }
   ],
   "result": {
     "id": "cityworld_citykit:station_marker",

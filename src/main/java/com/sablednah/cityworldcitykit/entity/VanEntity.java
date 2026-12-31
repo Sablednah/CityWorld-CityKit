@@ -9,17 +9,15 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A van (owner, 2026-12-30: "can we add drivable vans as well as cars - love the van model"): the parked van's shape and
@@ -50,7 +48,7 @@ public class VanEntity extends CarEntity {
     @Override
     @SuppressWarnings("deprecation") // (to be overridden, not called: the game's note on it)
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-            EntitySpawnReason reason, @Nullable SpawnGroupData group) {
+            MobSpawnType reason, @Nullable SpawnGroupData group) {
         int all = 0;
         for (int weight : VanPaints.WEIGHTS)
             all += weight;
@@ -62,15 +60,15 @@ public class VanEntity extends CarEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
+    public void addAdditionalSaveData(CompoundTag output) {
         super.addAdditionalSaveData(output);
         output.putString(PAINT_TAG, paint());
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
+    public void readAdditionalSaveData(CompoundTag input) {
         super.readAdditionalSaveData(input);
-        int paint = VanPaints.NAMES.indexOf(input.getStringOr(PAINT_TAG, ""));
+        int paint = VanPaints.NAMES.indexOf(input.getString(PAINT_TAG));
         if (paint >= 0)
             entityData.set(PAINT, paint);
     }
@@ -79,8 +77,9 @@ public class VanEntity extends CarEntity {
     protected ItemStack asItem() {
         ItemStack stack = new ItemStack(KitEntities.VAN_ITEM.get());
         CompoundTag kept = new CompoundTag();
+        kept.putString("id", EntityType.getKey(KitEntities.VAN.get()).toString());
         kept.putString(PAINT_TAG, paint());
-        stack.set(DataComponents.ENTITY_DATA, TypedEntityData.of(KitEntities.VAN.get(), kept));
+        stack.set(DataComponents.ENTITY_DATA, CustomData.of(kept));
         return stack;
     }
 
