@@ -1444,6 +1444,8 @@ A branch a Minecraft version and loader, as CityWorld has: `main` is 1.21.11 Neo
   and 1.21.1 `RenderType.entityNoOutline` in `client/LateGlass`. With a shader pack in use the old versions still draw it the old way (not tried).
 - *Light dashes between the van's back doors*: a dark strip behind the gap was half the cure, the doors' own inner edges had to be dark too.
 - *The cash machine's screen left the world bright* on 1.20.1 only (that version's screens draw their own background).
+- *A flat icon of a half-clear picture* (the two glass panes) was a white square on 1.21.11 and solid blue before it: its model has to say `render_type: translucent`. On 1.21.1 and 1.20.1 the item's OWN file
+  has to say it (a parent's word is not read), and there the glass door needs it too; on 1.21.11 the door must not have it, or an item frame's leather is lost behind its panes. `scripts/dialect.py` sees to both.
 - On Fabric a body stuck under an open trapdoor over a metal ladder.
 - **Sodium on Fabric 1.20.1 needs Indium**, or car windows are solid and lit faces dull (read in the source, no crash; the page says it).
 
