@@ -63,7 +63,9 @@ public class CarRenderer extends MobRenderer<CarEntity, CarRenderer.State, CarMo
         public void submit(PoseStack pose, SubmitNodeCollector collector, int light, State state, float yRot, float xRot) {
             if (state.isInvisible)
                 return;
-            collector.order(1).submitModel(model, state, pose, RenderTypes.entityTranslucent(panes), light,
+            // (this pass of the game's because it writes no depth: water, ice and stained glass are drawn after it, and with
+            // entityTranslucent none of them was to be seen through a window)
+            collector.order(1).submitModel(model, state, pose, RenderTypes.bannerPattern(panes), light,
                     LivingEntityRenderer.getOverlayCoords(state, 0.0F), -1, null, state.outlineColor, null);
         }
     }
