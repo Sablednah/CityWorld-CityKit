@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "cityworld_citykit:chemical_green",
+    "cityworld_citykit:flowing_chemical_green",
+    "cityworld_citykit:chemical_yellow",
+    "cityworld_citykit:flowing_chemical_yellow",
+    "cityworld_citykit:chemical_orange",
+    "cityworld_citykit:flowing_chemical_orange",
+    "cityworld_citykit:chemical_red",
+    "cityworld_citykit:flowing_chemical_red",
+    "cityworld_citykit:chemical_pink",
+    "cityworld_citykit:flowing_chemical_pink",
+    "cityworld_citykit:chemical_purple",
+    "cityworld_citykit:flowing_chemical_purple",
+    "cityworld_citykit:chemical_blue",
+    "cityworld_citykit:flowing_chemical_blue",
+    "cityworld_citykit:chemical_cyan",
+    "cityworld_citykit:flowing_chemical_cyan"
+  ]
+}
