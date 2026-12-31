@@ -10,7 +10,6 @@ import com.sablednah.cityworldcitykit.block.CableBlockEntity;
 import com.sablednah.cityworldcitykit.block.CableBracketBlock;
 import com.sablednah.cityworldcitykit.block.CableBreak;
 
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -18,6 +17,7 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.AABB;
@@ -91,7 +91,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
             state.wires[i * 6] = dx;
             state.wires[i * 6 + 1] = dy;
             state.wires[i * 6 + 2] = dz;
-            state.wires[i * 6 + 3] = level == null ? state.lightCoords : LevelRenderer.getLightCoords(level, farPos);
+            state.wires[i * 6 + 3] = level == null ? state.lightCoords : LightCoordsUtil.getLightCoords(level, farPos);
             state.wires[i * 6 + 4] = bracket ? 1 : 0;
             state.wires[i * 6 + 5] = farFacing.get2DDataValue();
         }

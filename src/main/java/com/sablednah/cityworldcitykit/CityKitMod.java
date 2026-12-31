@@ -10,7 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -70,7 +70,7 @@ public class CityKitMod {
         // a coffee machine's inside is the game's own brewing stand: hoppers, pipes and comparators find it as one
         modEventBus.addListener(BlockEntityTypeAddBlocksEvent.class, event -> KitBlocks.ALL.forEach(block -> {
             if (block.get() instanceof CoffeeMachineBlock machine)
-                event.modify(BlockEntityType.BREWING_STAND, machine);
+                event.modify(BlockEntityTypes.BREWING_STAND, machine);
         }));
         TABS.register(modEventBus);
         modEventBus.addListener(RegisterPayloadHandlersEvent.class, com.sablednah.cityworldcitykit.atm.Atm::register);

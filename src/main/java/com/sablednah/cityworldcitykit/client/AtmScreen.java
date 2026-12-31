@@ -27,7 +27,7 @@ public class AtmScreen extends Screen {
 
     /** The server's message: put up the screen, or a fresh one over the last. */
     public static void open(AtmPayloads.Open said, IPayloadContext context) {
-        Minecraft.getInstance().setScreen(new AtmScreen(said));
+        Minecraft.getInstance().gui.setScreen(new AtmScreen(said));
     }
 
     @Override
