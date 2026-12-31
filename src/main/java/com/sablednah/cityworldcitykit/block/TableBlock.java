@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.Map;
 import java.util.function.Function;
 
-import com.mojang.serialization.MapCodec;
 
 import com.sablednah.cityworldcitykit.compat.Boxes;
 
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class TableBlock extends Block {
 
-    public static final MapCodec<TableBlock> CODEC = simpleCodec(TableBlock::new);
     private static final Map<Direction, BooleanProperty> SIDES = Map.of(Direction.NORTH, BlockStateProperties.NORTH,
             Direction.EAST, BlockStateProperties.EAST, Direction.SOUTH, BlockStateProperties.SOUTH, Direction.WEST,
             BlockStateProperties.WEST);
@@ -57,10 +55,6 @@ public class TableBlock extends Block {
         return shape;
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -79,14 +73,14 @@ public class TableBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         return direction.getAxis().isHorizontal() ? state.setValue(SIDES.get(direction), neighbour.getBlock() instanceof TableBlock)
                 : state;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapes.apply(state);
     }
 }

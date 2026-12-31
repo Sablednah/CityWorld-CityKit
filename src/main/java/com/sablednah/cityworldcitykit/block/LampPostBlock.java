@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +22,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class LampPostBlock extends Block {
 
-    public static final MapCodec<LampPostBlock> CODEC = simpleCodec(LampPostBlock::new);
 
     public enum Part implements StringRepresentable {
         BASE, POLE, HEAD;
@@ -43,10 +41,6 @@ public class LampPostBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(PART, Part.HEAD));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -65,13 +59,13 @@ public class LampPostBlock extends Block {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         return direction.getAxis().isVertical() ? shaped(state, level, pos) : state;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(PART) == Part.HEAD ? HEAD : POLE;
     }
 

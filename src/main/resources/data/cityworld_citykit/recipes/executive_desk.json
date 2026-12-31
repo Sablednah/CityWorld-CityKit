@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XCX"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "X": {
+      "item": "minecraft:dark_oak_planks"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:executive_desk",
+    "count": 1
+  }
+}

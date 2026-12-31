@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,16 +19,11 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class MetalFenceBlock extends IronBarsBlock {
 
-    public static final MapCodec<MetalFenceBlock> CODEC = simpleCodec(MetalFenceBlock::new);
 
     public MetalFenceBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
-    @Override
-    public MapCodec<? extends IronBarsBlock> codec() {
-        return CODEC;
-    }
 
     private static BlockState withGates(BlockState state, BlockGetter level, BlockPos pos) {
         for (Direction d : Direction.Plane.HORIZONTAL) {
@@ -47,7 +41,7 @@ public class MetalFenceBlock extends IronBarsBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         return withGates(super.updateShape(state, direction, neighbour, level, pos, neighbourPos), level, pos);
     }

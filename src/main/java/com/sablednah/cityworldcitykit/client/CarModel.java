@@ -18,8 +18,8 @@ import net.minecraft.resources.ResourceLocation;
  */
 public class CarModel extends HierarchicalModel<CarEntity> {
 
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "car");
-    private static final ResourceLocation VAN = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "van");
+    private static final ResourceLocation ID = new ResourceLocation(CityKitMod.MODID, "car");
+    private static final ResourceLocation VAN = new ResourceLocation(CityKitMod.MODID, "van");
     public static final ModelLayerLocation BODY = new ModelLayerLocation(ID, "main"), GLASS = new ModelLayerLocation(ID, "glass");
     /** The van's: the parked van's boxes on the same wheels. */
     public static final ModelLayerLocation VAN_BODY = new ModelLayerLocation(VAN, "main"), VAN_GLASS = new ModelLayerLocation(VAN, "glass");

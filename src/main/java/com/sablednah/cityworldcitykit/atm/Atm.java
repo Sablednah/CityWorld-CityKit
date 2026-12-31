@@ -1,19 +1,22 @@
 package com.sablednah.cityworldcitykit.atm;
 
-import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
+import com.sablednah.cityworldcitykit.CityKitMod;
 import com.sablednah.cityworldcitykit.KitOptions;
 import com.sablednah.cityworldcitykit.block.AtmBlock;
 import com.sablednah.cityworldcitykit.compat.StandardsBank;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
 
 /**
  * The server's half of a cash machine (owner's brief, 2026-12-26: "an ATM that lets people read their Standards
@@ -33,26 +36,39 @@ public final class Atm {
     private static final String REASON = "cityworld_citykit:atm:emerald";
 
     /** 1.21.1: a message's handler is given where the message is registered, on both sides: this is the client's, set by it. */
-    public static volatile BiConsumer<AtmPayloads.Open, IPayloadContext> screen = (message, context) -> {
+    public static volatile Consumer<AtmPayloads.Open> screen = message -> {
     };
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("1");
+    /** 1.20.1: Forge's channel for the two messages. Both sides must have the mod, and the same version of what they say. */
+    private static final String VERSION = "1";
+    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(CityKitMod.MODID, "atm"),
+            () -> VERSION, VERSION::equals, VERSION::equals);
+
+    public static void register() {
         // (what the client does with the first is given by the client half, CityKitClient: a server has no screen)
-        registrar.playToClient(AtmPayloads.Open.TYPE, AtmPayloads.Open.CODEC, (message, context) -> screen.accept(message, context));
-        registrar.playToServer(AtmPayloads.Withdraw.TYPE, AtmPayloads.Withdraw.CODEC, Atm::onWithdraw);
+        CHANNEL.messageBuilder(AtmPayloads.Open.class, 0, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(AtmPayloads.Open::write).decoder(AtmPayloads.Open::read)
+                .consumerMainThread((message, context) -> screen.accept(message)).add();
+        CHANNEL.messageBuilder(AtmPayloads.Withdraw.class, 1, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(AtmPayloads.Withdraw::write).decoder(AtmPayloads.Withdraw::read)
+                .consumerMainThread((message, context) -> onWithdraw(message, context.get().getSender())).add();
+    }
+
+    /** The client's button: asks the server for an emerald. */
+    public static void askWithdraw(BlockPos pos) {
+        CHANNEL.sendToServer(new AtmPayloads.Withdraw(pos));
     }
 
     /** Shows a player the machine at {@code pos}: their balance, and the emerald's price where it sells one. */
     public static void show(ServerPlayer player, BlockPos pos, byte result) {
         boolean bank = StandardsBank.available();
-        PacketDistributor.sendToPlayer(player, new AtmPayloads.Open(pos, bank,
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new AtmPayloads.Open(pos, bank,
                 bank ? StandardsBank.format(StandardsBank.balance(player.getUUID())) : "",
                 bank && KitOptions.atmWithdraw(), StandardsBank.format(KitOptions.atmEmeraldPrice()), result));
     }
 
-    private static void onWithdraw(AtmPayloads.Withdraw message, IPayloadContext context) {
-        if (!(context.player() instanceof ServerPlayer player))
+    private static void onWithdraw(AtmPayloads.Withdraw message, ServerPlayer player) {
+        if (player == null)
             return;
         BlockPos pos = message.pos();
         // a message can say anything: the machine must be there, loaded, and within reach of whoever asks

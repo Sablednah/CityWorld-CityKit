@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XS",
+    " S",
+    " S"
+  ],
+  "key": {
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "X": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:street_light",
+    "count": 2
+  }
+}

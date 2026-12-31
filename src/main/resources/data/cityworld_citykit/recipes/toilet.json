@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W  ",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:toilet",
+    "count": 1
+  }
+}

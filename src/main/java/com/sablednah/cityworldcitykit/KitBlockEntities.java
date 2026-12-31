@@ -11,7 +11,7 @@ import com.sablednah.cityworldcitykit.block.OvenBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcitykit.compat.DeferredRegister;
 
 /** The mod's block entities. (From CityWorld: Cyberpunk.) */
 public final class KitBlockEntities {
@@ -33,10 +33,12 @@ public final class KitBlockEntities {
 
     /**
      * A garbage can's or a dumpster's contents (one type: the block says how big). The cabinets and lockers are
-     * bins by another shape and are added to it when the game asks (CityKitMod).
+     * bins by another shape, and are its own too (1.20.1: named here, there being no event to add them by).
      */
     public static final Supplier<BlockEntityType<BinBlockEntity>> BIN = TYPES.register("bin",
-            () -> BlockEntityType.Builder.of(BinBlockEntity::new, KitBlocks.GARBAGE_CAN.get(), KitBlocks.DUMPSTER.get())
+            () -> BlockEntityType.Builder.of(BinBlockEntity::new, java.util.stream.Stream.concat(
+                    java.util.stream.Stream.of(KitBlocks.GARBAGE_CAN.get(), KitBlocks.DUMPSTER.get()),
+                    KitBlocks.STORAGE.stream().map(com.sablednah.cityworldcitykit.compat.DeferredBlock::get)).toArray(Block[]::new))
                     .build(null));
 
     /** Every block of the mod that is of a kind (its class, or an interface it has): the blocks are registered first. */

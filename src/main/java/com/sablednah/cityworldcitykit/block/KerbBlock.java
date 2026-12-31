@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +34,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class KerbBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<KerbBlock> CODEC = simpleCodec(KerbBlock::new);
     public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
     /** How deep the lip is and how high, in sixteenths. */
     private static final double DEEP = 5, HIGH = 8;
@@ -63,10 +61,6 @@ public class KerbBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -89,7 +83,7 @@ public class KerbBlock extends HorizontalDirectionalBlock {
      * player builds beside it.
      */
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         if (!direction.getAxis().isHorizontal())
             return super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
@@ -132,7 +126,7 @@ public class KerbBlock extends HorizontalDirectionalBlock {
 
     /** Mirrored, the lip is on the mirrored side and a corner's left is its right. */
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         if (mirror == Mirror.NONE)
             return state;
         StairsShape swapped = switch (state.getValue(SHAPE)) {
@@ -146,7 +140,7 @@ public class KerbBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapes.get(state);
     }
 }

@@ -3,8 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,9 +36,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BanisterStairBlock extends StairBlock {
 
-    public static final MapCodec<BanisterStairBlock> CODEC = RecordCodecBuilder.mapCodec(
-            i -> i.group(BlockState.CODEC.fieldOf("base_state").forGetter(b -> b.baseState), propertiesCodec())
-                    .apply(i, BanisterStairBlock::new));
     public static final BooleanProperty LEFT = BooleanProperty.create("left");
     public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 
@@ -51,10 +46,6 @@ public class BanisterStairBlock extends StairBlock {
         registerDefaultState(defaultBlockState().setValue(LEFT, false).setValue(RIGHT, false));
     }
 
-    @Override
-    public MapCodec<? extends StairBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -68,7 +59,7 @@ public class BanisterStairBlock extends StairBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape stairs = super.getShape(state, level, pos, context);
         if (!railed(state))
             return stairs;
@@ -84,17 +75,16 @@ public class BanisterStairBlock extends StairBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         return mirror == Mirror.NONE ? out
                 : out.setValue(LEFT, state.getValue(RIGHT)).setValue(RIGHT, state.getValue(LEFT));
     }
 
-    @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected com.sablednah.cityworldcitykit.compat.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         if (!(stack.getItem() instanceof BlockItem item && item.getBlock() instanceof BanisterBlock))
-            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return com.sablednah.cityworldcitykit.compat.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             Direction left = state.getValue(FACING).getCounterClockWise();
             double across = (hit.getLocation().x - pos.getX() - 0.5) * left.getStepX()
@@ -102,6 +92,17 @@ public class BanisterStairBlock extends StairBlock {
             level.setBlock(pos, state.cycle(across > 0 ? LEFT : RIGHT), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
         }
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide());
+        return com.sablednah.cityworldcitykit.compat.ItemInteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        var used = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        if (used != com.sablednah.cityworldcitykit.compat.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+            return used.result();
+        return net.minecraft.world.InteractionResult.PASS;
     }
 }

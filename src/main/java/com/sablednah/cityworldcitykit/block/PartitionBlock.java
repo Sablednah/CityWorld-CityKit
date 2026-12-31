@@ -5,7 +5,6 @@ import java.util.function.Function;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.CityKitMod;
 import com.sablednah.cityworldcitykit.compat.Boxes;
 
@@ -32,7 +31,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.common.Tags;
 
 /**
  * An office's cubicle wall: a thin panel that joins its neighbours as a pane does, a block and a half high in one
@@ -153,7 +152,7 @@ public class PartitionBlock extends CrossCollisionBlock {
             this.name = name;
             this.in = in;
             this.under = under;
-            this.desks = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "worktop/" + name));
+            this.desks = TagKey.create(Registries.BLOCK, new ResourceLocation(CityKitMod.MODID, "worktop/" + name));
         }
 
         static @Nullable Worktop of(BlockState desk) {
@@ -187,7 +186,6 @@ public class PartitionBlock extends CrossCollisionBlock {
         }
     }
 
-    public static final MapCodec<PartitionBlock> CODEC = simpleCodec(PartitionBlock::new);
     public static final EnumProperty<Desk> DESK = EnumProperty.create("desk", Desk.class);
     public static final EnumProperty<Worktop> WORKTOP = EnumProperty.create("worktop", Worktop.class);
     public static final BooleanProperty PANE = BooleanProperty.create("pane");
@@ -221,10 +219,6 @@ public class PartitionBlock extends CrossCollisionBlock {
         });
     }
 
-    @Override
-    protected MapCodec<? extends CrossCollisionBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -257,7 +251,7 @@ public class PartitionBlock extends CrossCollisionBlock {
     /** Another partition, a wall (a whole block, a block of glass) or a pane; never the desk that stands in it. */
     private static boolean joins(BlockState other) {
         return other.getBlock() instanceof PartitionBlock || isPane(other) || !isExceptionForConnection(other)
-                && (other.isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO) || other.is(Tags.Blocks.GLASS_BLOCKS));
+                && (other.isSolidRender(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO) || other.is(Tags.Blocks.GLASS));
     }
 
     /**
@@ -339,7 +333,7 @@ public class PartitionBlock extends CrossCollisionBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         if (state.getValue(WATERLOGGED))
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
@@ -350,22 +344,22 @@ public class PartitionBlock extends CrossCollisionBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return solid.apply(state);
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return solid.apply(state);
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return super.rotate(state, rotation).setValue(DESK, state.getValue(DESK).moved(rotation::rotate));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return super.mirror(state, mirror).setValue(DESK, state.getValue(DESK).moved(mirror::mirror));
     }
 }

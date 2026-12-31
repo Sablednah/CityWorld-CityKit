@@ -1,6 +1,6 @@
 {
   "parent": "cityworld_citykit:block/car/wrecked_van_item",
-  "loader": "neoforge:composite",
+  "loader": "forge:composite",
   "children": {
     "part0": {
       "parent": "cityworld_citykit:block/car/wrecked_van_item"

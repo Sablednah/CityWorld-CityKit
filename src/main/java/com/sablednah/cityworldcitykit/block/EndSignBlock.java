@@ -1,13 +1,11 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -37,10 +35,6 @@ public class EndSignBlock extends ClutterBlock {
         registerDefaultState(defaultBlockState().setValue(END, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new EndSignBlock(p, x0, y0, z0, x1, y1, z1));
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -48,10 +42,18 @@ public class EndSignBlock extends ClutterBlock {
         builder.add(END);
     }
 
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide())
             level.setBlock(pos, state.cycle(END), Block.UPDATE_ALL);
         return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        return hand == net.minecraft.world.InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit)
+                : net.minecraft.world.InteractionResult.PASS;
     }
 }

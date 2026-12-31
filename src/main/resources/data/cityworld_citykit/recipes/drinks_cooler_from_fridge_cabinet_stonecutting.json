@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:fridge_cabinet"
+  },
+  "result": "cityworld_citykit:drinks_cooler",
+  "count": 1
+}

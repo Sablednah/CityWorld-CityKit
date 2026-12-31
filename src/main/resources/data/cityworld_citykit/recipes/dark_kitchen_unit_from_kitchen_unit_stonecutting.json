@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:kitchen_unit"
+  },
+  "result": "cityworld_citykit:dark_kitchen_unit",
+  "count": 1
+}

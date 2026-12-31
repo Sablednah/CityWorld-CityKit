@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cityworld_citykit:desk"
+    },
+    {
+      "item": "cityworld_citykit:desktop_computer"
+    }
+  ],
+  "result": {
+    "item": "cityworld_citykit:workstation",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "A A",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:cardboard_boxes",
+    "count": 4
+  }
+}

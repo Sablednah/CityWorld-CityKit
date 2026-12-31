@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:mailbox"
+  },
+  "result": "cityworld_citykit:white_mailbox",
+  "count": 1
+}

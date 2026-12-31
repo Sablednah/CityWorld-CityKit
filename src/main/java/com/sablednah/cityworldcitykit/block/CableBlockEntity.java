@@ -6,7 +6,6 @@ package com.sablednah.cityworldcitykit.block;
 import com.sablednah.cityworldcitykit.KitBlockEntities;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -115,8 +114,8 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         // (a key that is not there answers an empty list)
         int[] one = input.getIntArray(SPAN), all = input.getIntArray(SPANS), parted = input.getIntArray(BROKEN);
         span = one.length == 3 ? one : null;
@@ -126,8 +125,8 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         if (span != null)
             output.putIntArray(SPAN, span);
         if (spans != null)
@@ -137,8 +136,8 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override
@@ -146,8 +145,9 @@ public class CableBlockEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    /** The box the cable can be seen in: both ends and the sag below them. */
-    public AABB renderBox() {
+    /** The box the cable can be seen in: both ends and the sag below them. (1.20.1: the client asks the block entity.) */
+    @Override
+    public AABB getRenderBoundingBox() {
         BlockPos pos = getBlockPos();
         int[] all = spans();
         AABB box = new AABB(pos);

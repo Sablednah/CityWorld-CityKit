@@ -2,12 +2,13 @@ package com.sablednah.cityworldcitykit.block;
 
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
+import org.joml.Vector3f;
+
 import com.sablednah.cityworldcitykit.KitOptions;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -43,7 +44,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class CoffeeMachineBlock extends BrewingStandBlock {
 
-    public static final MapCodec<BrewingStandBlock> CODEC = simpleCodec(CoffeeMachineBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     /** A bean-to-cup machine, or one for pods. */
     public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 1);
@@ -56,10 +56,6 @@ public class CoffeeMachineBlock extends BrewingStandBlock {
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(STYLE, 0));
     }
 
-    @Override
-    public MapCodec<BrewingStandBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -72,7 +68,6 @@ public class CoffeeMachineBlock extends BrewingStandBlock {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         // (a plain use opens it, so its look is changed with a sneak; the block entity stays: the block is the same)
         if (player.isSecondaryUseActive() && player.getMainHandItem().isEmpty() && KitOptions.styleByHand()) {
@@ -90,6 +85,9 @@ public class CoffeeMachineBlock extends BrewingStandBlock {
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
+    /** 1.20.1: the game has no white smoke yet: a pinch of white dust, which hangs and rises as slowly. */
+    private static final DustParticleOptions STEAM = new DustParticleOptions(new Vector3f(0.95F, 0.95F, 0.95F), 0.6F);
+
     /** A wisp of steam now and then over each mug, and none from a machine nobody is using. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
@@ -98,22 +96,31 @@ public class CoffeeMachineBlock extends BrewingStandBlock {
             return;
         Direction front = state.getValue(FACING), left = front.getClockWise(); // (the left of whoever stands before it)
         double aside = (1 - cup) * 3.5 / 16, ahead = 2.0 / 16;
-        level.addParticle(ParticleTypes.WHITE_SMOKE, pos.getX() + 0.5 + left.getStepX() * aside + front.getStepX() * ahead,
+        level.addParticle(STEAM, pos.getX() + 0.5 + left.getStepX() * aside + front.getStepX() * ahead,
                 pos.getY() + 5.5 / 16, pos.getZ() + 0.5 + left.getStepZ() * aside + front.getStepZ() * ahead, 0.0, 0.01, 0.0);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE.get(state.getValue(FACING));
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        return hand == net.minecraft.world.InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit)
+                : net.minecraft.world.InteractionResult.PASS;
     }
 }

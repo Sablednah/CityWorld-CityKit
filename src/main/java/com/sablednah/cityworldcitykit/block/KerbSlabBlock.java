@@ -6,7 +6,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +27,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class KerbSlabBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<KerbSlabBlock> CODEC = simpleCodec(KerbSlabBlock::new);
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
     static {
         VoxelShape slab = Block.box(0, 0, 0, 16, 8, 16);
@@ -43,10 +41,6 @@ public class KerbSlabBlock extends HorizontalDirectionalBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -59,7 +53,7 @@ public class KerbSlabBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING));
     }
 }

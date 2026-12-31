@@ -1,11 +1,9 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -30,13 +28,9 @@ public class ShelfTopBlock extends ClutterBlock {
         this.z1 = z1;
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new ShelfTopBlock(p, x0, y0, z0, x1, y1, z1));
-    }
 
     @Override
-    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+    public VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
         return HOLDS;
     }
 
@@ -47,9 +41,5 @@ public class ShelfTopBlock extends ClutterBlock {
             super(properties, 0, 12, 0.5, 16, 16, 15.5);
         }
 
-        @Override
-        protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-            return simpleCodec(Beam::new);
-        }
     }
 }

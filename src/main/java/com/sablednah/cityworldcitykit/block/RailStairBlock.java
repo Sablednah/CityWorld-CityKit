@@ -68,7 +68,7 @@ public class RailStairBlock extends StairBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape stairs = super.getShape(state, level, pos, context);
         if (!railed(state))
             return stairs;
@@ -84,17 +84,16 @@ public class RailStairBlock extends StairBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = super.mirror(state, mirror);
         return mirror == Mirror.NONE ? out
                 : out.setValue(LEFT, state.getValue(RIGHT)).setValue(RIGHT, state.getValue(LEFT));
     }
 
-    @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected com.sablednah.cityworldcitykit.compat.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         if (!GrateBlock.isRailing(stack))
-            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return com.sablednah.cityworldcitykit.compat.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!level.isClientSide()) {
             Direction facing = state.getValue(FACING), left = facing.getCounterClockWise();
             double across = (hit.getLocation().x - pos.getX() - 0.5) * left.getStepX()
@@ -102,6 +101,17 @@ public class RailStairBlock extends StairBlock {
             level.setBlock(pos, state.cycle(across > 0 ? LEFT : RIGHT), Block.UPDATE_ALL);
             level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.6F, 1.2F);
         }
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide());
+        return com.sablednah.cityworldcitykit.compat.ItemInteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        var used = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        if (used != com.sablednah.cityworldcitykit.compat.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION)
+            return used.result();
+        return net.minecraft.world.InteractionResult.PASS;
     }
 }

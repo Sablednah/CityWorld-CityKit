@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:ribbed_steel"
+  },
+  "result": "cityworld_citykit:dark_metal_panel",
+  "count": 1
+}

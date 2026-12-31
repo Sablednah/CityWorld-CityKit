@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WUW",
+    "WSW"
+  ],
+  "key": {
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "U": {
+      "item": "minecraft:bucket"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:washer",
+    "count": 1
+  }
+}

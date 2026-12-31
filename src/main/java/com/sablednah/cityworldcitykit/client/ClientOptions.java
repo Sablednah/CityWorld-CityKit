@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcitykit.client;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * The client's own choices: how far one sees under a chemical, and steady lights. Some of the kit's lights blink (the
@@ -12,11 +12,11 @@ public final class ClientOptions {
     private ClientOptions() {
     }
 
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue STEADY_LIGHTS;
-    public static final ModConfigSpec.DoubleValue CHEMICAL_SIGHT;
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue STEADY_LIGHTS;
+    public static final ForgeConfigSpec.DoubleValue CHEMICAL_SIGHT;
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         STEADY_LIGHTS = builder
                 .comment("Steady lights: no blinking warning lamps and no stuttering strings of lights.",
                         "For anyone a flashing light troubles. Changing it reloads the game's resources.")

@@ -1,11 +1,8 @@
 package com.sablednah.cityworldcitykit;
 
-import java.util.function.Supplier;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * What an item of the mod remembers. One thing so far: a cable spool that has been used on a first bracket holds
@@ -17,10 +14,20 @@ public final class KitItems {
     private KitItems() {
     }
 
-    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister
-            .createDataComponents(Registries.DATA_COMPONENT_TYPE, CityKitMod.MODID);
+    /** 1.20.1: a key in the item's own tag, which is saved with the stack and sent to the client. */
+    private static final String CABLE_START = "cable_start";
 
-    /** Saved with the stack and sent to the client, so the spool is the same spool after a relog. */
-    public static final Supplier<DataComponentType<BlockPos>> CABLE_START = COMPONENTS.registerComponentType("cable_start",
-            builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
+    /** Where the spool's cable starts, or null. */
+    public static BlockPos cableStart(ItemStack stack) {
+        return stack.getTag() != null && stack.getTag().contains(CABLE_START)
+                ? NbtUtils.readBlockPos(stack.getTag().getCompound(CABLE_START)) : null;
+    }
+
+    /** The spool's cable starts there; null: nowhere any more. */
+    public static void cableStart(ItemStack stack, BlockPos pos) {
+        if (pos == null)
+            stack.removeTagKey(CABLE_START);
+        else
+            stack.getOrCreateTag().put(CABLE_START, NbtUtils.writeBlockPos(pos));
+    }
 }

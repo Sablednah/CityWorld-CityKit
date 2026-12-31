@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "S S"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:desk",
+    "count": 2
+  }
+}

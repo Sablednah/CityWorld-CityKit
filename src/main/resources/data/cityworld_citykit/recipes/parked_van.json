@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cityworld_citykit:van"
+    }
+  ],
+  "result": {
+    "item": "cityworld_citykit:parked_van",
+    "count": 1
+  }
+}

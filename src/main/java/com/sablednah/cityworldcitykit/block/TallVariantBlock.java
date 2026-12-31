@@ -2,7 +2,6 @@ package com.sablednah.cityworldcitykit.block;
 
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,7 +11,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -41,10 +39,6 @@ public class TallVariantBlock extends VariantBlock {
         registerDefaultState(defaultBlockState().setValue(TwoHigh.HALF, DoubleBlockHalf.LOWER));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(p -> new TallVariantBlock(p, x0, z0, x1, z1, top));
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -63,14 +57,14 @@ public class TallVariantBlock extends VariantBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         return direction.getAxis().isVertical() ? TwoHigh.beside(state, direction, neighbour)
                 : super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return (TwoHigh.lower(state) ? lower : upper).get(state.getValue(FACING));
     }
 }

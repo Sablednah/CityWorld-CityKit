@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WCW",
+    "WWW"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:sleek_cabinet",
+    "count": 1
+  }
+}

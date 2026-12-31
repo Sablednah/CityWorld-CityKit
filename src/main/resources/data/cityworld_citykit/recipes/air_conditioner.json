@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    },
+    "X": {
+      "item": "cityworld_citykit:exhaust_fan"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:air_conditioner",
+    "count": 1
+  }
+}

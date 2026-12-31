@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -52,7 +51,6 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<CarShellBlock> CODEC = simpleCodec(CarShellBlock::new);
     public static final EnumProperty<Part> PART = EnumProperty.create("part", Part.class);
     // (in sixteenths, the nose to the north: the body and the bonnet, then the cabin over it)
     private static final Map<Direction, VoxelShape> FRONTS = turned(new double[][] { { -8, 0, -15, 24, 12, 16 }, { -6, 12, 6, 22, 29, 16 } });
@@ -74,10 +72,6 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, Part.FRONT));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -120,7 +114,7 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         // the other half gone: this one goes too (the loot table drops the car from its front only)
         if (direction == toOther(state) && !(neighbour.is(this) && neighbour.getValue(PART) != state.getValue(PART)))
@@ -129,7 +123,7 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         // (as a bed: whoever builds without counting gets nothing from the front when they break the back)
         if (!level.isClientSide() && player.getAbilities().instabuild && state.getValue(PART) == Part.BACK) {
             BlockPos front = pos.relative(toOther(state));
@@ -139,28 +133,28 @@ public class CarShellBlock extends HorizontalDirectionalBlock {
                 level.levelEvent(player, 2001, front, Block.getId(there));
             }
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         boolean front = state.getValue(PART) == Part.FRONT;
         return (van ? front ? VAN_FRONTS : VAN_BACKS : front ? FRONTS : BACKS).get(state.getValue(FACING));
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return true;
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return false;
     }
 
     /** Both halves deal their looks by where the front stands: one car, not the nose of one and the tail of another. */
     @Override
-    protected long getSeed(BlockState state, BlockPos pos) {
+    public long getSeed(BlockState state, BlockPos pos) {
         return Mth.getSeed(state.getValue(PART) == Part.FRONT ? pos : pos.relative(toOther(state)));
     }
 }

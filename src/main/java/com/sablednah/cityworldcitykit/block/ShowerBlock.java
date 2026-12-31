@@ -1,12 +1,10 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -22,7 +20,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class ShowerBlock extends TallClutterBlock {
 
-    public static final MapCodec<ShowerBlock> CODEC = simpleCodec(ShowerBlock::new);
     private static final VoxelShape TRAY = Block.box(0, 0, 0, 16, 1, 16);
     // the screens of a shower that opens north or south, then of one that opens east or west; lower half, upper half
     private static final VoxelShape[] SCREENS = {
@@ -35,13 +32,9 @@ public class ShowerBlock extends TallClutterBlock {
         super(properties, 0, 0, 16, 16);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         int across = state.getValue(FACING).getAxis() == Direction.Axis.Z ? 0 : 2;
         return SCREENS[across + (state.getValue(HALF) == DoubleBlockHalf.LOWER ? 0 : 1)];
     }

@@ -1,9 +1,9 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -16,16 +16,11 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
  */
 public class CellBarsBlock extends KerbBlock {
 
-    public static final MapCodec<CellBarsBlock> CODEC = simpleCodec(CellBarsBlock::new);
 
     public CellBarsBlock(BlockBehaviour.Properties properties) {
         super(properties, 3, 16);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
@@ -41,7 +36,7 @@ public class CellBarsBlock extends KerbBlock {
     }
 
     @Override
-    protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
         return false;
     }
 }

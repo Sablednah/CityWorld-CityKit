@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SOS",
+    "SOS"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:gray_wool"
+    },
+    "S": {
+      "item": "cityworld_citykit:ribbed_steel"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:partition",
+    "count": 6
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WGW",
+    "WCW"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "W": {
+      "item": "cityworld_citykit:white_composite_panel"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:bathroom_cabinet",
+    "count": 1
+  }
+}

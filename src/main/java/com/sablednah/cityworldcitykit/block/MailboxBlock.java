@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,11 +42,6 @@ public class MailboxBlock extends HorizontalDirectionalBlock {
         return Turned.box(facing, b[0], b[1], b[2], b[3], b[4], b[5]);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        // the boxes are the registration's, not the state's: a codec can only rebuild the block it was given
-        return simpleCodec(p -> new MailboxBlock(p, post, head));
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -62,7 +56,7 @@ public class MailboxBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapes.get(state.getValue(FACING));
     }
 }

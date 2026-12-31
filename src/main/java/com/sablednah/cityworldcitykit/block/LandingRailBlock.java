@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class LandingRailBlock extends Block {
 
-    public static final MapCodec<LandingRailBlock> CODEC = simpleCodec(LandingRailBlock::new);
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH, SOUTH = BlockStateProperties.SOUTH,
             EAST = BlockStateProperties.EAST, WEST = BlockStateProperties.WEST;
 
@@ -59,10 +57,6 @@ public class LandingRailBlock extends Block {
         return PipeBlock.PROPERTY_BY_DIRECTION.get(d);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -78,12 +72,12 @@ public class LandingRailBlock extends Block {
 
     /** A second rail goes into the same cell where the edge its placer faces is still free. */
     @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         return context.getItemInHand().is(asItem()) && !state.getValue(side(context.getHorizontalDirection()));
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rotation) {
+    public BlockState rotate(BlockState state, Rotation rotation) {
         BlockState out = state;
         for (Direction d : Direction.Plane.HORIZONTAL)
             out = out.setValue(side(rotation.rotate(d)), state.getValue(side(d)));
@@ -91,7 +85,7 @@ public class LandingRailBlock extends Block {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         BlockState out = state;
         for (Direction d : Direction.Plane.HORIZONTAL)
             out = out.setValue(side(mirror.mirror(d)), state.getValue(side(d)));
@@ -99,12 +93,12 @@ public class LandingRailBlock extends Block {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return outlines.get(state);
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return collisions.get(state);
     }
 }

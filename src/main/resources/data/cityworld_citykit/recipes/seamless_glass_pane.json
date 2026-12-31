@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "cityworld_citykit:seamless_glass"
+    }
+  },
+  "result": {
+    "item": "cityworld_citykit:seamless_glass_pane",
+    "count": 16
+  }
+}

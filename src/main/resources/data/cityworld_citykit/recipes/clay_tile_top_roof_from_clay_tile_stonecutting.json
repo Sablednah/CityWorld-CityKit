@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:clay_tile"
+  },
+  "result": "cityworld_citykit:clay_tile_top_roof",
+  "count": 1
+}

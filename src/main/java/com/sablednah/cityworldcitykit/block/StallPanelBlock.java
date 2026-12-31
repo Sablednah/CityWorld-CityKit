@@ -2,7 +2,6 @@ package com.sablednah.cityworldcitykit.block;
 
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import com.sablednah.cityworldcitykit.compat.Boxes;
 
@@ -11,7 +10,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -48,10 +46,6 @@ public class StallPanelBlock extends TallClutterBlock {
         return Boxes.rotateHorizontal(north);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return simpleCodec(StallPanelBlock::new);
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -72,14 +66,14 @@ public class StallPanelBlock extends TallClutterBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         BlockState now = super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
         return now.is(this) && direction == now.getValue(FACING) ? now.setValue(FRONT, ends(now, neighbour)) : now;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         boolean lower = state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER;
         return (state.getValue(FRONT) ? lower ? LOWER_FRONT : UPPER_FRONT : lower ? LOWER : UPPER).get(state.getValue(FACING));
     }

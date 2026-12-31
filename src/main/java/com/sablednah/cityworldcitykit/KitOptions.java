@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcitykit;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * The server's choices (config/cityworld_citykit-common.toml), named for what they do. Every gameplay number of the
@@ -11,35 +11,35 @@ public final class KitOptions {
     private KitOptions() {
     }
 
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ATM_WITHDRAW;
-    public static final ModConfigSpec.DoubleValue ATM_EMERALD_PRICE;
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue ATM_WITHDRAW;
+    public static final ForgeConfigSpec.DoubleValue ATM_EMERALD_PRICE;
     /** The car (entity/CarEntity): speeds in blocks a tick, the steering in degrees a tick. */
-    public static final ModConfigSpec.DoubleValue CAR_TOP_SPEED;
-    public static final ModConfigSpec.DoubleValue CAR_ACCELERATION;
-    public static final ModConfigSpec.DoubleValue CAR_BRAKING;
-    public static final ModConfigSpec.DoubleValue CAR_STEERING;
+    public static final ForgeConfigSpec.DoubleValue CAR_TOP_SPEED;
+    public static final ForgeConfigSpec.DoubleValue CAR_ACCELERATION;
+    public static final ForgeConfigSpec.DoubleValue CAR_BRAKING;
+    public static final ForgeConfigSpec.DoubleValue CAR_STEERING;
     /** The trains (entity/TrainEntity): speeds in blocks a tick, the coupling in blocks, the wait in ticks. */
-    public static final ModConfigSpec.DoubleValue TRAIN_TOP_SPEED;
-    public static final ModConfigSpec.DoubleValue TRAIN_ACCELERATION;
-    public static final ModConfigSpec.DoubleValue TRAIN_BRAKING;
-    public static final ModConfigSpec.DoubleValue TRAIN_COUPLING_LENGTH;
-    public static final ModConfigSpec.BooleanValue TRAIN_AUTOMATIC;
-    public static final ModConfigSpec.DoubleValue TRAIN_CRUISE_SPEED;
-    public static final ModConfigSpec.IntValue TRAIN_STATION_DWELL;
-    public static final ModConfigSpec.DoubleValue TRAIN_COUPLING_REACH;
-    public static final ModConfigSpec.BooleanValue TRAIN_START_AUTOMATIC;
-    public static final ModConfigSpec.IntValue TRAIN_BLOCKED_PATIENCE;
-    public static final ModConfigSpec.IntValue TRAIN_EDGE_WAIT;
+    public static final ForgeConfigSpec.DoubleValue TRAIN_TOP_SPEED;
+    public static final ForgeConfigSpec.DoubleValue TRAIN_ACCELERATION;
+    public static final ForgeConfigSpec.DoubleValue TRAIN_BRAKING;
+    public static final ForgeConfigSpec.DoubleValue TRAIN_COUPLING_LENGTH;
+    public static final ForgeConfigSpec.BooleanValue TRAIN_AUTOMATIC;
+    public static final ForgeConfigSpec.DoubleValue TRAIN_CRUISE_SPEED;
+    public static final ForgeConfigSpec.IntValue TRAIN_STATION_DWELL;
+    public static final ForgeConfigSpec.DoubleValue TRAIN_COUPLING_REACH;
+    public static final ForgeConfigSpec.BooleanValue TRAIN_START_AUTOMATIC;
+    public static final ForgeConfigSpec.IntValue TRAIN_BLOCKED_PATIENCE;
+    public static final ForgeConfigSpec.IntValue TRAIN_EDGE_WAIT;
     /** The rooms' pieces (block/OvenBlockEntity, block/VariantBlock). */
-    public static final ModConfigSpec.DoubleValue OVEN_FUEL_SHARE;
-    public static final ModConfigSpec.BooleanValue STYLE_BY_HAND;
+    public static final ForgeConfigSpec.DoubleValue OVEN_FUEL_SHARE;
+    public static final ForgeConfigSpec.BooleanValue STYLE_BY_HAND;
     /** The chemicals (fluid/Chemicals): ticks to a block, and how much of a full block's 8 is lost on the way. */
-    public static final ModConfigSpec.IntValue CHEMICAL_FLOW_DELAY;
-    public static final ModConfigSpec.IntValue CHEMICAL_FLOW_LOSS;
+    public static final ForgeConfigSpec.IntValue CHEMICAL_FLOW_DELAY;
+    public static final ForgeConfigSpec.IntValue CHEMICAL_FLOW_LOSS;
 
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         builder.comment("The cash machine. It needs SableCraft Standards (or an economy registered with it) to do anything.")
                 .translation("cityworld_citykit.configuration.atm").push("atm");
         ATM_WITHDRAW = builder
@@ -267,7 +267,7 @@ public final class KitOptions {
         return whole(CHEMICAL_FLOW_LOSS, 2);
     }
 
-    private static int whole(ModConfigSpec.IntValue value, int unread) {
+    private static int whole(ForgeConfigSpec.IntValue value, int unread) {
         try {
             return value.get();
         } catch (IllegalStateException notYet) {
@@ -276,7 +276,7 @@ public final class KitOptions {
     }
 
     /** A number of the config, or our default before the config is read. */
-    private static double number(ModConfigSpec.DoubleValue value, double unread) {
+    private static double number(ForgeConfigSpec.DoubleValue value, double unread) {
         try {
             return value.get();
         } catch (IllegalStateException notYet) {

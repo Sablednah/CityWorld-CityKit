@@ -40,7 +40,7 @@ public class TrainRenderer extends EntityRenderer<TrainEntity> {
             float slide = TrainMeshes.slide(kind.id);
             parts.put(kind, new Parts(new TrainModel(mesh.getChild("body"), slide), new TrainModel(mesh.getChild("lights"), slide),
                     new TrainModel(mesh.getChild("glass"), slide),
-                    ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/train/" + kind.family + ".png")));
+                    new ResourceLocation(CityKitMod.MODID, "textures/entity/train/" + kind.family + ".png")));
         }
     }
 
@@ -91,11 +91,11 @@ public class TrainRenderer extends EntityRenderer<TrainEntity> {
 
         Parts kind = parts.get(train.kind());
         kind.body.pose(train, partialTick);
-        kind.body.renderToBuffer(pose, buffers.getBuffer(kind.body.renderType(kind.skin)), light, OverlayTexture.NO_OVERLAY, -1);
+        kind.body.renderToBuffer(pose, buffers.getBuffer(kind.body.renderType(kind.skin)), light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         // the strips and lamps are lit whatever the light they stand in
         kind.lights.pose(train, partialTick);
         kind.lights.renderToBuffer(pose, buffers.getBuffer(kind.lights.renderType(kind.skin)), LightTexture.FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY, -1);
+                OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         // the windows, see-through, after every solid thing: so whoever rides is seen through them and not cut
         // out by them
         LateGlass.add(kind.glass, () -> kind.glass.pose(train, partialTick), kind.skin, pose, buffers, light, OverlayTexture.NO_OVERLAY);

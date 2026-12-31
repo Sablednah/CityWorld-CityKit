@@ -57,21 +57,27 @@ public class CarEntity extends Mob {
 
     public CarEntity(EntityType<? extends CarEntity> type, Level level) {
         super(type, level);
+        setMaxUpStep((float) STEP); // (1.20.1: a step height of its own, where the later lines give it an attribute)
+    }
+
+    @Override
+    protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, EntityDimensions size) {
+        return 1.4F; // (1.20.1: the later lines' type builder says this, eyeHeight)
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         // (a step of 0.6: a kerb and a slab are half a block; a whole block is a wall to a car)
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.3)
-                .add(Attributes.STEP_HEIGHT, STEP).add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(TOP_SPEED, 0.6F);
-        builder.define(ACCELERATION, 0.018F);
-        builder.define(BRAKING, 0.05F);
-        builder.define(STEERING, 4.5F);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(TOP_SPEED, 0.6F);
+        entityData.define(ACCELERATION, 0.018F);
+        entityData.define(BRAKING, 0.05F);
+        entityData.define(STEERING, 4.5F);
     }
 
     // ---- driving -----------------------------------------------------------------------------------------------
@@ -170,8 +176,20 @@ public class CarEntity extends Mob {
         return getPassengers().size() < 2;
     }
 
+    /**
+     * 1.20.1: no attachment points on this line, so the rider is put on the seat here. A player's own riding offset is
+     * -0.35, where the later lines lower a player 0.6: with that made up they sit as deep in the seat as there.
+     */
     @Override
-    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+    protected void positionRider(Entity passenger, Entity.MoveFunction move) {
+        if (!hasPassenger(passenger))
+            return;
+        Vec3 seat = seatOf(passenger);
+        move.accept(passenger, getX() + seat.x, getY() + seat.y + passenger.getMyRidingOffset()
+                - (passenger instanceof Player ? 0.25 : 0.0), getZ() + seat.z);
+    }
+
+    private Vec3 seatOf(Entity passenger) {
         // two seats abreast, the driver on the right, where the model's steering wheel is (the model's seats are
         // half a block either side of its middle and half a block back, their cushions half a block up)
         float side = getPassengers().indexOf(passenger) <= 0 ? -0.5F : 0.5F;
@@ -231,7 +249,7 @@ public class CarEntity extends Mob {
         if (source.getEntity() instanceof Player player && source.getDirectEntity() == player) {
             // hit by hand: picked up, as a boat is
             ejectPassengers();
-            if (!player.hasInfiniteMaterials())
+            if (!player.getAbilities().instabuild)
                 spawnAtLocation(asItem());
             discard();
             return true;
@@ -274,6 +292,8 @@ public class CarEntity extends Mob {
         return true;
     }
 
-    // 1.21.1: that it does not drown is the entity tag can_breathe_under_water's to say (scripts/dialect.py puts the
-    // car and the van in it): the method is final here
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
 }

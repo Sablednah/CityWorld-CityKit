@@ -1,6 +1,5 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 import com.sablednah.cityworldcitykit.entity.SeatEntity;
 
 import net.minecraft.core.BlockPos;
@@ -48,7 +47,6 @@ public class BathBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    public static final MapCodec<BathBlock> CODEC = simpleCodec(BathBlock::new);
     public static final EnumProperty<End> TYPE = EnumProperty.create("type", End.class);
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 9, 16);
 
@@ -57,10 +55,6 @@ public class BathBlock extends HorizontalDirectionalBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TYPE, End.BOTTOM));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -87,7 +81,7 @@ public class BathBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         // the other half gone: this one goes too (the loot table drops the bath from its bottom half only)
         if (direction == toOther(state) && !(neighbour.is(this) && neighbour.getValue(TYPE) != state.getValue(TYPE)))
@@ -96,13 +90,21 @@ public class BathBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
     }
 
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         // sat low in the water's place, looking down the bath from the head end toward the taps
         return SeatEntity.sit(level, pos, player, 3 / 16.0, state.getValue(FACING).getOpposite());
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        return hand == net.minecraft.world.InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit)
+                : net.minecraft.world.InteractionResult.PASS;
     }
 }

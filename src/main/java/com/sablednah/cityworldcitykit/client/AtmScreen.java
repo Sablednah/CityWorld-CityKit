@@ -1,5 +1,6 @@
 package com.sablednah.cityworldcitykit.client;
 
+import com.sablednah.cityworldcitykit.atm.Atm;
 import com.sablednah.cityworldcitykit.atm.AtmPayloads;
 
 import net.minecraft.client.Minecraft;
@@ -8,8 +9,6 @@ import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * A cash machine's screen: the balance (or that there is no bank here), a button that buys an emerald where the
@@ -26,7 +25,7 @@ public class AtmScreen extends Screen {
     }
 
     /** The server's message: put up the screen, or a fresh one over the last. */
-    public static void open(AtmPayloads.Open said, IPayloadContext context) {
+    public static void open(AtmPayloads.Open said) {
         Minecraft.getInstance().setScreen(new AtmScreen(said));
     }
 
@@ -46,7 +45,7 @@ public class AtmScreen extends Screen {
             line(result, y + 36);
         if (said.withdraw())
             addRenderableWidget(Button.builder(Component.translatable("screen.cityworld_citykit.atm.withdraw", said.price()),
-                    button -> PacketDistributor.sendToServer(new AtmPayloads.Withdraw(said.pos())))
+                    button -> Atm.askWithdraw(said.pos()))
                     .bounds(width / 2 - 100, y + 54, 200, 20).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
                 .bounds(width / 2 - 100, y + 80, 200, 20).build());

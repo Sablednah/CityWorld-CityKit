@@ -4,7 +4,6 @@ import com.sablednah.cityworldcitykit.KitEntities;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -65,8 +64,14 @@ public class SeatEntity extends Entity {
             discard();
     }
 
+    /** 1.20.1: a player's own riding offset is -0.35, where the later lines lower a player 0.6: they sit as deep here. */
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    public double getPassengersRidingOffset() {
+        return -0.25;
+    }
+
+    @Override
+    protected void defineSynchedData() {
     }
 
     @Override

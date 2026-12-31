@@ -2,7 +2,6 @@ package com.sablednah.cityworldcitykit.entity;
 
 import com.sablednah.cityworldcitykit.KitEntities;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -13,7 +12,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
@@ -36,9 +34,9 @@ public class VanEntity extends CarEntity {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(PAINT, 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(PAINT, 0);
     }
 
     public String paint() {
@@ -48,7 +46,7 @@ public class VanEntity extends CarEntity {
     @Override
     @SuppressWarnings("deprecation") // (to be overridden, not called: the game's note on it)
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-            MobSpawnType reason, @Nullable SpawnGroupData group) {
+            MobSpawnType reason, @Nullable SpawnGroupData group, @Nullable CompoundTag data) {
         int all = 0;
         for (int weight : VanPaints.WEIGHTS)
             all += weight;
@@ -56,7 +54,7 @@ public class VanEntity extends CarEntity {
         while (at >= VanPaints.WEIGHTS[paint])
             at -= VanPaints.WEIGHTS[paint++];
         entityData.set(PAINT, paint); // (what its item remembers is laid over it after this)
-        return super.finalizeSpawn(level, difficulty, reason, group);
+        return super.finalizeSpawn(level, difficulty, reason, group, data);
     }
 
     @Override
@@ -79,7 +77,7 @@ public class VanEntity extends CarEntity {
         CompoundTag kept = new CompoundTag();
         kept.putString("id", EntityType.getKey(KitEntities.VAN.get()).toString());
         kept.putString(PAINT_TAG, paint());
-        stack.set(DataComponents.ENTITY_DATA, CustomData.of(kept));
+        stack.getOrCreateTag().put("EntityTag", kept); // (1.20.1: where a spawn egg keeps what it stands)
         return stack;
     }
 

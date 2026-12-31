@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -22,7 +21,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BagsBlock extends Block {
 
-    public static final MapCodec<BagsBlock> CODEC = simpleCodec(BagsBlock::new);
     public static final IntegerProperty BAGS = IntegerProperty.create("bags", 1, 4);
     private static final VoxelShape[] SHAPES = { Block.box(4, 0, 4, 12, 9, 12), Block.box(2, 0, 2, 14, 9, 14),
             Block.box(1, 0, 1, 15, 10, 15), Block.box(1, 0, 1, 15, 15, 15) };
@@ -32,10 +30,6 @@ public class BagsBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(BAGS, 1));
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -49,13 +43,13 @@ public class BagsBlock extends Block {
     }
 
     @Override
-    protected boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
+    public boolean canBeReplaced(BlockState state, BlockPlaceContext context) {
         return !context.isSecondaryUseActive() && context.getItemInHand().is(asItem()) && state.getValue(BAGS) < 4
                 || super.canBeReplaced(state, context);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES[state.getValue(BAGS) - 1];
     }
 }

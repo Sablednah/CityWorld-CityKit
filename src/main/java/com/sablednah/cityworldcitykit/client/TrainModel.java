@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 public class TrainModel extends HierarchicalModel<TrainEntity> {
 
     public static ModelLayerLocation layer(TrainEntity.Kind kind) {
-        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, kind.id), "main");
+        return new ModelLayerLocation(new ResourceLocation(CityKitMod.MODID, kind.id), "main");
     }
 
     public static LayerDefinition mesh(TrainEntity.Kind kind) {

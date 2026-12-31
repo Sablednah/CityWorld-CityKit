@@ -6,7 +6,6 @@ package com.sablednah.cityworldcitykit.block;
 import com.sablednah.cityworldcitykit.KitBlockEntities;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -74,18 +73,18 @@ public class BinBlockEntity extends RandomizableContainerBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
         if (!trySaveLootTable(output))
-            ContainerHelper.saveAllItems(output, items, registries);
+            ContainerHelper.saveAllItems(output, items);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
         if (!tryLoadLootTable(input))
-            ContainerHelper.loadAllItems(input, items, registries);
+            ContainerHelper.loadAllItems(input, items);
     }
 
     @Override

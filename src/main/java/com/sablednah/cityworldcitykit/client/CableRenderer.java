@@ -18,7 +18,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 
 /**
  * Draws a power cable from a bracket to the bracket its span names: a square tube along a hanging curve (a
@@ -295,7 +294,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
         for (int pass = 0; pass < 2; pass++)
             for (int k = 0; k < 4; k++) {
                 float[] v = c[pass == 0 ? k : 3 - k];
-                vc.addVertex(p, v[0], v[1], v[2]).setColor(0.78F, 0.45F, 0.20F, 1.0F).setLight(light);
+                vc.vertex(p.pose(), v[0], v[1], v[2]).color(0.78F, 0.45F, 0.20F, 1.0F).uv2(light).endVertex();
             }
     }
 
@@ -306,9 +305,9 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
         float[][] c = { { px[i] + ax, py[i] + ay, pz[i] + az }, { px[i] + bx, py[i] + by, pz[i] + bz },
                 { px[j] + bx, py[j] + by, pz[j] + bz }, { px[j] + ax, py[j] + ay, pz[j] + az } };
         for (int k = 0; k < 4; k++)
-            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(shade, shade, shade * 1.1F, 1.0F).setLight(light);
+            vc.vertex(p.pose(), c[k][0], c[k][1], c[k][2]).color(shade, shade, shade * 1.1F, 1.0F).uv2(light).endVertex();
         for (int k = 3; k >= 0; k--)
-            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(shade, shade, shade * 1.1F, 1.0F).setLight(light);
+            vc.vertex(p.pose(), c[k][0], c[k][1], c[k][2]).color(shade, shade, shade * 1.1F, 1.0F).uv2(light).endVertex();
     }
 
     private static float[] rgb(int hex) {
@@ -354,10 +353,10 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
                 { cx + ux * b + wx * (swing1 + proud), y1, cz + uz * b + wz * (swing1 + proud) },
                 { cx + ux * a + wx * (swing1 + proud), y1, cz + uz * a + wz * (swing1 + proud) } };
         for (int k = 0; k < 4; k++)
-            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(colour[0], colour[1], colour[2], 1.0F).setLight(light);
+            vc.vertex(p.pose(), c[k][0], c[k][1], c[k][2]).color(colour[0], colour[1], colour[2], 1.0F).uv2(light).endVertex();
         for (int k = 3; k >= 0; k--)
-            vc.addVertex(p, c[k][0], c[k][1], c[k][2]).setColor(colour[0] * 0.82F, colour[1] * 0.82F, colour[2] * 0.82F, 1.0F)
-                    .setLight(light);
+            vc.vertex(p.pose(), c[k][0], c[k][1], c[k][2]).color(colour[0] * 0.82F, colour[1] * 0.82F, colour[2] * 0.82F, 1.0F)
+                    .uv2(light).endVertex();
     }
 
     /** A festoon's bulbs: warm white first, then the colours a mixed string runs through. */
@@ -379,13 +378,8 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity> {
             for (int pass = 0; pass < 2; pass++)
                 for (int k = 0; k < 4; k++) {
                     int[] v = f[pass == 0 ? k : 3 - k];
-                    vc.addVertex(p, cx[v[0]], cy[v[1]], cz[v[2]]).setColor(red, green, blue, 1.0F).setLight(light);
+                    vc.vertex(p.pose(), cx[v[0]], cy[v[1]], cz[v[2]]).color(red, green, blue, 1.0F).uv2(light).endVertex();
                 }
-    }
-
-    @Override
-    public AABB getRenderBoundingBox(CableBlockEntity cable) {
-        return cable.renderBox();
     }
 
     @Override

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:filing_cabinet"
+  },
+  "result": "cityworld_citykit:metal_locker",
+  "count": 1
+}

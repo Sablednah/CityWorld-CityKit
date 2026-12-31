@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:ribbed_steel"
+  },
+  "result": "cityworld_citykit:wall_pipe",
+  "count": 4
+}

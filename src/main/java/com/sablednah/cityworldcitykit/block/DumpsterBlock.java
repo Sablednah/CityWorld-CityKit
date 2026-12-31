@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 // From CityWorld: Cyberpunk (same owner, GPL-3.0-only): only the package and the registry names differ, so a fix
 // made there can be carried here by copying the file again.
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +28,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class DumpsterBlock extends HorizontalDirectionalBlock implements net.minecraft.world.level.block.EntityBlock {
 
-    public static final MapCodec<DumpsterBlock> CODEC = simpleCodec(DumpsterBlock::new);
     public static final EnumProperty<ChestType> TYPE = BlockStateProperties.CHEST_TYPE;
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty OPEN = BlockStateProperties.OPEN;
 
@@ -39,10 +37,6 @@ public class DumpsterBlock extends HorizontalDirectionalBlock implements net.min
                 .setValue(OPEN, false));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -70,7 +64,7 @@ public class DumpsterBlock extends HorizontalDirectionalBlock implements net.min
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, net.minecraft.world.level.LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
         if (!direction.getAxis().isHorizontal())
             return state;
@@ -98,7 +92,7 @@ public class DumpsterBlock extends HorizontalDirectionalBlock implements net.min
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         // facing north, clockwise is east (+x): a left half runs out to x 16, a right half in from x 0
         return switch (state.getValue(TYPE)) {
         case LEFT -> box(state.getValue(FACING), 1, 16);
@@ -112,7 +106,6 @@ public class DumpsterBlock extends HorizontalDirectionalBlock implements net.min
         return new BinBlockEntity(pos, state);
     }
 
-    @Override
     protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, net.minecraft.world.level.Level level,
             BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
         return BinBlock.open(level, pos, player);
@@ -121,24 +114,33 @@ public class DumpsterBlock extends HorizontalDirectionalBlock implements net.min
     // 1.21.1: a block that goes drops what it holds and tells its neighbours here (later lines: the block entity's own
     // leave-taking, and affectNeighborsAfterRemoval)
     @Override
-    protected void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean moved) {
-        net.minecraft.world.Containers.dropContentsOnDestroy(state, newState, level, pos);
+    public void onRemove(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, BlockState newState, boolean moved) {
+        com.sablednah.cityworldcitykit.compat.Contents.drop(state, newState, level, pos);
         super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override
-    protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, RandomSource random) {
         if (level.getBlockEntity(pos) instanceof BinBlockEntity bin)
             bin.recheckOpen();
     }
 
     @Override
-    protected boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, net.minecraft.world.level.Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, net.minecraft.world.level.Level level, BlockPos pos) {
         return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+    }
+
+    // 1.20.1: one use() for a block, with or without an item (compat/ItemInteractionResult)
+    @Override
+    public net.minecraft.world.InteractionResult use(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+            net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        return hand == net.minecraft.world.InteractionHand.MAIN_HAND ? useWithoutItem(state, level, pos, player, hit)
+                : net.minecraft.world.InteractionResult.PASS;
     }
 }

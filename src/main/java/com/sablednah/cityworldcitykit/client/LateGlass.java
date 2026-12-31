@@ -13,7 +13,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 /**
  * 1.21.1: a vehicle's windows, drawn after everything solid. Nothing on this Minecraft line draws one model after the
@@ -41,7 +41,7 @@ public final class LateGlass {
             // a shader pack draws see-through things in a pass of its own, after the solid ones, and draws every entity
             // again for its shadows with another camera: a pane noted then lands in the sky, so it is drawn now
             posed.run();
-            model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(texture)), light, overlay, -1);
+            model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(texture)), light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
             return;
         }
         LATER.add(new Pane(model, posed, texture, new Matrix4f(pose.last().pose()), new Matrix3f(pose.last().normal()), light, overlay));
@@ -58,7 +58,7 @@ public final class LateGlass {
             pose.last().pose().set(pane.pose());
             pose.last().normal().set(pane.normal());
             pane.model().renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(pane.texture())), pane.light(),
-                    pane.overlay(), -1);
+                    pane.overlay(), 1.0F, 1.0F, 1.0F, 1.0F);
         }
         LATER.clear();
         buffers.endLastBatch();
@@ -66,6 +66,6 @@ public final class LateGlass {
 
     /** To be told each stage of the level's drawing. */
     public static void listen() {
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.class, LateGlass::draw);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, RenderLevelStageEvent.class, LateGlass::draw);
     }
 }

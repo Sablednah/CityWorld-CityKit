@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.147'
     id 'idea'
 }
 
@@ -31,13 +31,13 @@ base {
     archivesName = mod_id
 }
 
-// Minecraft 1.21.1 runs on Java 21.
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// Minecraft 1.20.1 ships Java 17 to players.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-neoForge {
-    version = project.neo_version
+legacyForge {
+    version = project.forge_version
 
-    // 1.21.1: the trains read two things the game keeps to itself on this line (see the file)
+    // 1.21.1 and older: the trains read two things the game keeps to itself on this line (see the file)
     accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
 
     if (project.parchment_minecraft_version?.trim() && project.parchment_mappings_version?.trim()) {
@@ -106,7 +106,7 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
-// Compiles against nothing but NeoForge: CityWorld reads this mod's data, and SableCraft Standards (the cash
+// Compiles against nothing but Forge: CityWorld reads this mod's data, and SableCraft Standards (the cash
 // machine's bank, optional) is reached by name at run time (compat/StandardsBank).
 
 // ---------------------------------------------------------------------------
@@ -138,8 +138,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            neo_version_range      : neo_version_range,
+            forge_version_range    : forge_version_range,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
@@ -157,7 +156,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     into "build/generated/sources/modMetadata"
 }
 sourceSets.main.resources.srcDir generateModMetadata
-neoForge.ideSyncTask generateModMetadata
+legacyForge.ideSyncTask generateModMetadata
 
 tasks.named('jar', Jar) {
     manifest {

@@ -1,13 +1,7 @@
 package com.sablednah.cityworldcitykit.atm;
 
-import com.sablednah.cityworldcitykit.CityKitMod;
-
-import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.FriendlyByteBuf;
 
 /** What a cash machine and a player's game say to each other: two messages, one each way. */
 public final class AtmPayloads {
@@ -28,30 +22,32 @@ public final class AtmPayloads {
      * @param price    what an emerald costs, printed
      * @param result   one of {@link #NOTHING}, {@link #PAID}, {@link #TOO_POOR}, {@link #REFUSED}
      */
-    public record Open(BlockPos pos, boolean bank, String balance, boolean withdraw, String price, byte result)
-            implements CustomPacketPayload {
+    public record Open(BlockPos pos, boolean bank, String balance, boolean withdraw, String price, byte result) {
 
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "atm_open"));
-        public static final StreamCodec<ByteBuf, Open> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Open::pos,
-                ByteBufCodecs.BOOL, Open::bank, ByteBufCodecs.STRING_UTF8, Open::balance, ByteBufCodecs.BOOL,
-                Open::withdraw, ByteBufCodecs.STRING_UTF8, Open::price, ByteBufCodecs.BYTE, Open::result, Open::new);
+        void write(FriendlyByteBuf to) {
+            to.writeBlockPos(pos);
+            to.writeBoolean(bank);
+            to.writeUtf(balance);
+            to.writeBoolean(withdraw);
+            to.writeUtf(price);
+            to.writeByte(result);
+        }
 
-        @Override
-        public Type<Open> type() {
-            return TYPE;
+        static Open read(FriendlyByteBuf from) { // (in the order written)
+            return new Open(from.readBlockPos(), from.readBoolean(), from.readUtf(), from.readBoolean(), from.readUtf(),
+                    from.readByte());
         }
     }
 
     /** Client to server: the player pressed the machine's withdraw button. The server decides everything else. */
-    public record Withdraw(BlockPos pos) implements CustomPacketPayload {
+    public record Withdraw(BlockPos pos) {
 
-        public static final Type<Withdraw> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "atm_withdraw"));
-        public static final StreamCodec<ByteBuf, Withdraw> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC,
-                Withdraw::pos, Withdraw::new);
+        void write(FriendlyByteBuf to) {
+            to.writeBlockPos(pos);
+        }
 
-        @Override
-        public Type<Withdraw> type() {
-            return TYPE;
+        static Withdraw read(FriendlyByteBuf from) {
+            return new Withdraw(from.readBlockPos());
         }
     }
 }

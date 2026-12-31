@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:white_composite_panel"
+  },
+  "result": "cityworld_citykit:blue_stall_door",
+  "count": 1
+}

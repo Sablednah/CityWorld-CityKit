@@ -1,11 +1,9 @@
 package com.sablednah.cityworldcitykit.block;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -18,7 +16,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class WaterCoolerBlock extends TallClutterBlock {
 
-    public static final MapCodec<WaterCoolerBlock> CODEC = simpleCodec(WaterCoolerBlock::new);
     private static final VoxelShape STAND = Block.box(4, 0, 4, 12, 16, 12);
     private static final VoxelShape BOTTLE = Block.box(4.5, 0, 4.5, 11.5, 10, 11.5);
 
@@ -26,13 +23,9 @@ public class WaterCoolerBlock extends TallClutterBlock {
         super(properties, 4, 4, 12, 12);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(HALF) == DoubleBlockHalf.LOWER ? STAND : BOTTLE;
     }
 }

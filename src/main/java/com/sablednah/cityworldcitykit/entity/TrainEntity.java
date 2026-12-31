@@ -29,7 +29,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
@@ -167,7 +166,7 @@ public class TrainEntity extends AbstractMinecart {
 
     /** What one takes for a train on its line, and stops a coupling's length short of: the kit's own, and other mods'. */
     public static final TagKey<EntityType<?>> TRAINS = TagKey.create(Registries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "trains"));
+            new ResourceLocation(CityKitMod.MODID, "trains"));
     /**
      * What a train in automatic mode stops for. Under its rail: a stop (it waits and goes on) or a terminus (it
      * waits and goes back). Beside its rail, at the rail's height: a platform's edge, of whose length it stops at
@@ -177,7 +176,7 @@ public class TrainEntity extends AbstractMinecart {
             PLATFORM_EDGE = blockTag("platform_edge");
 
     private static TagKey<Block> blockTag(String path) {
-        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, path));
+        return TagKey.create(Registries.BLOCK, new ResourceLocation(CityKitMod.MODID, path));
     }
 
     /**
@@ -295,10 +294,10 @@ public class TrainEntity extends AbstractMinecart {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder);
-        builder.define(HEADING, 0.0F);
-        builder.define(DOORS, (byte) 0);
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(HEADING, 0.0F);
+        entityData.define(DOORS, (byte) 0);
     }
 
     // ---- its heading --------------------------------------------------------------------------------------------
@@ -719,6 +718,12 @@ public class TrainEntity extends AbstractMinecart {
     }
 
     // ---- automatic mode -------------------------------------------------------------------------------------------
+
+    /** 1.20.1: its name stands over the model's roof, not the box's top (the later lines' type builder says this). */
+    @Override
+    public float getNameTagOffsetY() {
+        return TrainSizes.top(kind.id) + 0.5F;
+    }
 
     /** Whether it is running by itself: switched to, a driving car at the head of its train, and the server allows it. */
     private boolean running() {
@@ -1475,8 +1480,17 @@ public class TrainEntity extends AbstractMinecart {
         return getPassengers().size() < kind.seats.length;
     }
 
+    /** 1.20.1: no attachment points on this line (entity/CarEntity has the sum of a player's height in a seat). */
     @Override
-    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+    protected void positionRider(Entity passenger, Entity.MoveFunction move) {
+        if (!hasPassenger(passenger))
+            return;
+        Vec3 seat = seatOf(passenger);
+        move.accept(passenger, getX() + seat.x, getY() + seat.y + passenger.getMyRidingOffset()
+                - (passenger instanceof Player ? 0.25 : 0.0), getZ() + seat.z);
+    }
+
+    private Vec3 seatOf(Entity passenger) {
         // on a seat of the model: so far ahead of the middle along the floor, so far to one side and so far up from
         // it, the floor tipping with a slope as the model does
         double[] seat = kind.seats[Mth.clamp(getPassengers().indexOf(passenger), 0, kind.seats.length - 1)];

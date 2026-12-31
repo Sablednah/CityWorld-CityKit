@@ -3,7 +3,6 @@ package com.sablednah.cityworldcitykit.block;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,7 +29,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BanisterBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<BanisterBlock> CODEC = simpleCodec(BanisterBlock::new);
     public static final BooleanProperty TOGGLE = BooleanProperty.create("toggle");
 
     private final Map<BlockState, VoxelShape> shapes = new HashMap<>();
@@ -51,10 +49,6 @@ public class BanisterBlock extends HorizontalDirectionalBlock {
         return Shapes.or(Turned.box(facing, x0, 0, 8, x1, 24, 16), Turned.box(facing, x0, 0, 0, x1, 32, 8));
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -72,13 +66,13 @@ public class BanisterBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
+    public BlockState mirror(BlockState state, Mirror mirror) {
         return mirror == Mirror.NONE ? state
                 : state.setValue(FACING, mirror.mirror(state.getValue(FACING))).cycle(TOGGLE);
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapes.get(state);
     }
 }

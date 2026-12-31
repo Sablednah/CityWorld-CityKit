@@ -12,7 +12,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.mojang.math.Transformation;
-import com.sablednah.cityworldcitykit.CityKitMod;
 
 import net.minecraft.client.renderer.block.model.BlockElement;
 import net.minecraft.client.renderer.block.model.BlockElementRotation;
@@ -25,11 +24,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.Mth;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.IModelBuilder;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
-import net.neoforged.neoforge.client.model.geometry.SimpleUnbakedGeometry;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.model.IModelBuilder;
+import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
+import net.minecraftforge.client.model.geometry.IGeometryLoader;
+import net.minecraftforge.client.model.geometry.SimpleUnbakedGeometry;
 
 /**
  * 1.21.1 and older: a block model whose boxes are turned freely. The game's own reader of models takes a box turned about
@@ -59,7 +58,7 @@ public final class TurnedModel extends SimpleUnbakedGeometry<TurnedModel> {
     }
 
     public static void register(ModelEvent.RegisterGeometryLoaders event) {
-        event.register(ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, NAME), (IGeometryLoader<TurnedModel>) TurnedModel::read);
+        event.register(NAME, (IGeometryLoader<TurnedModel>) TurnedModel::read);
     }
 
     private static TurnedModel read(JsonObject model, JsonDeserializationContext context) throws JsonParseException {
@@ -101,15 +100,15 @@ public final class TurnedModel extends SimpleUnbakedGeometry<TurnedModel> {
 
     @Override
     protected void addQuads(IGeometryBakingContext owner, IModelBuilder<?> builder, ModelBaker baker,
-            Function<Material, TextureAtlasSprite> sprites, ModelState state) {
+            Function<Material, TextureAtlasSprite> sprites, ModelState state, ResourceLocation name) {
         for (Box box : boxes) {
             ModelState turned = box.turn == null ? state : with(state, box.turn);
             box.element.faces.forEach((side, face) -> {
-                var quad = BlockModel.bakeFace(box.element, face, sprites.apply(owner.getMaterial(face.texture())), side, turned);
-                if (face.cullForDirection() == null)
+                var quad = BlockModel.bakeFace(box.element, face, sprites.apply(owner.getMaterial(face.texture)), side, turned, name);
+                if (face.cullForDirection == null)
                     builder.addUnculledFace(quad);
                 else
-                    builder.addCulledFace(Direction.rotate(state.getRotation().getMatrix(), face.cullForDirection()), quad);
+                    builder.addCulledFace(Direction.rotate(state.getRotation().getMatrix(), face.cullForDirection), quad);
             });
         }
     }

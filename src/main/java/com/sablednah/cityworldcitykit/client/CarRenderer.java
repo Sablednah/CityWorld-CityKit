@@ -18,10 +18,10 @@ import net.minecraft.resources.ResourceLocation;
 public class CarRenderer extends MobRenderer<CarEntity, CarModel> {
 
     /** The car's one paint and its glass (both written by scripts/gen_kit.py); a van's are by its paint's name. */
-    private static final ResourceLocation PAINT = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/commuter_red.png");
-    private static final ResourceLocation GLASS = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/commuter_glass.png");
+    private static final ResourceLocation PAINT = new ResourceLocation(CityKitMod.MODID, "textures/entity/car/commuter_red.png");
+    private static final ResourceLocation GLASS = new ResourceLocation(CityKitMod.MODID, "textures/entity/car/commuter_glass.png");
 
-    private static final ResourceLocation VAN_GLASS = ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/van_glass.png");
+    private static final ResourceLocation VAN_GLASS = new ResourceLocation(CityKitMod.MODID, "textures/entity/car/van_glass.png");
 
     private CarRenderer(EntityRendererProvider.Context context, ModelLayerLocation body, ModelLayerLocation glass, ResourceLocation panes) {
         super(context, new CarModel(context.bakeLayer(body)), 1.4F);
@@ -62,7 +62,7 @@ public class CarRenderer extends MobRenderer<CarEntity, CarModel> {
     @Override
     public ResourceLocation getTextureLocation(CarEntity car) {
         return car instanceof VanEntity van
-                ? ResourceLocation.fromNamespaceAndPath(CityKitMod.MODID, "textures/entity/car/van_" + van.paint() + ".png") : PAINT;
+                ? new ResourceLocation(CityKitMod.MODID, "textures/entity/car/van_" + van.paint() + ".png") : PAINT;
     }
 
     @Override

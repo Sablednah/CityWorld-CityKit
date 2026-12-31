@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cityworld_citykit:steel_post"
+  },
+  "result": "cityworld_citykit:cable_bracket",
+  "count": 1
+}

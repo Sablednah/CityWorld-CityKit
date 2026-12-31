@@ -40,17 +40,17 @@ public class CableSpoolItem extends Item {
         ItemStack stack = context.getItemInHand();
         if (context.isSecondaryUseActive()) {
             here.clearSpans();
-            stack.remove(KitItems.CABLE_START.get());
+            KitItems.cableStart(stack, null);
             say(player, "cut");
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
-        BlockPos start = stack.get(KitItems.CABLE_START.get());
+        BlockPos start = KitItems.cableStart(stack);
         if (start == null || start.equals(pos)) {
-            stack.set(KitItems.CABLE_START.get(), pos.immutable());
+            KitItems.cableStart(stack, pos);
             say(player, "started");
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
-        stack.remove(KitItems.CABLE_START.get());
+        KitItems.cableStart(stack, null);
         if (!level.isLoaded(start) || !(level.getBlockEntity(start) instanceof CableBlockEntity from)
                 || !level.getBlockState(start).is(level.getBlockState(pos).getBlock())) {
             say(player, "lost");
@@ -61,7 +61,7 @@ public class CableSpoolItem extends Item {
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
         from.addSpan(pos.getX() - start.getX(), pos.getY() - start.getY(), pos.getZ() - start.getZ());
-        if (player == null || !player.hasInfiniteMaterials())
+        if (player == null || !player.getAbilities().instabuild)
             stack.shrink(1);
         say(player, "hung");
         return InteractionResult.sidedSuccess(level.isClientSide());
