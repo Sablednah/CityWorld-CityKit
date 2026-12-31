@@ -14,6 +14,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.mojang.math.Transformation;
+import com.sablednah.cityworldcitykit.CityKitMod;
 
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -38,6 +39,8 @@ public final class TurnedModel {
 
     /** The key the turned boxes are under, and the one a box's glow is under (scripts/dialect.py writes both). */
     private static final String BOXES = "turned_elements", GLOW = "forge_data";
+    /** The loader those models name on NeoForge, which says whose they are (CityWorld: Cyberpunk reads its own, by this same way). */
+    private static final String LOADER = CityKitMod.MODID + ":turned";
     /** What a model is turned about by the game: the middle of its block. */
     private static final float MIDDLE = 0.5F;
     /** No turn at all, for a box whose turn is in the model's: the game then leaves the order of its corners as it is. */
@@ -64,7 +67,7 @@ public final class TurnedModel {
 
     /** The boxes of a model: those the game read ("elements"), and those only this reads. */
     public static List<BlockElement> read(JsonObject model, JsonDeserializationContext context, List<BlockElement> plain) {
-        if (model.has(BOXES)) {
+        if (LOADER.equals(GsonHelper.getAsString(model, "loader", ""))) {
             List<BlockElement> boxes = new ArrayList<>(plain);
             for (JsonElement one : GsonHelper.getAsJsonArray(model, BOXES)) {
                 JsonObject box = one.getAsJsonObject().deepCopy();
