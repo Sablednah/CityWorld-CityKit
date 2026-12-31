@@ -1,3 +1,4 @@
 {
-  "parent": "cityworld_citykit:block/frosted_glass_pane_item"
+  "parent": "cityworld_citykit:block/frosted_glass_pane_item",
+  "render_type": "minecraft:translucent"
 }

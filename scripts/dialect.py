@@ -409,6 +409,12 @@ def port_tree(root=ROOT):
             worn, at = item_model(json.load(open(path, encoding="utf-8")), version, name), os.path.join(assets, "models/item", name + ".json")
             if worn is None:
                 continue
+            # a flat icon is drawn see-through only when its OWN file says so: these games do not take it from the parent
+            flat = os.path.join(assets, "models", worn["parent"].split(":")[1] + ".json") if worn["parent"].startswith(MODID + ":") else ""
+            if len(worn) == 1 and os.path.exists(flat):
+                flat = json.load(open(flat, encoding="utf-8"))
+                if flat.get("parent") == "minecraft:item/generated" and "render_type" in flat:
+                    worn["render_type"] = flat["render_type"]
             if os.path.exists(at) and json.load(open(at, encoding="utf-8")) != worn:
                 raise SystemExit(f"dialect: models/item/{name}.json is there already and is another model")
             put(at, worn)
