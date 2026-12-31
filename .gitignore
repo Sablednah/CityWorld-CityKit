@@ -33,3 +33,6 @@ repo/
 
 # python
 __pycache__/
+
+### The production client run folder (gradlew prodClient) ###
+prodrun/

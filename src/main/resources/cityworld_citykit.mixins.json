@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.sablednah.cityworldcitykit.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractArrowMixin",
+    "AbstractMinecartMixin",
+    "BoatMixin",
+    "EntityMixin",
+    "FloatGoalMixin",
+    "FoxFloatGoalMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
+    "SwimMixin"
+  ],
+  "client": [
+    "client.BlockModelMixin",
+    "client.BlockModelReaderMixin",
+    "client.FogRendererMixin",
+    "client.LocalPlayerMixin",
+    "client.PackRepositoryMixin",
+    "client.PlayerRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

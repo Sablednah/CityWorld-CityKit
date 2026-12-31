@@ -11,7 +11,7 @@ import com.sablednah.cityworldcitykit.block.OvenBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcitykit.platform.DeferredRegister;
 
 /** The mod's block entities. (From CityWorld: Cyberpunk.) */
 public final class KitBlockEntities {

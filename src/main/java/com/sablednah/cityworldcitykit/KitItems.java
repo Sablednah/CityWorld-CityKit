@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcitykit.platform.DeferredRegister;
 
 /**
  * What an item of the mod remembers. One thing so far: a cable spool that has been used on a first bracket holds
