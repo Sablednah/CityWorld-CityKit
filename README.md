@@ -4,8 +4,16 @@ Streets, homes, shops, offices and trains for [CityWorld ReForged](https://githu
 cities: almost 400 blocks and items, on the client and the server. CityWorld itself is server-only; it places these through its public
 datapack hooks, so this mod is also a worked example of them. `CURSEFORGE.md` is what players read.
 
-**Not released yet.** It needs CityWorld 8.2, which is not out either. This branch is Minecraft 1.21.11 on NeoForge; the other
-versions and Fabric follow. `PLAN.md` is the working record: what was asked for, what was built, and what was checked and how.
+![Trains waiting at a station on a viaduct](screenshots/station-trains.jpg)
+
+| | |
+|---|---|
+| ![An aisle of stocked shelves](screenshots/shop-aisle.jpg) | ![Clothes rails and shelves in a department store](screenshots/clothes-shop.jpg) |
+| ![A worn road past a mill](screenshots/mill-street.jpg) | ![Tiled roofs over snowy gardens](screenshots/tiled-roofs.jpg) |
+| ![A fitted kitchen](screenshots/kitchen.jpg) | ![A bathroom with a shower](screenshots/bathroom.jpg) |
+
+**It needs CityWorld 8.2 or newer.** `main` is Minecraft 1.21.11 on NeoForge. Every other version and loader is a branch of its
+own: `mc1.20.1` (Forge), `mc1.21.1`, `mc26.1`, `mc26.2` and `mc26.3`, and all six again for Fabric (`mc1.21.11-fabric` and so on). `PLAN.md` is the working record: what was asked for, what was built, and what was checked and how.
 
 GPL-3.0-only, like CityWorld.
 

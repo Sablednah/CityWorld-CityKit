@@ -5,6 +5,8 @@
 CityWorld builds whole cities from vanilla blocks. Add City Kit and it builds the same cities with asphalt roads, fitted
 kitchens, stocked shops, working offices, and trains that stop at their stations.
 
+![Trains waiting at a station on a viaduct](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/station-trains.jpg)
+
 **You don't have to place any of it.** Install both mods, make a new CityWorld world, and the city comes furnished.
 Everything can be crafted too, so you can build with it yourself.
 
@@ -17,6 +19,10 @@ Everything can be crafted too, so you can build with it yourself.
 - **Street lights, fire escapes, air conditioners, ducts, dumpsters, satellite dishes,** and cables strung over the road.
 - **Tiled, slate and wooden roofs,** picket fences, mailboxes, raked sand gardens and stepping stones.
 
+![A worn road past a mill](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/mill-street.jpg)
+
+![Tiled roofs over snowy gardens](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/tiled-roofs.jpg)
+
 ## Indoors
 
 - **Homes:** fitted kitchens with ovens that cook and fridges that store food, bathrooms with a bath or a shower, sofas
@@ -26,12 +32,20 @@ Everything can be crafted too, so you can build with it yourself.
 - **Factories and warehouses:** racking, pallets, conveyors, presses, control rooms, and vats of chemicals in eight
   colours that you can carry in a bucket.
 
+![An aisle of stocked shelves](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/shop-aisle.jpg)
+
+![Clothes rails and shelves in a department store](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/clothes-shop.jpg)
+
+![A fitted kitchen](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/kitchen.jpg)
+
 ## Getting about
 
 - **Drive a car or a van.** Craft one, get in and go. Pick it up again when you're done.
 - **Ride the trains.** A metro runs in the subway and a mainline train runs overground. Drive one yourself, couple on more
   carriages, or switch it to automatic: it runs the line, waits at stations and opens its doors on the platform side.
 - **In a ruined city** the cars are wrecks, the cables hang broken and the trains have stopped for good.
+
+![A train at the platform](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/train-at-platform.jpg)
 
 ## What you need
 
