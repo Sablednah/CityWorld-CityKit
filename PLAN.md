@@ -228,7 +228,7 @@ Cyberpunk's trains): `#cityworld:subway/locomotive` = `metro_train`, `#cityworld
 `#cityworld:railway/locomotive` = `mainline_train`, `#cityworld:railway/carriage` = `mainline_car`.
 - **Subway:** a Modern or Apocalypse world as shipped parks a metro train in half its subway halls
   (`subways.oddsOfTrain` 0.5, `subways.trainCarriages` 2). Nothing to switch on.
-- **Mainline:** needs "Mainline railways" on (`roads.kinds.railways.enabled`, off as shipped); a train then stands
+- **Mainline:** needs "Mainline railways" on (`roads.kinds.railways.enabled`: on by itself in a world made with CityWorld 8.2, off in an older one); a train then stands
   at a terminus track at `cities.railways.oddsOfTrain` 0.5, and at a through station only with
   `roads.kinds.railways.throughTrains` above 0 (CityWorld 8.2). The `railway/*` tags are read by CityWorld 8.2
   (uncommitted there): on 8.1.0 a railway parks the SUBWAY's pair, so the metro train.
