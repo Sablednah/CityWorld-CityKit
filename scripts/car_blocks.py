@@ -730,6 +730,8 @@ def panel(face, q):
     x, y, z = q
     shade_ = int((noise(q, 6, "van") - 0.5) * 14)
     if face in ("east", "west"):
+        if abs(x) < 0.7:  # (where the two back doors meet: seen at a slant, a light edge showed in front of the dark strip)
+            return dark + (255,)
         if y < 18 or y > 32 or int(z) == 19:
             shade_ -= 26
         if 21 < y < 22.2 or 27 < y < 28.2:
