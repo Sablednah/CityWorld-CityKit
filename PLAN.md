@@ -1408,9 +1408,9 @@ His words: "want to make a big thing about city city - so will also want a banne
 
 - `art/logo/wordmark.png` (transparent; `wordmark-raw.png` is the image model's output, drawn from CityWorld's and Cyberpunk's wordmarks).
 - The banner is CityWorld's `branding/city-kit-banner.jpg`; its generator is `~/.cache/cityworld-citykit/banner/` (`make.py` crops his own screenshots of 2026-12-29, `shoot.sh` renders on Vivo).
-- CityWorld's `CURSEFORGE.md` has a section for it before "Three ways in" and a line in the furniture section. Both link to `mc-mods/cityworld-city-kit`, a GUESSED address: check it when the project exists. The picture is served from `master`, so it shows only once pushed. Do not paste the page before City Kit is live.
+- CityWorld's `CURSEFORGE.md` has a section for it before "Three ways in" and a line in the furniture section. Both link to `mc-mods/cityworld-citykit`, the real address since 2026-12-31 (project 1921672). The picture is served from `master`, so it shows only once pushed. Do not paste the page before City Kit is live.
 
-## 19. The van that drives (2026-12-30, 23:00). NOTHING COMMITTED
+## 19. The van that drives (2026-12-30, 23:00)
 
 His words, on the checklist's parked cars: "can we add drivable vans as well as cars - love the van model."
 
@@ -1421,5 +1421,8 @@ His words, on the checklist's parked cars: "can we add drivable vans as well as 
   `~/.cache/cityworld-citykit/van_check.py` reads the generated mesh and sheets back against the boxes (`plant` shows it a fault): 42 boxes, 9,252 colours, 0 off.
 - The seats of every van moved 11 pixels forward: the wall of the box went through them.
 - CityWorld parks it (`cityworld/vehicle/van.json`, `weight` 0.25: CityWorld 8.2 reads it; before that vans and cars come evenly).
+- **Seen on a client** (Vivo, muted): the four paints from every side beside the parked van's block, the driver at the wheel in the cab, from inside and out; driven forward and round a bend;
+  a sand van broken gave an item that kept its sand. **Not seen:** that item put down again (the script's hand was empty; the game's code sets the paint after it is dealt). **Parked by CityWorld** in two Modern
+  cities: 13 vans beside 75 cars (`~/.cache/cityworld-citykit/parked_count.py <entities dir>`).
 - The car itself has one paint still (red); the same converter could give it the parked cars' eight.
 - CityWorld: Cyberpunk holds a copy of `scripts/car_blocks.py` (`rooms.py --bring`) from before 19 and the wheel fix. Its hover cars use neither, so nothing is wrong there; bring it again with the next change to that mod.
