@@ -34,9 +34,15 @@ Everything can be crafted too, so you can build with it yourself.
 
 ![An aisle of stocked shelves](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/shop-aisle.jpg)
 
+![Chillers, freezers and a butcher's counter](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/chillers.jpg)
+
 ![Clothes rails and shelves in a department store](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/clothes-shop.jpg)
 
 ![A fitted kitchen](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/kitchen.jpg)
+
+![Cubicles, computers and filing cabinets in an office](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/office-cubicles.jpg)
+
+![A factory floor with conveyors, presses and racking](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/factory-line.jpg)
 
 ## Getting about
 
@@ -45,7 +51,11 @@ Everything can be crafted too, so you can build with it yourself.
   carriages, or switch it to automatic: it runs the line, waits at stations and opens its doors on the platform side.
 - **In a ruined city** the cars are wrecks, the cables hang broken and the trains have stopped for good.
 
+![Cars and vans in a car park](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/car-park.jpg)
+
 ![A train at the platform](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/train-at-platform.jpg)
+
+![Rusted wrecks in an overgrown car park](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/wrecked-cars.jpg)
 
 ## What you need
 
