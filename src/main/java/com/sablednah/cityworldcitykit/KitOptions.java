@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcitykit;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.sablednah.cityworldcitykit.platform.ModConfigSpec;
 
 /**
  * The server's choices (config/cityworld_citykit-common.toml), named for what they do. Every gameplay number of the

@@ -9,11 +9,11 @@ import com.sablednah.cityworldcitykit.entity.VanEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.SpawnEggItem;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.sablednah.cityworldcitykit.platform.IEventBus;
+import com.sablednah.cityworldcitykit.platform.EntityAttributeCreationEvent;
+import com.sablednah.cityworldcitykit.platform.DeferredHolder;
+import com.sablednah.cityworldcitykit.platform.DeferredItem;
+import com.sablednah.cityworldcitykit.platform.DeferredRegister;
 
 /** The mod's vehicles (the car, the van, the trains), and what a sitter sits on. */
 public final class KitEntities {
