@@ -49,6 +49,12 @@ Speeds for the cars and trains, how long a train waits at a station, how fast ch
 config screen. Which blocks a city uses is decided by CityWorld's datapack tags, so a pack can add to City Kit's pieces or
 leave some out: see [CityWorld's wiki](https://github.com/Sablednah/CityWorld-ReForged/wiki).
 
+## In your language
+
+Every block, item and setting is named in 简体中文, Español, Français, Deutsch and Português as well as English (and in the
+game's Pirate Speak, Shakespearean English and LOLCAT). The translations are a machine's: if one reads wrong to you, please
+[tell us on GitHub](https://github.com/Sablednah/CityWorld-CityKit/issues).
+
 ## Works well with
 
 **[CityWorld: Cyberpunk](https://www.curseforge.com/projects/1859853)** for a neon city instead of a
