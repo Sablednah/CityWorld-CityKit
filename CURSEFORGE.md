@@ -39,6 +39,8 @@ Everything can be crafted too, so you can build with it yourself.
 - **City Kit on the server and on every player's computer.** CityWorld alone needs only the server; City Kit adds new
   blocks, so everybody needs it.
 - **The right file.** Each one names its Minecraft version and mod loader.
+- **On Fabric, the Fabric API.** If you use **Sodium** on 1.20.1, add **Indium** too. Without it, car windows are drawn
+  solid and lit parts don't glow.
 - **A new world, or new land.** Chunks you have already explored don't change.
 
 **Optional:** with [SableCraft Standards](https://www.curseforge.com/minecraft/mc-mods/sablecraft-standards) installed, the cash machines show your balance and sell emeralds.
