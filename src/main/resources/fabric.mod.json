@@ -11,6 +11,6 @@
   "environment": "*",
   "entrypoints": { "main": ["com.sablednah.cityworldcitykit.CityKitMod"], "client": ["com.sablednah.cityworldcitykit.CityKitClient"] },
   "mixins": ["cityworld_citykit.mixins.json"],
-  "depends": { "fabricloader": ">=0.16", "fabric-api": "*", "minecraft": "${fabric_minecraft_version_range}", "java": ">=25", "cityworld": ">=8.1.0" },
+  "depends": { "fabricloader": ">=0.16", "fabric-api": "*", "minecraft": "${fabric_minecraft_version_range}", "java": ">=25", "cityworld": ">=8.2.0" },
   "suggests": { "standards": "*" }
 }
