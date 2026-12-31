@@ -2,5 +2,6 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "cityworld_citykit:item/glass_door"
-  }
+  },
+  "render_type": "minecraft:translucent"
 }
