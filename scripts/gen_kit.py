@@ -32,6 +32,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True  # no __pycache__ beside scripts that are copied between two repos
 import cyber_kit  # noqa: E402  (scripts/cyber_kit.py: what comes from CityWorld: Cyberpunk)
+import dialect  # noqa: E402  (scripts/dialect.py: what this Minecraft line's game reads differently)
 import kit_trains  # noqa: E402  (scripts/kit_trains.py: the metro and mainline trains, and the station markers)
 import car_blocks  # noqa: E402  (scripts/car_blocks.py: the car as blocks, parked and wrecked)
 import chemicals  # noqa: E402  (scripts/chemicals.py: the coloured liquids for vats and silos)
@@ -3416,6 +3417,7 @@ def main():
     write(os.path.join(ASSETS, "lang/en_us.json"), dict(sorted(lang.items())))
     plan_table()
     check(lang, ungrouped, left)
+    dialect.port_tree(ROOT)
 
 
 if __name__ == "__main__":

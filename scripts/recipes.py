@@ -9,6 +9,7 @@ import collections
 import glob
 import json
 import os
+import re
 import zipfile
 
 WOODS = ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "bamboo", "crimson", "warped")
@@ -230,7 +231,8 @@ def check(bad, assets, data, modid, exempt=()):
     """Every item can be made, from things that exist and can be had; and no grid or cut has two answers, ours or vanilla's."""
     ours = {f"{modid}:{os.path.basename(f)[:-5]}" for f in glob.glob(os.path.join(assets, "items/*.json"))}
     recipes = {f"{modid}:{os.path.basename(f)[:-5]}": json.load(open(f)) for f in glob.glob(os.path.join(data, modid, "recipe/*.json"))}
-    jar = next(iter(sorted(glob.glob(os.path.expanduser("~/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.11_client.jar")))), None)
+    line = re.search(r"^minecraft_version=(\S+)", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gradle.properties")).read(), re.M).group(1)
+    jar = next(iter(glob.glob(os.path.expanduser(f"~/.gradle/caches/neoformruntime/artifacts/minecraft_{line}_client.jar"))), None)
     vanilla, tags, theirs = None, {}, {}
     if jar:
         z = zipfile.ZipFile(jar)

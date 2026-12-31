@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -66,13 +66,14 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
             state.wires = new int[0];
             return;
         }
-        state.size = state.blockState.hasProperty(CableBracketBlock.SIZE) ? state.blockState.getValue(CableBracketBlock.SIZE) : 0;
-        state.festoon = state.blockState.is(KitBlocks.FESTOON_BRACKET.get());
-        state.banner = state.blockState.is(KitBlocks.BANNER_BRACKET.get());
+        var blockState = cable.getBlockState(); // 26.x: the render state's own copy is private
+        state.size = blockState.hasProperty(CableBracketBlock.SIZE) ? blockState.getValue(CableBracketBlock.SIZE) : 0;
+        state.festoon = blockState.is(KitBlocks.FESTOON_BRACKET.get());
+        state.banner = blockState.is(KitBlocks.BANNER_BRACKET.get());
         state.ticks = cable.getLevel() == null || ClientOptions.steady() ? -1 : cable.getLevel().getGameTime();
         state.seed = cable.getBlockPos().asLong();
-        state.facing = state.blockState.hasProperty(HorizontalDirectionalBlock.FACING)
-                ? state.blockState.getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
+        state.facing = blockState.hasProperty(HorizontalDirectionalBlock.FACING)
+                ? blockState.getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
         int n = all.length / 3;
         state.wires = new int[n * 6];
         for (int i = 0; i < n; i++) {
@@ -90,7 +91,7 @@ public class CableRenderer implements BlockEntityRenderer<CableBlockEntity, Cabl
             state.wires[i * 6] = dx;
             state.wires[i * 6 + 1] = dy;
             state.wires[i * 6 + 2] = dz;
-            state.wires[i * 6 + 3] = level == null ? state.lightCoords : LevelRenderer.getLightColor(level, farPos);
+            state.wires[i * 6 + 3] = level == null ? state.lightCoords : LevelRenderer.getLightCoords(level, farPos);
             state.wires[i * 6 + 4] = bracket ? 1 : 0;
             state.wires[i * 6 + 5] = farFacing.get2DDataValue();
         }

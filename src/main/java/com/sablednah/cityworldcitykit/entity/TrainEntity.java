@@ -620,7 +620,7 @@ public class TrainEntity extends AbstractMinecart {
         double slowing = running() ? KitOptions.trainBraking() : 0;
         double sight = length + room + 1.0 + (slowing > 0 ? room * room / (2 * slowing) : 0);
         for (AbstractMinecart other : level.getEntitiesOfClass(AbstractMinecart.class, getBoundingBox().inflate(sight),
-                cart -> cart != this && (cart instanceof TrainEntity || cart.getType().is(TRAINS)))) {
+                cart -> cart != this && (cart instanceof TrainEntity || cart.is(TRAINS)))) {
             TrainEntity train = other instanceof TrainEntity its ? its : null;
             // the one it follows is the coupling's business; one that follows it moves out of its way, unless
             // that one is held itself
@@ -730,7 +730,7 @@ public class TrainEntity extends AbstractMinecart {
 
     /** A line on the player's action bar, of the trains' own (lang: message.cityworld_citykit.train.*). */
     private static void say(Player player, String what, Object... with) {
-        player.displayClientMessage(Component.translatable("message." + CityKitMod.MODID + ".train." + what, with), true);
+        player.sendOverlayMessage(Component.translatable("message." + CityKitMod.MODID + ".train." + what, with));
     }
 
     /** Sets it running by itself, the way it is rolling (nose first from a stand), or hands it back to a driver. */
@@ -1148,7 +1148,7 @@ public class TrainEntity extends AbstractMinecart {
 
     /** Lets go of the vehicle it follows. */
     public void uncouple() {
-        getTags().removeIf(tag -> tag.startsWith(COUPLE));
+        entityTags().removeIf(tag -> tag.startsWith(COUPLE));
         leaderId = null;
         leader = null;
         leaderMissing = 0;
@@ -1362,7 +1362,7 @@ public class TrainEntity extends AbstractMinecart {
     private void readCoupling() {
         tagsRead = true;
         UUID tagged = null;
-        for (String tag : getTags()) {
+        for (String tag : entityTags()) {
             if (!tag.startsWith(COUPLE))
                 continue;
             try {
@@ -1420,7 +1420,7 @@ public class TrainEntity extends AbstractMinecart {
     private boolean loaded(ServerLevel level, int side) {
         double length = KitOptions.trainCouplingLength() * side;
         return level.areEntitiesActuallyLoadedAndTicking(
-                new ChunkPos(BlockPos.containing(getX() + forwardX * length, getY(), getZ() + forwardZ * length)));
+                ChunkPos.containing(BlockPos.containing(getX() + forwardX * length, getY(), getZ() + forwardZ * length)));
     }
 
     /**
@@ -1435,8 +1435,8 @@ public class TrainEntity extends AbstractMinecart {
     // ---- riders -----------------------------------------------------------------------------------------------------
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
-        InteractionResult result = super.interact(player, hand);
+    public InteractionResult interact(Player player, InteractionHand hand, Vec3 at) {
+        InteractionResult result = super.interact(player, hand, at);
         if (result.consumesAction())
             return result;
         if (player.isSecondaryUseActive()) {
@@ -1553,7 +1553,7 @@ public class TrainEntity extends AbstractMinecart {
         boolean parked = headed && !input.getBooleanOr(SEEN, false) && input.getInt("PortalCooldown").isEmpty()
                 && input.read("Automatic", com.mojang.serialization.Codec.BOOL).isEmpty();
         if (parked && kind.driven && KitOptions.trainAutomatic() && KitOptions.trainsStartAutomatic()
-                && getTags().stream().noneMatch(tag -> tag.startsWith(COUPLE))) {
+                && entityTags().stream().noneMatch(tag -> tag.startsWith(COUPLE))) {
             auto = true;
             way = 1;
             dwell = KitOptions.trainStationDwell();

@@ -10,16 +10,16 @@ import com.sablednah.cityworldcitykit.entity.TrainEntity;
 
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.AbstractMinecartRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.MinecartRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -85,7 +85,7 @@ public class TrainRenderer extends AbstractMinecartRenderer<TrainEntity, TrainRe
             for (EntityRenderState.LeashState leash : state.leashStates)
                 collector.submitLeash(pose, leash);
         }
-        submitNameTag(state, pose, collector, camera);
+        submitNameDisplay(state, pose, collector, camera);
 
         pose.pushPose();
         // The way its nose points, as a direction in the world. Off the track (or under the game's experimental
@@ -120,7 +120,7 @@ public class TrainRenderer extends AbstractMinecartRenderer<TrainEntity, TrainRe
         collector.submitModel(kind.body, state, pose, kind.body.renderType(kind.skin), state.lightCoords, OverlayTexture.NO_OVERLAY,
                 state.outlineColor, null);
         // the strips and lamps are lit whatever the light they stand in
-        collector.submitModel(kind.lights, state, pose, kind.lights.renderType(kind.skin), LightTexture.FULL_BRIGHT,
+        collector.submitModel(kind.lights, state, pose, kind.lights.renderType(kind.skin), LightCoordsUtil.FULL_BRIGHT,
                 OverlayTexture.NO_OVERLAY, state.outlineColor, null);
         // the windows, see-through, after every solid thing: so whoever rides is seen through them and not cut
         // out by them
