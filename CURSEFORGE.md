@@ -38,6 +38,8 @@ Everything can be crafted too, so you can build with it yourself.
 
 ![Clothes rails and shelves in a department store](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/clothes-shop.jpg)
 
+![A living room with a corner sofa and a television](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/living-room.jpg)
+
 ![A fitted kitchen](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/kitchen.jpg)
 
 ![Cubicles, computers and filing cabinets in an office](https://raw.githubusercontent.com/Sablednah/CityWorld-CityKit/main/screenshots/office-cubicles.jpg)

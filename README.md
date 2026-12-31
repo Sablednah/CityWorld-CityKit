@@ -10,6 +10,7 @@ datapack hooks, so this mod is also a worked example of them. `CURSEFORGE.md` is
 |---|---|
 | ![An aisle of stocked shelves](screenshots/shop-aisle.jpg) | ![Clothes rails and shelves in a department store](screenshots/clothes-shop.jpg) |
 | ![A worn road past a mill](screenshots/mill-street.jpg) | ![Tiled roofs over snowy gardens](screenshots/tiled-roofs.jpg) |
+| ![A living room with a corner sofa and a television](screenshots/living-room.jpg) | ![A sofa beside an open kitchen, in a flat over the street](screenshots/flat-kitchen-corner.jpg) |
 | ![A fitted kitchen](screenshots/kitchen.jpg) | ![A bathroom with a shower](screenshots/bathroom.jpg) |
 | ![Chillers, freezers and a butcher's counter](screenshots/chillers.jpg) | ![A corner shop with someone at the till](screenshots/corner-shop.jpg) |
 | ![Cubicles, computers and filing cabinets in an office](screenshots/office-cubicles.jpg) | ![A factory floor with conveyors, presses and racking](screenshots/factory-line.jpg) |
