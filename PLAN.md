@@ -1426,3 +1426,26 @@ His words, on the checklist's parked cars: "can we add drivable vans as well as 
   cities: 13 vans beside 75 cars (`~/.cache/cityworld-citykit/parked_count.py <entities dir>`).
 - The car itself has one paint still (red); the same converter could give it the parked cars' eight.
 - CityWorld: Cyberpunk holds a copy of `scripts/car_blocks.py` (`rooms.py --bring`) from before 19 and the wheel fix. Its hover cars use neither, so nothing is wrong there; bring it again with the next change to that mod.
+
+## 20. Twelve branches (2026-12-31)
+
+A branch a Minecraft version and loader, as CityWorld has: `main` is 1.21.11 NeoForge; `mc1.20.1` (Forge), `mc1.21.1`, `mc26.1`, `mc26.2`, `mc26.3`, and the same six with `-fabric`
+(checked out in `../CityWorld-CityKit-worktrees/`). The record of each port, with what was measured against main: `~/.cache/cityworld-82port/kit-{old,26,fabric}.md`.
+
+**To carry a change:** commit on main, then a branch at a time.
+- What `scripts/gen_kit.py` writes is written again by **each NeoForge/Forge branch's own generator** (it knows that version's form through `scripts/dialect.py`: on 1.20.1 and 1.21.1 a model with a freely
+  turned box holds `turned_elements` and the loader `cityworld_citykit:turned`), 21 seconds in a copy on the fast disk. On `/mnt/d` it takes over two minutes, and **a run that is cut off leaves files deleted**:
+  34 were, once. A Fabric branch's generator also writes over files ported by hand there: take only the files the change is about, they are its NeoForge sibling's byte for byte.
+- Everything else is a cherry-pick by sha.
+
+**Faults that only a client on each version showed, and where their cure lives:**
+- *Water, ice and glass vanished behind a vehicle's windows*, on every version. The windows were drawn with `entityTranslucent`, which writes depth, before the level's own see-through blocks. Now:
+  1.21.11 `RenderTypes.entityNoOutline`, 26.x `RenderTypes.bannerPattern` (both see-through, lit, no depth; the second draws a pane from its outer side only, so from the van's seat the glass is clear), 1.20.1
+  and 1.21.1 `RenderType.entityNoOutline` in `client/LateGlass`. With a shader pack in use the old versions still draw it the old way (not tried).
+- *Light dashes between the van's back doors*: a dark strip behind the gap was half the cure, the doors' own inner edges had to be dark too.
+- *The cash machine's screen left the world bright* on 1.20.1 only (that version's screens draw their own background).
+- On Fabric a body stuck under an open trapdoor over a metal ladder.
+- **Sodium on Fabric 1.20.1 needs Indium**, or car windows are solid and lit faces dull (read in the source, no crash; the page says it).
+
+**Seen in real clients:** all twelve versions opened a Modern city with the kit; every block and item looked at on the six NeoForge/Forge ones. **Not in the old versions:** pale oak pieces (before 1.21.4), a
+settings screen (1.20.1 and Fabric: the page says where the file is).
