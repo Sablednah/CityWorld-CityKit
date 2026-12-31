@@ -21,6 +21,10 @@ description='''
 ${mod_description}
 '''
 
+# 26.x only: how the chemicals carry a body and break its fall (mixin/LiquidMoves, LiquidFalls).
+[[mixins]]
+config="${mod_id}.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
