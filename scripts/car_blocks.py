@@ -771,8 +771,10 @@ def van(boxes):
     box += [Box((side * 15.6 - 0.4, 6.1, 20.8), (side * 15.6 + 0.4, 15.9, 32.9), panel, "van:quarter", faces=("east", "west")) for side in (-1, 1)]
     lights = [Box((side * 16.9 - 0.7, 10, 33.1), (side * 16.9 + 0.7, 15, 34.0), lamps, "van:lamp") for side in (-1, 1)]
     leaf = [Box((-15.9, 9.4, 32.6), (-0.02, 29.9, 33.6), panel, "van:leaf_left"), Box((0.02, 9.4, 32.6), (15.9, 29.9, 33.6), panel, "van:leaf_right")]
+    # (behind where the two doors meet: a drawn box is a hair smaller than it is given, and daylight showed between them)
+    seam = [Box((-0.9, 9.5, 32.7), (0.9, 29.8, 33.3), plain((22, 24, 28), 0, "seam"), "van:seam", faces=("south",))]
     floor = [Box((-15.9, 6.2, 5.8), (15.9, 9.3, 32.4), plain((40, 40, 42), 6, "bed"), "van:bed", faces=("up", "south"))]
-    whole = windows(out, pane()) + box + lights + leaf + floor
+    whole = windows(out, pane()) + box + lights + leaf + seam + floor
     dirty = lambda seed: pane(broken="van" + seed)
     swung = lambda deg: [leaf[0].moved(turn("y", math.radians(-deg)), (-15.9, 0, 33.6)).but(tag="van:open"), leaf[1]]
     old = windows(out, dirty("a")) + box + lights + floor
@@ -781,9 +783,9 @@ def van(boxes):
     wrecks = [
         Look("robbed", no_wheel(old, "rear", "right") + swung(24), ruin(tints["white"], 0.0, 0.08, seed="v1"), feet=(f_right, r_left, (17, 4, 32))),
         Look("burnt", windows([b for b in old if not b.tag.startswith("wheel")], None) + leaf[1:], ruin(tints["silver"], burnt=True, seed="v2")),
-        Look("grown", lid(no_wheel(old, "front", "left"), BONNET, 40) + leaf + [ENGINE], ruin(tints["blue"], 0.02, 0.32, seed="v3"),
+        Look("grown", lid(no_wheel(old, "front", "left"), BONNET, 40) + leaf + seam + [ENGINE], ruin(tints["blue"], 0.02, 0.32, seed="v3"),
              feet=(r_left, f_right, (-17, 4, -32))),
-        Look("sand", no_wheel(no_wheel(old, "rear", "left"), "rear", "right") + leaf, ruin(tints["sand"], 0.03, 0.05, seed="v4"),
+        Look("sand", no_wheel(no_wheel(old, "rear", "left"), "rear", "right") + leaf + seam, ruin(tints["sand"], 0.03, 0.05, seed="v4"),
              feet=((-15.5, 0.4, -22), f_right, (0, 4, 32))),
     ]
     return [Look(name, whole, coat(tint), weight) for name, tint, weight in VAN_PAINTS], wrecks
