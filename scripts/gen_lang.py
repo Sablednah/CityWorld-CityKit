@@ -10,7 +10,7 @@ not to a sister language, so a language's other countries are given copies of it
 Either way it exits 1 with a list when a language has missing or extra keys, another number of %s places, a lost
 line break, or a regional copy that is out of date.
 
-gen_kit.py empties the assets folder before it writes: take the other languages back with git afterwards.
+gen_kit.py keeps what is here when it writes the assets anew: run this after it, for the texts that are new.
 """
 import json, re, sys
 from pathlib import Path
