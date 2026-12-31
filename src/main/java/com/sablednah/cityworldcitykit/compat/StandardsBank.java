@@ -3,7 +3,7 @@ package com.sablednah.cityworldcitykit.compat;
 import java.lang.reflect.Method;
 import java.util.UUID;
 
-import net.minecraftforge.fml.ModList;
+import com.sablednah.cityworldcitykit.platform.ModList;
 
 /**
  * The bank behind a cash machine: SableCraft Standards' economy, where that mod is installed. Standards' one door

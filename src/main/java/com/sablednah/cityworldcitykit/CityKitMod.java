@@ -1,27 +1,33 @@
 package com.sablednah.cityworldcitykit;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import com.sablednah.cityworldcitykit.atm.Atm;
 import com.sablednah.cityworldcitykit.block.CoffeeMachineBlock;
+import com.sablednah.cityworldcitykit.compat.DeferredHolder;
+import com.sablednah.cityworldcitykit.compat.DeferredRegister;
 import com.sablednah.cityworldcitykit.fluid.Chemicals;
+import com.sablednah.cityworldcitykit.platform.EntityAttributeCreationEvent;
+import com.sablednah.cityworldcitykit.platform.FMLCommonSetupEvent;
+import com.sablednah.cityworldcitykit.platform.IEventBus;
+import com.sablednah.cityworldcitykit.platform.RegisterEvent;
+import com.sablednah.cityworldcitykit.platform.SpawnEggDispensing;
 
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.api.distmarker.Dist;
-import com.sablednah.cityworldcitykit.compat.DeferredHolder;
-import com.sablednah.cityworldcitykit.compat.DeferredRegister;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
 
 /**
  * CityWorld: City Kit: the blocks, furniture, road materials, signs and vehicles that make a CityWorld city look
@@ -32,9 +38,11 @@ import com.sablednah.cityworldcitykit.compat.DeferredRegister;
  * but where they stand in a city goes through CityWorld's PUBLIC hooks only, the datapack in this jar (block pools,
  * the road kit's tags, a road kind, a vehicle file, a spawn file). Nothing here imports CityWorld's code. Unlike
  * Cyberpunk, the kit is no world type and has no look of its own: its data is for every CityWorld world.</p>
+ *
+ * <p>This is the Fabric line's own entry point. The classes of platform/ carry Forge's names and shapes, so the rest of
+ * the mod is the Forge line's with other imports (scripts/fabric.py); what Forge would post to them is posted here.</p>
  */
-@Mod(CityKitMod.MODID)
-public class CityKitMod {
+public class CityKitMod implements ModInitializer {
 
     public static final String MODID = "cityworld_citykit";
     public static final Logger LOGGER = LogUtils.getLogger();
@@ -46,7 +54,7 @@ public class CityKitMod {
      * what came from CityWorld: Cyberpunk, in that mod's own tab order), then the car, the van and the trains.
      */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("blocks",
-            () -> CreativeModeTab.builder()
+            () -> FabricItemGroup.builder()
                     .title(Component.translatable("itemGroup." + MODID))
                     .icon(() -> new ItemStack(KitBlocks.ALL.get(0).get()))
                     .displayItems((parameters, output) -> {
@@ -58,33 +66,40 @@ public class CityKitMod {
                     })
                     .build());
 
-    // 1.20.1 (Forge 47): FML hands a mod's constructor nothing; the bus and the loading context are asked for. And a mod
-    // has one @Mod class, so the client half is started from here (CityKitClient.init), on a client only.
-    public CityKitMod() {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, KitOptions.SPEC);
+    @Override
+    public void onInitialize() {
+        readOptions();
+        // the settings file is read again as a world starts and at /reload (Forge does when the file changes)
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> readOptions());
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, done) -> readOptions());
         LOGGER.info("CityWorld: City Kit {} initialising", BuildInfo.describe());
+        IEventBus modEventBus = new IEventBus();
         KitEntities.init(modEventBus); // (its car item joins the items below)
         Chemicals.init(modEventBus); // (their blocks and buckets join the blocks and items below)
         KitBlocks.BLOCKS.register(modEventBus);
         KitBlocks.ITEMS.register(modEventBus);
         KitBlockEntities.TYPES.register(modEventBus);
         KitPaintings.PAINTINGS.register(modEventBus);
-        // (cabinets and lockers are bins by another shape: the bin's block entity type names them itself here,
-        // KitBlockEntities.BIN)
-        // a coffee machine's inside is the game's own brewing stand: hoppers, pipes and comparators find it as one
-        // (1.20.1: no event adds a block to the game's own type, so it is done as that event does it on later lines)
-        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, FMLCommonSetupEvent.class, event -> event.enqueueWork(() -> {
-            java.util.Set<net.minecraft.world.level.block.Block> stands = new java.util.HashSet<>(BlockEntityType.BREWING_STAND.validBlocks);
-            KitBlocks.ALL.forEach(block -> {
-                if (block.get() instanceof CoffeeMachineBlock machine)
-                    stands.add(machine);
-            });
-            BlockEntityType.BREWING_STAND.validBlocks = stands;
-        }));
         TABS.register(modEventBus);
+        RegisterEvent.all(modEventBus);
+
+        // a coffee machine's inside is the game's own brewing stand: hoppers, pipes and comparators find it as one
+        Set<Block> stands = new HashSet<>(BlockEntityType.BREWING_STAND.validBlocks);
+        KitBlocks.ALL.forEach(block -> {
+            if (block.get() instanceof CoffeeMachineBlock machine)
+                stands.add(machine);
+        });
+        BlockEntityType.BREWING_STAND.validBlocks = stands;
+        modEventBus.post(new EntityAttributeCreationEvent());
+        modEventBus.post(new FMLCommonSetupEvent());
+        // what Forge does by itself for a mod's spawn eggs, and for a creature's way round a liquid
+        SpawnEggDispensing.register(KitEntities.CAR_ITEM.get());
+        SpawnEggDispensing.register(KitEntities.VAN_ITEM.get());
+        Chemicals.ALL.forEach(one -> LandPathNodeTypesRegistry.register(one.block().get(), BlockPathTypes.WATER, BlockPathTypes.WATER_BORDER));
         Atm.register();
-        if (FMLEnvironment.dist == Dist.CLIENT)
-            CityKitClient.init(modEventBus);
+    }
+
+    private static void readOptions() {
+        KitOptions.SPEC.load(MODID + "-common.toml");
     }
 }

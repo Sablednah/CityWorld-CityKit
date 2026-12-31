@@ -11,6 +11,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 public class MetalGateBlock extends FenceGateBlock {
 
     public MetalGateBlock(BlockBehaviour.Properties properties) {
-        super(properties, SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE);
+        super(properties, com.sablednah.cityworldcitykit.platform.MetalGates.IRON);
     }
 }

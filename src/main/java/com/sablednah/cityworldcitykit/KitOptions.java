@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcitykit;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.sablednah.cityworldcitykit.platform.ForgeConfigSpec;
 
 /**
  * The server's choices (config/cityworld_citykit-common.toml), named for what they do. Every gameplay number of the

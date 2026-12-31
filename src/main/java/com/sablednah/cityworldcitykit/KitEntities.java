@@ -9,9 +9,9 @@ import com.sablednah.cityworldcitykit.entity.VanEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.SpawnEggItem;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.common.ForgeSpawnEggItem;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import com.sablednah.cityworldcitykit.platform.IEventBus;
+import com.sablednah.cityworldcitykit.platform.ForgeSpawnEggItem;
+import com.sablednah.cityworldcitykit.platform.EntityAttributeCreationEvent;
 import com.sablednah.cityworldcitykit.compat.DeferredHolder;
 import com.sablednah.cityworldcitykit.compat.DeferredItem;
 
@@ -85,7 +85,7 @@ public final class KitEntities {
 
     public static void init(IEventBus modEventBus) {
         TYPES.register(modEventBus);
-        modEventBus.addListener(net.minecraftforge.eventbus.api.EventPriority.NORMAL, false, EntityAttributeCreationEvent.class, event -> {
+        modEventBus.addListener(com.sablednah.cityworldcitykit.platform.EventPriority.NORMAL, false, EntityAttributeCreationEvent.class, event -> {
             event.put(CAR.get(), CarEntity.createAttributes().build());
             event.put(VAN.get(), CarEntity.createAttributes().build());
         });

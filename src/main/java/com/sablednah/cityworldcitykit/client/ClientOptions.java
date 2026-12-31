@@ -1,6 +1,6 @@
 package com.sablednah.cityworldcitykit.client;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.sablednah.cityworldcitykit.platform.ForgeConfigSpec;
 
 /**
  * The client's own choices: how far one sees under a chemical, and steady lights. Some of the kit's lights blink (the

@@ -3,7 +3,7 @@ package com.sablednah.cityworldcitykit.compat;
 import java.util.function.Supplier;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.RegistryObject;
+import com.sablednah.cityworldcitykit.platform.RegistryObject;
 
 /**
  * 1.20.1: NeoForge's registered-object handle as the rest of the mod calls it, over Forge's {@link RegistryObject}.

@@ -146,7 +146,6 @@ public class CableBlockEntity extends BlockEntity {
     }
 
     /** The box the cable can be seen in: both ends and the sag below them. (1.20.1: the client asks the block entity.) */
-    @Override
     public AABB getRenderBoundingBox() {
         BlockPos pos = getBlockPos();
         int[] all = spans();
