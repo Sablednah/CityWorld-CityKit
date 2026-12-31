@@ -5,9 +5,10 @@ line's branch), in a Fabric worktree. Running it again changes nothing.
     python3 scripts/fabric.py            # converts this worktree
     python3 scripts/fabric.py --check    # changes nothing; stops with an error where something is left to convert
 
-It does three things, and stops where one of its tables does not fit what it finds:
+It does four things, and stops where one of its tables does not fit what it finds:
   * the shared classes import what they use of the loader from platform/ (IMPORTS), and the few lines of them that call
     something only NeoForge's Minecraft has are written the game's own way (LINES);
+  * what the NeoForge line has against its own loader's way with a mod's liquid is taken out (CUTS, GONE);
   * a data file's "neoforge:conditions" gets "fabric:load_conditions" beside it, saying the same;
   * the tag of the mod's own liquids is written (data/<mod>/tags/fluid/chemicals.json), which the mixins swim by.
 The entry points (CityKitMod, CityKitClient), platform/ and mixin/ are the Fabric line's own and are left alone.
@@ -78,10 +79,21 @@ LINES = {
          "state.getValue(((BaseRailBlock) state.getBlock()).getShapeProperty())"),
     ],
     "fluid/Chemicals.java": [
+        ("() -> new Kind(FluidType", "() -> new FluidType(FluidType"),
         ("bucket.emptyContents(null, source.level(), before, null, stack)", "bucket.emptyContents(null, source.level(), before, null)"),
     ],
 }
 
+# NeoForge 26.x moves no body in a mod's liquid by itself, and that line has a cure for it, its own two mixins and what they call:
+# here mixin/ and platform/Swimming do it. {file: [(from this, up to this; "" for that alone)]}, and whole files
+CUTS = {
+    "fluid/Chemicals.java": [
+        ("    /**\n     * What sort of liquid they are. 26.x moves", "    /** A dispenser pours a bucket out"),
+        *((line, "") for line in (f"import {PACKAGE}.mixin.LiquidMoves;\n", "import net.minecraft.world.entity.Entity;\n",
+                                  "import net.minecraft.world.entity.LivingEntity;\n", "import net.minecraft.world.phys.Vec3;\n")),
+    ],
+}
+GONE = ("mixin/LiquidFalls.java", "mixin/LiquidMoves.java")
 left = []
 
 
@@ -96,6 +108,12 @@ def put(path, text):
 
 
 def classes():
+    for rel in GONE:
+        path = os.path.join(JAVA, rel)
+        if os.path.exists(path):
+            left.append(os.path.relpath(path, ROOT))
+            if not CHECK:
+                os.remove(path)
     for folder, _, names in os.walk(JAVA):
         for name in sorted(names):
             path = os.path.join(folder, name)
@@ -109,6 +127,13 @@ def classes():
                     sys.exit(f"{rel} imports {m.group(1)}, which platform/ has nothing for (IMPORTS)")
                 return f"import {IMPORTS[m.group(1)]};"
             text = re.sub(r"import (net\.neoforged\.[\w.]+);", swap, text)
+            for start, end in CUTS.get(rel, ()):
+                if start in text:
+                    i = text.index(start)
+                    j = text.find(end, i + len(start))
+                    if j < 0:
+                        sys.exit(f"{rel}: no end to what is cut (CUTS): {end}")
+                    text = text[:i] + text[j:]
             for theirs, ours in LINES.get(rel, ()):
                 if theirs in text:
                     text = text.replace(theirs, ours)

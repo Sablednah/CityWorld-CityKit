@@ -18,6 +18,7 @@ and written here. The rest are CityWorld: Cyberpunk's, the ones that are not cyb
 sit unedited in scripts/cyber/ and scripts/cyber_kit.py runs them and takes what its DECISIONS table marks IN. Where
 those stand in a city, and how many, is decided here (THIN, DROP, POOLS).
 """
+import glob
 import json
 import math
 import os
@@ -3372,10 +3373,17 @@ def main():
         check(json.load(open(os.path.join(ASSETS, "lang/en_us.json"), encoding="utf-8")), [], [])
         return
     refitted = fitouts_there()
+    # (the other languages are translated by hand, gen_lang.py: put back as they were)
+    spoken = {p: open(p, encoding="utf-8", newline="").read() for p in glob.glob(os.path.join(ASSETS, "lang", "*.json"))
+              if not p.endswith("en_us.json")}
     # everything under these is this script's: a block taken out of the table leaves nothing behind
     for folder in (os.path.join(RES, "assets"), DATA, os.path.join(RES, "resourcepacks")):
         if os.path.isdir(folder):
             shutil.rmtree(folder)
+    os.makedirs(os.path.join(ASSETS, "lang"), exist_ok=True)
+    for path, text in spoken.items():
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
     cyber_kit.check_decisions()
     lang = dict(LANG, **kit_rooms.LANG, **chemicals.lang(MODID))
     # the kit's own first: where Cyberpunk's generator writes a file of the same name, the kit's is the one kept

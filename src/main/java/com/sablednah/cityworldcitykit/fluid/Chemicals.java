@@ -67,7 +67,7 @@ public final class Chemicals {
 
     private static void add(String colour, int tint, MapColor map) {
         String id = "chemical_" + colour;
-        var type = TYPES.register(id, () -> new FluidType(FluidType.Properties.create()
+        DeferredHolder<FluidType, FluidType> type = TYPES.register(id, () -> new FluidType(FluidType.Properties.create()
                 .descriptionId("block." + CityKitMod.MODID + "." + id)
                 .canDrown(false).fallDistanceModifier(0.0F).canExtinguish(true).canConvertToSource(false).supportsBoating(true)
                 .density(1400).viscosity(3000)
