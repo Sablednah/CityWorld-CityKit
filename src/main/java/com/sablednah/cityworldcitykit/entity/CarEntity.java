@@ -3,6 +3,7 @@ package com.sablednah.cityworldcitykit.entity;
 import com.sablednah.cityworldcitykit.KitEntities;
 import com.sablednah.cityworldcitykit.KitOptions;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -18,12 +19,16 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A car (owner's brief, 2026-12-26: "Cars (like the hover car but wheeled - can use those as base to start)").
@@ -181,6 +186,56 @@ public class CarEntity extends Mob {
     /** How far ahead of its middle its two seats are, in blocks. */
     protected double seat() {
         return -0.5;
+    }
+
+    // ---- getting out ---------------------------------------------------------------------------------------------
+
+    /** How far past the car's side one who got out stands, and how far up and down the car a place is looked for, in blocks. */
+    private static final double CLEAR = 0.1;
+    private static final double[] ALONG = {0, -1, 1, -2, 2};
+
+    /**
+     * Where one who gets out is put: on the ground beside their own door, else beside the other one, else behind or in
+     * front of the car. (A mob that says nothing puts its rider on top of itself: on the car's roof.)
+     */
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity rider) {
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        Vec3 ahead = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw)), right = new Vec3(-ahead.z, 0, ahead.x);
+        int door = rider.position().subtract(position()).dot(right) < 0 ? -1 : 1;
+        // (the car's box does not turn with it: seen corner on it reaches further out than its side)
+        double out = (getBbWidth() * (Math.abs(ahead.x) + Math.abs(ahead.z)) + rider.getBbWidth() * Mth.SQRT_OF_TWO) / 2 + CLEAR;
+        for (int side : new int[] {door, -door})
+            for (double along : ALONG) {
+                Vec3 place = standing(rider, right.scale(side * out).add(ahead.scale(seat() + along)));
+                if (place != null)
+                    return place;
+            }
+        for (int end : new int[] {-1, 1}) {
+            Vec3 place = standing(rider, ahead.scale(end * (out + 1)));
+            if (place != null)
+                return place;
+        }
+        return super.getDismountLocationForPassenger(rider);
+    }
+
+    /** Where they would stand that far from the car's middle, a block up to two down, or null: no floor, no room, or it hurts. */
+    private @Nullable Vec3 standing(LivingEntity rider, Vec3 off) {
+        double x = getX() + off.x, z = getZ() + off.z;
+        for (int down = -1; down <= 2; down++) {
+            BlockPos feet = BlockPos.containing(x, getY() + 0.01 - down, z);
+            double floor = level().getBlockFloorHeight(feet);
+            if (!DismountHelper.isBlockFloorValid(floor) || rider.getType().isBlockDangerous(level().getBlockState(feet))
+                    || rider.getType().isBlockDangerous(level().getBlockState(feet.below())))
+                continue;
+            Vec3 place = new Vec3(x, feet.getY() + floor, z);
+            for (Pose pose : rider.getDismountPoses())
+                if (DismountHelper.canDismountTo(level(), place, rider, pose)) {
+                    rider.setPose(pose);
+                    return place;
+                }
+        }
+        return null;
     }
 
     // ---- wheels ------------------------------------------------------------------------------------------------

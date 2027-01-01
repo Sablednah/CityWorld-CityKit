@@ -1,12 +1,12 @@
 {
-  "parent": "cityworld_citykit:block/car/parked_van_item",
+  "parent": "cityworld_citykit:item/parked_van_0",
   "loader": "neoforge:composite",
   "children": {
     "part0": {
-      "parent": "cityworld_citykit:block/car/parked_van_item"
+      "parent": "cityworld_citykit:item/parked_van_0"
     },
     "part1": {
-      "parent": "cityworld_citykit:block/car/parked_van_item_glass"
+      "parent": "cityworld_citykit:item/parked_van_1"
     }
   }
 }
