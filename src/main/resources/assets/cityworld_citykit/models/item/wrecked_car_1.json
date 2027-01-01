@@ -1,0 +1,22 @@
+{
+  "parent": "cityworld_citykit:block/car/wrecked_car_item_glass",
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        215,
+        0
+      ],
+      "translation": [
+        -0.189,
+        1.5,
+        0
+      ],
+      "scale": [
+        0.4763,
+        0.4763,
+        0.4763
+      ]
+    }
+  }
+}
