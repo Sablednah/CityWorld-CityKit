@@ -1,0 +1,22 @@
+{
+  "parent": "cityworld_citykit:block/car/parked_van_item",
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        215,
+        0
+      ],
+      "translation": [
+        0.043,
+        0.505,
+        0
+      ],
+      "scale": [
+        0.4742,
+        0.4742,
+        0.4742
+      ]
+    }
+  }
+}

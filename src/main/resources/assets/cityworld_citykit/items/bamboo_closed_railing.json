@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_citykit:block/bamboo_closed_railing"
+    "model": "cityworld_citykit:item/bamboo_closed_railing"
   }
 }
