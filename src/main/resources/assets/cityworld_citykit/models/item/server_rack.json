@@ -1,0 +1,22 @@
+{
+  "parent": "cityworld_citykit:block/server_rack",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2.302,
+        0
+      ],
+      "scale": [
+        0.4931,
+        0.4931,
+        0.4931
+      ]
+    }
+  }
+}
