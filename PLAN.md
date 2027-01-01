@@ -1457,7 +1457,9 @@ settings screen (1.20.1 and Fabric: the page says where the file is).
 - *Getting out of a car or a van left you on its roof*: the vehicles are mobs, and a mob that says nothing puts its rider on top of itself. `CarEntity.getDismountLocationForPassenger` now looks for a place
   to stand beside their own door (the driver's is the right), then the other door, then behind and in front, where there is a floor, room, and nothing that hurts; boxed in on every side it is still the
   roof. Measured with a villager and the `/ride` command on a server, 22 cases (four headings, walls, lava, a kerb): 1.0.0 on the roof 22 times of 22, now only in the 2 where the vehicle is walled in. With two aboard
-  each gets out on their own side. The test: `~/.cache/cityworld-citykit/getout/go.sh`. A player has not been watched doing it.
+  each gets out on their own side. The test: `~/.cache/cityworld-citykit/getout/go.sh`. And by a
+  player on a real 1.21.11 client, with the sneak key: a car and a van, each facing east and south, four times beside it on the ground. The other eleven versions have the same method in their jars (read in the
+  bytecode under each loader's own name) and were not opened.
 - *Icons cut at the slot's edge* (1.21.6 and later cut what reaches past it; older versions let it run over the next slot): 33 items reached past their slot, by up to 5 of its 16 pixels (server rack, checkout,
   dumpster, every stair rail). `scripts/icons.py`, called by the generator, gives each a model of its own for the item, the same picture a little smaller. Run alone it lists what reaches past. This was chosen over the
   game's `oversized_in_gui`, which would only let them cover their neighbours again.
