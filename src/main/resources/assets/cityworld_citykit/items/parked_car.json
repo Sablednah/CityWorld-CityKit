@@ -4,11 +4,11 @@
     "models": [
       {
         "type": "minecraft:model",
-        "model": "cityworld_citykit:block/car/parked_car_item"
+        "model": "cityworld_citykit:item/parked_car_0"
       },
       {
         "type": "minecraft:model",
-        "model": "cityworld_citykit:block/car/parked_car_item_glass"
+        "model": "cityworld_citykit:item/parked_car_1"
       }
     ]
   }

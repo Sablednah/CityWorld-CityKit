@@ -1,0 +1,22 @@
+{
+  "parent": "cityworld_citykit:block/car/wrecked_van_item",
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        215,
+        0
+      ],
+      "translation": [
+        0.518,
+        0.842,
+        0
+      ],
+      "scale": [
+        0.4576,
+        0.4576,
+        0.4576
+      ]
+    }
+  }
+}

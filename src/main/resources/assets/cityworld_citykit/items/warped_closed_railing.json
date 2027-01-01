@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_citykit:block/warped_closed_railing"
+    "model": "cityworld_citykit:item/warped_closed_railing"
   }
 }

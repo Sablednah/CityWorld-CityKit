@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_citykit:block/dumpster_single"
+    "model": "cityworld_citykit:item/dumpster"
   }
 }
