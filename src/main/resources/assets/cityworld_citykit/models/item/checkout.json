@@ -1,3 +1,22 @@
 {
-  "parent": "cityworld_citykit:block/checkout_single"
+  "parent": "cityworld_citykit:block/checkout_single",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2.082,
+        0
+      ],
+      "scale": [
+        0.5125,
+        0.5125,
+        0.5125
+      ]
+    }
+  }
 }
