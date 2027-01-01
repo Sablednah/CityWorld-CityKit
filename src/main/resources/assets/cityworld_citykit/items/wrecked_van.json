@@ -4,11 +4,11 @@
     "models": [
       {
         "type": "minecraft:model",
-        "model": "cityworld_citykit:block/car/wrecked_van_item"
+        "model": "cityworld_citykit:item/wrecked_van_0"
       },
       {
         "type": "minecraft:model",
-        "model": "cityworld_citykit:block/car/wrecked_van_item_glass"
+        "model": "cityworld_citykit:item/wrecked_van_1"
       }
     ]
   }

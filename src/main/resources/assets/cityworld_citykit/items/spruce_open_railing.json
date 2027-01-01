@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_citykit:block/spruce_open_railing"
+    "model": "cityworld_citykit:item/spruce_open_railing"
   }
 }
