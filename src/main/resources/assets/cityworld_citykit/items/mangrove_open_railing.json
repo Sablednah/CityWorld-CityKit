@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_citykit:block/mangrove_open_railing"
+    "model": "cityworld_citykit:item/mangrove_open_railing"
   }
 }
