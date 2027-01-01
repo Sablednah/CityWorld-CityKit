@@ -38,6 +38,7 @@ import car_blocks  # noqa: E402  (scripts/car_blocks.py: the car as blocks, park
 import chemicals  # noqa: E402  (scripts/chemicals.py: the coloured liquids for vats and silos)
 import recipes  # noqa: E402  (scripts/recipes.py: how everything is made)
 import kit_rooms  # noqa: E402  (scripts/kit_rooms.py: what a kitchen, a bathroom, a shop and an office are fitted out with)
+import icons  # noqa: E402  (scripts/icons.py: what is bigger than a block, made to fit its slot)
 
 MODID = "cityworld_citykit"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -3421,6 +3422,7 @@ def main():
     pictures_inside()
     cityworld_data(spawns)
     refit(refitted)
+    icons.fit(ASSETS, write)
     write(os.path.join(ASSETS, "lang/en_us.json"), dict(sorted(lang.items())))
     plan_table()
     check(lang, ungrouped, left)
