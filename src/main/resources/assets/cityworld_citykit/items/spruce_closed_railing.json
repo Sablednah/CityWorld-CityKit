@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cityworld_citykit:block/spruce_closed_railing"
+    "model": "cityworld_citykit:item/spruce_closed_railing"
   }
 }
