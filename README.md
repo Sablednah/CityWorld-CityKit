@@ -29,7 +29,7 @@ Java 21. On the author's machine `tools` is a link to CityWorld's JDKs (git-igno
 python3 scripts/gen_kit.py        # everything under src/main/resources, KitBlocks.java, client/CarMeshes.java,
                                   # client/TrainMeshes.java
 JAVA_HOME="$PWD/tools/jdk21" PATH="$PWD/tools/jdk21/bin:$PATH" ./gradlew build
-# -> build/libs/cityworld_citykit-1.0.0+mc1.21.11.jar
+# -> build/libs/cityworld_citykit-1.0.1+mc1.21.11.jar
 ```
 
 ## What is generated
